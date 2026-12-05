@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info: { title: Library API, version: 1.0.0 }
+paths:
+  /books/{isbn}:
+    parameters:
+      - { in: path, name: isbn, required: true, schema: { type: string } }
+      - { in: query, name: language, schema: { type: string } }
+    get:
+      operationId: getBook
+      parameters:
+        - { in: query, name: language, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Book details
+          content:
+            application/json:
+              schema:
+                $ref: './models/book.json#/Book'

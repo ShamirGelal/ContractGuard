@@ -24,7 +24,7 @@ This file consolidates the available conversation and supplies explicitly labele
 
 **Verified achievements at preparation:** This specification was assembled. All ten implementation phases were unverified when the guide was first prepared.
 
-**Current status:** Phase 1 is implemented and verified as recorded in section 18, report `P1-20261205-01`. Start with the [local demo](README.md). Phase 2 is next.
+**Current status:** Phases 1 through 3 have met their exit criteria. Section 18 records the evidence. The [README](README.md) includes the comparison command and fixtures. Phase 4 is next.
 
 The retrieved source contained five recent turns and reported no older page. It covered API foundations, generalizability, drift, the final roadmap, and the request for this file. The earlier OpenSesame posting and its exact contents were unavailable. The user confirmed the internship-posting origin directly in this chat. Do not fabricate earlier dialogue, dates, employer requirements, architecture, incidents, or completed work.
 
@@ -675,7 +675,7 @@ Targets added here are proposals, not historical promises. If a target changes, 
 
 ## 14. Ten-phase roadmap and acceptance criteria
 
-Phase 1 has met its exit criteria. Phases 2 through 10 remain planned. Move a phase to complete only after its acceptance evidence exists. Security and suitable tests accompany every phase; phase 4 formalizes and broadens the evaluation effort.
+Phases 1 through 3 have met their exit criteria. Phases 4 through 10 remain planned. Move a phase to complete only after its acceptance evidence exists. Security and suitable tests accompany every phase; phase 4 formalizes and broadens the evaluation effort.
 
 | Phase | Build | Required exit evidence |
 | --- | --- | --- |
@@ -739,13 +739,13 @@ Always state the contract version and probe coverage. Runtime conformance and ba
 
 | Item | Current assumption / unresolved choice |
 | --- | --- |
-| Existing implementation | The workspace contains the Phase 1 course API, consumer, contract fixtures, and acceptance tests. See section 18. |
+| Existing implementation | The workspace contains the course API and consumer, OpenAPI loader and inspector, deterministic comparison engine, comparison CLI, fixtures and acceptance tests. See section 18. |
 | Original OpenSesame posting | Internship-posting origin confirmed by user; exact posting text, requirements, and date unavailable. |
 | Contract source of truth | Providers maintain accurate versioned OpenAPI files. Static checks inherit inaccuracies until runtime probes are added. |
 | OpenAPI support | Start with a published 3.0.x subset. 3.1 and later need explicit adapters/tests and a support decision. |
 | Compatibility model | Schema-level directional compatibility with explicit consumer assumptions; no complete semantic proof. |
 | Baseline selection | Base-tip versus head proposed as default. Decide and document exceptions for merge-base, release-tag, or deployed baselines. |
-| Parser/resolver libraries | Select maintained packages after checking supported dialects, safe parsing behavior, licenses, and limits. No package is mandated here. |
+| Parser/resolver libraries | Phase 2 pins `yaml@2.9.1` (ISC) and implements root-confined local references and normalization in TypeScript. The README records the supported subset. |
 | LLM provider/model | Claude was discussed; exact model, account, region, retention policy, and budget remain unselected. |
 | GitHub integration | Actions first; hosted App in phase 9 proposed. Exact permissions and distribution model need implementation review. |
 | Consumer analysis | Only authorized registered snapshots and supported TypeScript patterns; mappings are required where inference is insufficient. |
@@ -805,6 +805,25 @@ In addition to the MVP: measured TypeScript evidence analysis, a faithful authen
 - Verification used the Node 24.22.1 runtime bundled with VS Code. The servers bound local TCP ports. The execution sandbox denied client TCP connections to localhost, so the successful test and command-line runs carried the same HTTP traffic through temporary Windows named pipes. An ordinary TCP client connection remains unverified in this environment.
 - The Phase 1 fixture suite uses Node's built-in test runner to keep the demo dependency-free. The workspace has no Git revision for this report. Phase 2 starts with loading and validating the two contract files.
 
+### Phase 2 completion record
+
+**Verified complete, December 5, 2026. Test report `P2-20261205-01`.**
+
+- `loadContract()` and the `inspect` command load one UTF-8 OpenAPI 3.0.x contract, validate the documented subset, and emit operations, effective parameters, request bodies, responses, schema IDs and reference locations. The course fixtures expose integer credits in v1 and string credits in v2. A separate YAML library fixture resolves a JSON book schema with a recursive property. [Parser and CLI usage](README.md)
+- Local references resolve relative to their referring document, within a canonical contract root. The loader rejects malformed input, unsupported features and unresolved references with diagnostics. A dedicated worker enforces the elapsed-time and memory budgets. Input size, nesting, file count and normalization work also have explicit limits.
+- The project owner's Windows run of `npm.cmd test` reported 25 passed, zero failed and zero skipped in 9.28 seconds. It included all 14 parser tests, the directory-link escape check, and the Phase 1 HTTP tests over localhost. A separate Node 24.22.1 sandbox run passed 24 tests using local pipes for Phase 1 and skipped the OS-restricted directory-link setup. [Parser acceptance tests](packages/contracts/parser.test.ts)
+- The supported subset and exclusions are documented in the README. Examples, extensions and unsupported schema constructs have explicit handling. Phase 3 can now compare the request and response schema graphs from two independently loaded contracts.
+
+### Phase 3 completion record
+
+**Verified complete, December 5, 2026. Test report `P3-20261205-01`.**
+
+- The local comparison CLI uses the Phase 2 loader for both files and their references. Text and JSON render the same result. The JSON records the loaded file hashes, ruleset and policy identity, analysis state, decision, findings, diagnostics and operation coverage. Fingerprints identify findings independently of input filenames. [CLI examples and supported rules](README.md)
+- The course pair produced one `CG014` finding on the response property `credits`, with integer and string evidence and exit 1. The readings fixtures exercised removal of `GET /readings` (exit 1), wider request and narrower response types (exit 0), and an invalid operation (exit 2).
+- All 13 comparison tests passed. Twenty independent CLI processes produced identical JSON bytes and exit 1 for the course pair. The SHA-256 of this report output was `83a8e04ad76e3865ed349e3300a274a6e0a1d457c0a6f5221e2561ca5a93b326`. The full Node 24.22.1 sandbox run passed 37 tests with zero failures and one skipped Phase 2 directory-link test. Phase 1 used local pipes for HTTP. [Engine and CLI tests](packages/engine/compare.test.ts)
+- The built-in policy blocks incomplete analysis and retains established breaks alongside comparison diagnostics. The implemented subset includes directional types, primitive enums, nullability, required properties, additional properties, endpoint and parameter changes, and status/media matching. Changes to bounds, patterns and formats require review. A parser failure prevents comparison of that input. Policy files, waivers and GitHub integration have no implementation in this phase.
+- Phase 4 begins the labeled evaluation across distinct APIs. Corpus-wide precision, recall, and performance targets remain unmeasured.
+
 ### Completion record template
 
 Use one entry per phase or release; do not prefill successful outcomes.
@@ -837,4 +856,4 @@ Technical references used to check the proposed design:
 - [AWS Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html): event processing, retries, and partial-batch considerations.
 - [Terraform S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3): remote-state and locking configuration.
 
-Keep this file current as evidence accumulates. The next implementation step is the Phase 2 OpenAPI parser.
+Keep this file current as evidence accumulates. The next implementation step is Phase 4 evaluation and generalizability testing.

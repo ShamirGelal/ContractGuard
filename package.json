@@ -2,10 +2,17 @@
   "name": "contractguard",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.12.0 <25" },
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
   "scripts": {
     "start": "node apps/sample-api/server.ts",
     "consumer": "node apps/sample-api/consumer.ts",
-    "test": "node --test apps/sample-api/sample-api.test.ts"
+    "inspect": "node packages/contracts/inspect.ts",
+    "compare": "node apps/cli/contractguard.ts",
+    "test": "node --test apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
   }
 }

@@ -1,5 +1,88 @@
 # ContractGuard
 
+## Compare two API contracts
+
+ContractGuard checks whether clients written for the old contract can still call the new API and consume its responses. It runs offline on two local OpenAPI 3.0.x files. From the project root, install dependencies with `npm ci` using Node.js 24.12+ in the 24.x series. On Windows PowerShell you can use `npm.cmd`.
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json
+```
+
+The course comparison exits with code 1 and reports `CG014` on `GET /courses/{courseId}`. The old response promised integer credits. The new response permits a string. The finding includes the property location and both types.
+
+| Try a different pair | Old file under `fixtures/comparison/` | New file | Expected result |
+| --- | --- | --- | --- |
+| Compatible change | `readings-v1.yaml` | `readings-compatible.yaml` | Exit 0. The server accepts a wider range of numbers and returns a narrower range. |
+| Removed endpoint | `readings-v1.yaml` | `readings-removed.yaml` | Exit 1. `CG001` identifies `GET /readings`. |
+| Invalid input | `readings-v1.yaml` | `invalid.yaml` | Exit 2. The new operation is missing its responses. |
+
+For machine-readable output, add `--format json`. To save the report, add `--output report.json`. Each contract defaults to its own directory for references. Use `--old-root <dir>` and `--new-root <dir>` to allow shared files within each snapshot. The direct entry point is `node apps/cli/contractguard.ts`.
+
+```sh
+npm run --silent compare -- fixtures/comparison/readings-v1.yaml fixtures/comparison/readings-compatible.yaml --format json
+```
+
+| Exit | Meaning under the built-in policy |
+| --- | --- |
+| 0 | Comparison completed. Review warnings, such as a generated client method changing name, can accompany a pass. |
+| 1 | Comparison completed and found a breaking change. |
+| 2 | Analysis was incomplete, an input was invalid, or the command failed. Any established findings are retained when comparison stops partway. |
+
+### What the checker compares
+
+| Area | Behavior |
+| --- | --- |
+| Operations and parameters | Detects removed paths and methods, new required parameters, newly required parameters and request bodies. Matches header names case-insensitively and path placeholders by position. A removed request parameter needs review because handling of clients that still send it is unspecified. |
+| Payload schemas | Traverses referenced schemas, nested objects and arrays. Checks types, primitive enums, nullability, required keys and additional properties in the request or response direction. An integer response satisfies a number contract. A number response can contain a fraction that an integer contract rejects. |
+| Property visibility | Projects read-only properties out of the request's declared properties and write-only properties out of the response's. Additional-property rules govern undeclared keys in that view. Optional response property removals also surface as review warnings. |
+| Status and media coverage | Matches exact status, then status range, then `default`. Matches concrete media types and type/subtype wildcards by specificity. The policy flags newly uncovered response statuses and media types and removed request media types. |
+| Limits | Changes to bounds, patterns, formats, uniqueness or multiples produce an incomplete result. Unsupported parser features, ambiguous media types and comparison limits also block a pass. A newly added operation and unused components do not introduce obligations for old callers. |
+
+For a schema break, the engine checks that an example value could reach the changed location under the sending contract. If it cannot establish that, it reports uncertainty. The tool analyzes documented wire behavior. Runtime behavior and generated SDK source compatibility have separate requirements.
+
+JSON reports include analysis state, policy decision, coverage, diagnostics, rule IDs, schema locations, before/after evidence and stable finding fingerprints. Input manifests include the SHA-256 of every loaded contract file. A formatting edit can change an input hash while leaving a finding's fingerprint intact.
+
+## Inspect an OpenAPI contract
+
+Phase 2 reads one OpenAPI 3.0.x file and prints the operations it describes. Run these commands from the project root with Node.js 24.12+ in the 24.x series. On Windows PowerShell, `npm.cmd` also works.
+
+```sh
+npm ci
+npm run --silent inspect -- fixtures/sample/course-v1.openapi.json
+```
+
+Look for `GET /courses/{courseId}` in `operations`. Follow the schema ID on its `200` JSON response into `schemas`, then follow `properties.credits`. The entry contains `"type": "integer"`. Run the same command with `course-v2.openapi.json` to see `"type": "string"`.
+
+The YAML example reads a book schema from a second file. Its optional `sequel` property points back to the same book schema. Each schema appears once, even when several properties or operations refer to it.
+
+```sh
+npm run --silent inspect -- fixtures/parser/library.yaml
+```
+
+| Output | What it contains |
+| --- | --- |
+| `operations` | Operations sorted by path and method, with effective parameters, request bodies and responses. Operation parameters override matching path parameters. |
+| `schemas` | Schemas keyed by root-relative file and JSON Pointer. Entries preserve types, constraints, and links to nested schemas. |
+| `components` | Reusable schemas, parameters, request bodies and responses declared in the entry file. |
+| `references` | The source and target of each resolved `$ref`. Relative references start at the referring file. |
+
+The contract root defaults to the entry file's directory. Pass `--root <directory>` after the filename to allow shared files elsewhere in a project. Failures print a diagnostic on stderr and exit with code 2. Successful inspection exits with code 0. Use `--silent` with npm when piping the JSON into another program.
+
+### Supported inputs and limits
+
+- The parser accepts strict JSON and single-document YAML 1.2 in UTF-8. Duplicate keys fail. YAML aliases, anchors, explicit tags, remote references and references outside the selected root fail.
+- The supported subset includes path, query, header and cookie parameters with schemas, media-type schemas and literal examples, request bodies, status-specific and default responses, primitive types, objects, arrays, required names, primitive enums, bounds and nullability. Schema references may be recursive. A chain made entirely of references must reach a concrete object.
+- Unknown standard fields produce an explicit error. Examples of unsupported features include OpenAPI 3.1, schema composition, servers, authentication declarations, callbacks, response headers and parameter serialization options. The parser treats `x-` extensions as opaque metadata. Inspection establishes support for the modeled structure only.
+- Each load has a five-second deadline, accepts up to 32 documents, 1 MiB per file and 4 MiB in total, and caps document nesting and reference chains at 64. Parsing and normalization each have a 50,000-node work budget. The loader expects an unchanged local snapshot during a run.
+
+Run the parser tests offline after dependency installation, or use `npm test` for all three phases.
+
+```sh
+node --test packages/contracts/parser.test.ts
+```
+
+## Run the course API demonstration
+
 Phase 1 demonstrates a breaking API change. A course planner fetches course 101 and adds three credits to its total. Both versions of the API return HTTP 200, but v2 sends the course credits as text. The planner checks the type before adding because JavaScript would evaluate `"3" + 3` as `"33"`.
 
 | Server | Response to `GET /courses/101` | Result from the same planner |
@@ -7,9 +90,7 @@ Phase 1 demonstrates a breaking API change. A course planner fetches course 101 
 | v1 | `{"id":101,"name":"Introduction to Engineering","credits":3}` | `Projected credits: 6` (exit 0) |
 | v2 | `{"id":101,"name":"Introduction to Engineering","credits":"3"}` | `Expected integer credits, received "3"` (exit 1) |
 
-## Run the demonstration
-
-Use Node.js 24.12 or later in the 24.x series. The project pins 24.22.1 for reproduction and uses only built-in modules. Run the commands from the project root.
+The sample server and consumer use only built-in Node modules. The project pins Node 24.22.1 for reproduction.
 
 1. In one terminal, start the original server. Leave it running.
 

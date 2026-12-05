@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info: { title: Meter readings, version: '1' }
+paths:
+  /readings:
+    get:
+      parameters:
+        - { in: query, name: scale, schema: { type: integer } }
+      responses:
+        '200':
+          description: Latest measurement
+          content:
+            application/json:
+              schema: { type: number }
