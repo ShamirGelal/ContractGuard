@@ -1,0 +1,86 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Rail reservations",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/reservations": {
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Office",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reservation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "locator": {
+                      "type": "string"
+                    },
+                    "platform": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "locator",
+                    "platform"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "passenger": {
+            "type": "string"
+          },
+          "fare": {
+            "type": "string",
+            "enum": [
+              "flex",
+              "fixed"
+            ]
+          },
+          "bikes": {
+            "type": "integer",
+            "nullable": true
+          }
+        },
+        "required": [
+          "passenger",
+          "fare"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -63,7 +63,7 @@ export class Results {
     const breaking = findings.some(f => f.classification === 'breaking');
     const complete = this.state === 'complete';
     return {
-      reportVersion: '1', engineVersion: '0.1.0', rulesetVersion: '1', policyHash: hash(policy), inputs,
+      reportVersion: '1', engineVersion: '0.2.0', rulesetVersion: '2', policyHash: hash(policy), inputs,
       analysis: this.state, compatibility: breaking ? 'breaking' : complete ? 'compatible' : 'unknown',
       decision: !complete ? 'incomplete' : breaking ? 'fail' : 'pass', coverage: this.coverage,
       findings, diagnostics, exitCode: !complete ? 2 : breaking ? 1 : 0

@@ -226,7 +226,17 @@ export function normalize(docs: Documents, root: Source) {
   if (!Object.hasOwn(object(root), 'openapi')) fail('invalid', root.id, 'Missing OpenAPI version');
   const version = text(child(root, 'openapi'));
   if (!/^3\.0\.(0|[1-9]\d*)$/.test(version)) fail('unsupported', root.id, 'Expected OpenAPI 3.0.x, received ' + version);
-  fields(root, ['openapi','info','paths','components'], ['openapi','info','paths']);
+  fields(root, ['openapi','info','paths','components','servers'], ['openapi','info','paths']);
+  const servers = 'servers' in object(root) ? items(child(root, 'servers')).map(server => {
+    fields(server, ['url','description'], ['url']);
+    if ('description' in object(server)) text(child(server, 'description'));
+    const url = text(child(server, 'url'));
+    if (/[{}]/.test(url)) fail('unsupported', server.id, 'Server URL variables are unsupported');
+    if (!url || /\s/.test(url) || !URL.canParse(url, 'https://example.invalid/')) {
+      fail('invalid', server.id, 'Expected a literal server URL');
+    }
+    return url;
+  }) : [];
   const info = child(root, 'info');
   fields(info, ['title','version','description'], ['title','version']);
   const metadata = dictionary();
@@ -260,7 +270,7 @@ export function normalize(docs: Documents, root: Source) {
     for (const method of methods) if (method in pathItem) operation(child(n, method), method, path, inherited);
   }
   return {
-    openapi: version, info: metadata, paths, operations, components,
+    openapi: version, info: metadata, servers: servers.length ? servers : ['/'], paths, operations, components,
     schemas: Object.fromEntries(Object.keys(schemas).sort().map(k => [k, schemas[k]])),
     references: Object.fromEntries([...docs.references.keys()].sort().map(k => [k, docs.references.get(k)!]))
   };

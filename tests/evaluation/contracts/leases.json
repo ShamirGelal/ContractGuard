@@ -1,0 +1,62 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Equipment leases",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/leases": {
+      "post": {
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tenant": {
+                    "type": "string"
+                  },
+                  "duration": {
+                    "type": "integer"
+                  },
+                  "zone": {
+                    "type": "string",
+                    "enum": [
+                      "east",
+                      "west"
+                    ]
+                  }
+                },
+                "required": [
+                  "tenant"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "leaseId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "leaseId"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

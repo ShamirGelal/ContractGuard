@@ -1,0 +1,79 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Parcel tracking",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/parcels/{tracking}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "tracking",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "trackParcel",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "history",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parcel"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "responses": {
+          "204": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Parcel": {
+        "type": "object",
+        "properties": {
+          "weight": {
+            "type": "number"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "shipped",
+              "delivered"
+            ]
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "weight",
+          "state"
+        ]
+      }
+    }
+  }
+}

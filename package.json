@@ -10,9 +10,17 @@
     "consumer": "node apps/sample-api/consumer.ts",
     "inspect": "node packages/contracts/inspect.ts",
     "compare": "node apps/cli/contractguard.ts",
-    "test": "node --test apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts"
+    "test": "node --test apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts packages/github/github.test.ts && npm run test:evaluation",
+    "test:github": "node --test packages/github/github.test.ts",
+    "test:evaluation": "vitest run tests/evaluation/evaluation.test.ts",
+    "evaluate": "node tests/evaluation/run.ts",
+    "test:corpus": "node tests/evaluation/run.ts --check"
   },
   "dependencies": {
     "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@readme/oas-examples": "6.0.0",
+    "vitest": "4.1.9"
   }
 }

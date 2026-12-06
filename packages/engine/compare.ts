@@ -129,6 +129,9 @@ function compareOperation(old: Contract, next: Contract, a: Operation, b: Operat
 export function compareContracts(old: Contract, next: Contract, result: Results) {
   result.coverage.oldOperations = old.operations.length;
   result.coverage.newOperations = next.operations.length;
+  if (JSON.stringify(old.servers) !== JSON.stringify(next.servers)) {
+    result.diagnostic('server-change','','/servers','Changed server URLs require deployment context.');
+  }
   const paths = new Set(next.paths.map(shape));
   const operations = new Map(next.operations.map(op => [opKey(op),op]));
   try {

@@ -1,0 +1,46 @@
+name: ContractGuard pull requests
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pulls: ${{ steps.discover.outputs.pulls }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - id: discover
+        run: node packages/github/actions.ts discover
+        env:
+          TRUSTED_SHA: ${{ github.workflow_sha }}
+          GH_TOKEN: ${{ github.token }}
+  check:
+    needs: discover
+    if: needs.discover.outputs.pulls != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        number: ${{ fromJSON(needs.discover.outputs.pulls) }}
+    uses: ./.github/workflows/contractguard-pr.yml
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
+    with:
+      pull: ${{ matrix.number }}

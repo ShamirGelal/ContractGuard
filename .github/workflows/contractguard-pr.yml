@@ -1,0 +1,94 @@
+name: ContractGuard PR scan
+on:
+  workflow_call:
+    inputs:
+      pull:
+        required: true
+        type: number
+permissions: {}
+concurrency:
+  group: contractguard-pr-${{ github.repository_id }}-${{ inputs.pull }}
+  cancel-in-progress: false
+env:
+  PR_NUMBER: ${{ inputs.pull }}
+  TRUSTED_SHA: ${{ github.workflow_sha }}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
+    outputs:
+      active: ${{ steps.open.outputs.active }}
+      target: ${{ steps.open.outputs.target }}
+      check: ${{ steps.open.outputs.check }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - id: open
+        run: node packages/github/actions.ts prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+  scan:
+    needs: prepare
+    if: needs.prepare.outputs.active == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      packet: ${{ steps.compare.outputs.packet }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - id: compare
+        run: node packages/github/actions.ts scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_TARGET: ${{ needs.prepare.outputs.target }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: contractguard-pr-${{ inputs.pull }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/contractguard-report.json
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: [prepare, scan]
+    if: always() && !cancelled() && needs.prepare.outputs.active == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: node packages/github/actions.ts publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_TARGET: ${{ needs.prepare.outputs.target }}
+          CHECK_ID: ${{ needs.prepare.outputs.check }}
+          SCAN_STATUS: ${{ needs.scan.result }}
+          SCAN_PACKET: ${{ needs.scan.outputs.packet }}

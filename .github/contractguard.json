@@ -1,0 +1,4 @@
+{
+  "root": "fixtures/sample",
+  "entries": ["course-v1.openapi.json"]
+}

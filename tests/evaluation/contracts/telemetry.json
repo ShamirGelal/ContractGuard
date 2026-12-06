@@ -1,0 +1,82 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Station telemetry",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/stations/{id}/samples": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Sample"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "responses": {
+          "204": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Sample": {
+        "type": "object",
+        "properties": {
+          "watts": {
+            "type": "number"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "raw",
+              "verified"
+            ]
+          },
+          "sequence": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "watts",
+          "quality",
+          "sequence"
+        ]
+      }
+    }
+  }
+}

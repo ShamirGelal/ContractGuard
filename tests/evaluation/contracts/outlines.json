@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Notebook outlines",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/outlines/{notebook}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notebook",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Section"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Section": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            }
+          },
+          "depth": {
+            "type": "integer"
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "plain",
+              "numbered"
+            ]
+          }
+        },
+        "required": [
+          "heading",
+          "children"
+        ]
+      }
+    }
+  }
+}

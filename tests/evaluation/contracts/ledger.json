@@ -1,0 +1,74 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Settlement ledger",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/settlements": {
+      "get": {
+        "operationId": "dailyTotals",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "currency",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "CAD"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Totals"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Totals": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "CAD"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "currency",
+          "count",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

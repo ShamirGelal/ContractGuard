@@ -1,0 +1,57 @@
+[
+  {
+    "id": "parcel",
+    "split": "calibration",
+    "file": "contracts/parcel.json"
+  },
+  {
+    "id": "leases",
+    "split": "calibration",
+    "file": "contracts/leases.json"
+  },
+  {
+    "id": "reservations",
+    "split": "heldout",
+    "file": "contracts/reservations.json"
+  },
+  {
+    "id": "telemetry",
+    "split": "heldout",
+    "file": "contracts/telemetry.json"
+  },
+  {
+    "id": "audio",
+    "split": "heldout",
+    "file": "contracts/audio.json"
+  },
+  {
+    "id": "locales",
+    "split": "heldout",
+    "file": "contracts/locales.json"
+  },
+  {
+    "id": "outlines",
+    "split": "heldout",
+    "file": "contracts/outlines.json"
+  },
+  {
+    "id": "receipts",
+    "split": "heldout",
+    "file": "contracts/receipts.json"
+  },
+  {
+    "id": "ledger",
+    "split": "heldout",
+    "file": "contracts/ledger.json"
+  },
+  {
+    "id": "tiles",
+    "split": "heldout",
+    "file": "contracts/tiles.json"
+  },
+  {
+    "id": "exports",
+    "split": "heldout",
+    "file": "contracts/exports.json"
+  }
+]

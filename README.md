@@ -42,6 +42,26 @@ For a schema break, the engine checks that an example value could reach the chan
 
 JSON reports include analysis state, policy decision, coverage, diagnostics, rule IDs, schema locations, before/after evidence and stable finding fingerprints. Input manifests include the SHA-256 of every loaded contract file. A formatting edit can change an input hash while leaving a finding's fingerprint intact.
 
+## Check pull requests on GitHub
+
+The Phase 5 workflow targets pull requests into `main`. It compares the current base commit with the PR head, including referenced files, using the same engine as the CLI. It also rescans open PRs after a push to `main`. Run `npm run test:github` to exercise the integration locally with simulated GitHub responses.
+
+The default configuration monitors `fixtures/sample/course-v1.openapi.json`. To exercise the breaking case on a test branch, change the response type of `credits` in that file from `integer` to `string`. The expected check is **ContractGuard / compatibility** with one `CG014` finding.
+
+The workflow takes effect once the implementation and workflow files are on the repository's default branch, `main`, with Actions enabled. To enforce the verdict at merge time, require the named check in the branch rules. [Workflow setup and verification](docs/github.md) · [Monitored contracts](.github/contractguard.json)
+
+## Evaluate compatibility coverage
+
+The Phase 4 held-out evaluation found 66 of 67 expected breaks with zero false alarms. On 38 public OpenAPI documents, 11 completed analysis and all 11 flagged a removed method. The other 27 returned incomplete. The report lists the specific rule miss, parser blockers, per-rule scores, and benchmark timings. [Evaluation and support matrix](docs/evaluation.md)
+
+```sh
+npm test
+npm run test:corpus
+npm run evaluate -- --output my-results.json
+```
+
+`test:corpus` checks 211 labeled comparisons against the published baseline. `evaluate` writes a fresh measurement with expected and observed findings for each case.
+
 ## Inspect an OpenAPI contract
 
 Phase 2 reads one OpenAPI 3.0.x file and prints the operations it describes. Run these commands from the project root with Node.js 24.12+ in the 24.x series. On Windows PowerShell, `npm.cmd` also works.
@@ -72,10 +92,11 @@ The contract root defaults to the entry file's directory. Pass `--root <director
 
 - The parser accepts strict JSON and single-document YAML 1.2 in UTF-8. Duplicate keys fail. YAML aliases, anchors, explicit tags, remote references and references outside the selected root fail.
 - The supported subset includes path, query, header and cookie parameters with schemas, media-type schemas and literal examples, request bodies, status-specific and default responses, primitive types, objects, arrays, required names, primitive enums, bounds and nullability. Schema references may be recursive. A chain made entirely of references must reach a concrete object.
-- Unknown standard fields produce an explicit error. Examples of unsupported features include OpenAPI 3.1, schema composition, servers, authentication declarations, callbacks, response headers and parameter serialization options. The parser treats `x-` extensions as opaque metadata. Inspection establishes support for the modeled structure only.
+- The parser accepts literal root server URLs and optional descriptions. A changed server URL list requires deployment context and returns incomplete. Server variables and path- or operation-level servers remain unsupported.
+- Unknown standard fields produce an explicit error. Examples of unsupported features include OpenAPI 3.1, schema composition, authentication declarations, callbacks, response headers and parameter serialization options. The parser treats `x-` extensions as opaque metadata. Inspection establishes support for the modeled structure only.
 - Each load has a five-second deadline, accepts up to 32 documents, 1 MiB per file and 4 MiB in total, and caps document nesting and reference chains at 64. Parsing and normalization each have a 50,000-node work budget. The loader expects an unchanged local snapshot during a run.
 
-Run the parser tests offline after dependency installation, or use `npm test` for all three phases.
+Run the parser tests offline after dependency installation, or use `npm test` for the full unit and integration suite.
 
 ```sh
 node --test packages/contracts/parser.test.ts

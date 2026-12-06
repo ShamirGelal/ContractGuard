@@ -24,7 +24,7 @@ This file consolidates the available conversation and supplies explicitly labele
 
 **Verified achievements at preparation:** This specification was assembled. All ten implementation phases were unverified when the guide was first prepared.
 
-**Current status:** Phases 1 through 3 have met their exit criteria. Section 18 records the evidence. The [README](README.md) includes the comparison command and fixtures. Phase 4 is next.
+**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Live PR and branch-rule verification remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md)
 
 The retrieved source contained five recent turns and reported no older page. It covered API foundations, generalizability, drift, the final roadmap, and the request for this file. The earlier OpenSesame posting and its exact contents were unavailable. The user confirmed the internship-posting origin directly in this chat. Do not fabricate earlier dialogue, dates, employer requirements, architecture, incidents, or completed work.
 
@@ -625,7 +625,7 @@ Do not use production customer credentials or production mutation endpoints for 
 
 ### 13.1 Testing strategy
 
-**Confirmed direction:** Vitest; broad public-specification testing with controlled mutations; measure precision, recall, and execution time. The conversation proposed 10+ distinct specifications, 15+ supported rules, 100+ labeled scenarios, and at least 95% detection precision and recall. None were measured.
+The original targets called for public-specification testing with controlled mutations, Vitest, 10+ distinct specifications, 15+ supported rules, 100+ labeled scenarios and at least 95% detection precision and recall. The first measurements appear in section 13.3.
 
 Use these layers:
 
@@ -656,14 +656,14 @@ Candidate fixture sources discussed were GitHub, Stripe, Petstore, and DigitalOc
 
 | Measure | Target | Provenance / status |
 | --- | --- | --- |
-| Distinct API specifications | At least 10 | Conversation target; unmeasured |
-| Supported compatibility rules | At least 15 independently tested rules | Conversation target; unverified |
-| Labeled scenarios | At least 100, including compatible controls | Conversation target; not assembled |
-| Precision | At least 95% on published supported-case evaluation | Conversation target; unmeasured |
-| Recall | At least 95% on published supported-case evaluation | Conversation target; unmeasured |
+| Distinct API specifications | At least 10 | 11 authored API designs. A separate panel contains 38 public documents, including related variants. |
+| Supported compatibility rules | At least 15 independently tested rules | 19 breaking rules exercised by independently labeled held-out changes. |
+| Labeled scenarios | At least 100, including compatible controls | 135 authored, including 48 compatible controls. An additional 76 comparisons exercise upstream documents. |
+| Precision | At least 95% on published supported-case evaluation | Held-out breaking findings 66/66 (100%). Public method deletion 11/11 (100%). |
+| Recall | At least 95% on published supported-case evaluation | Held-out breaking findings 66/67 (98.5%). Public method deletion 11/38 (28.9%) with incomplete analyses included. |
 | Mandatory core regressions | All pass; no known missed mandatory breaking fixture at release | Proposed release gate |
-| Determinism | Identical comparison payload/fingerprints across 20 repeated runs | Proposed release gate |
-| Engine performance | p95 at most 2 seconds on pinned pairs up to 1 MiB per input, on a documented 2-vCPU/4-GiB reference runner, excluding network/AI | Proposed starting benchmark; calibrate openly after measurement |
+| Determinism | Identical comparison payload/fingerprints across 20 repeated runs | Each Phase 4 timing pair produced one report hash in 20 measured comparisons. |
+| Engine performance | p95 at most 2 seconds on pinned pairs up to 1 MiB per input, on a documented 2-vCPU/4-GiB reference runner, excluding network/AI | Boundary-pair fresh CLI p95 was 582 ms on the local Windows machine. Reference-runner verification remains open. |
 | Resource safety | Explicit size/depth/time limits; oversized or pathological input returns an incomplete/error result | Proposed release gate |
 | GitHub completion | p95 within 60 seconds for reference inputs, excluding optional AI; report retrieval/publish delays separately | Proposed integration target |
 | AI isolation | No change to deterministic verdicts across enabled/disabled/failing-provider cases | Proposed release gate |
@@ -675,7 +675,7 @@ Targets added here are proposals, not historical promises. If a target changes, 
 
 ## 14. Ten-phase roadmap and acceptance criteria
 
-Phases 1 through 3 have met their exit criteria. Phases 4 through 10 remain planned. Move a phase to complete only after its acceptance evidence exists. Security and suitable tests accompany every phase; phase 4 formalizes and broadens the evaluation effort.
+Phases 1 through 3 have met their exit criteria. Phase 4 has published its first evaluation. Phase 5 has passed local integration fixtures and awaits verification on GitHub. Phases 6 through 10 remain planned. Record the acceptance evidence and known shortfalls for each phase.
 
 | Phase | Build | Required exit evidence |
 | --- | --- | --- |
@@ -739,7 +739,7 @@ Always state the contract version and probe coverage. Runtime conformance and ba
 
 | Item | Current assumption / unresolved choice |
 | --- | --- |
-| Existing implementation | The workspace contains the course API and consumer, OpenAPI loader and inspector, deterministic comparison engine, comparison CLI, fixtures and acceptance tests. See section 18. |
+| Existing implementation | The workspace contains the course API and consumer, OpenAPI loader and inspector, deterministic comparison engine and CLI, fixtures, acceptance tests, a repeatable evaluation and a GitHub Actions integration. See section 18. |
 | Original OpenSesame posting | Internship-posting origin confirmed by user; exact posting text, requirements, and date unavailable. |
 | Contract source of truth | Providers maintain accurate versioned OpenAPI files. Static checks inherit inaccuracies until runtime probes are added. |
 | OpenAPI support | Start with a published 3.0.x subset. 3.1 and later need explicit adapters/tests and a support decision. |
@@ -747,7 +747,7 @@ Always state the contract version and probe coverage. Runtime conformance and ba
 | Baseline selection | Base-tip versus head proposed as default. Decide and document exceptions for merge-base, release-tag, or deployed baselines. |
 | Parser/resolver libraries | Phase 2 pins `yaml@2.9.1` (ISC) and implements root-confined local references and normalization in TypeScript. The README records the supported subset. |
 | LLM provider/model | Claude was discussed; exact model, account, region, retention policy, and budget remain unselected. |
-| GitHub integration | Actions first; hosted App in phase 9 proposed. Exact permissions and distribution model need implementation review. |
+| GitHub integration | The Phase 5 workflow runs from the trusted main branch and separates a read-only scan from check publication. A hosted App is proposed for phase 9. |
 | Consumer analysis | Only authorized registered snapshots and supported TypeScript patterns; mappings are required where inference is insufficient. |
 | AWS region and accounts | Unselected. Choose with budget, data handling, and operational needs; do not invent deployed resources. |
 | Dashboard identity | Managed OIDC/Cognito proposed; repository authorization must be designed and tested separately. |
@@ -822,7 +822,26 @@ In addition to the MVP: measured TypeScript evidence analysis, a faithful authen
 - The course pair produced one `CG014` finding on the response property `credits`, with integer and string evidence and exit 1. The readings fixtures exercised removal of `GET /readings` (exit 1), wider request and narrower response types (exit 0), and an invalid operation (exit 2).
 - All 13 comparison tests passed. Twenty independent CLI processes produced identical JSON bytes and exit 1 for the course pair. The SHA-256 of this report output was `83a8e04ad76e3865ed349e3300a274a6e0a1d457c0a6f5221e2561ca5a93b326`. The full Node 24.22.1 sandbox run passed 37 tests with zero failures and one skipped Phase 2 directory-link test. Phase 1 used local pipes for HTTP. [Engine and CLI tests](packages/engine/compare.test.ts)
 - The built-in policy blocks incomplete analysis and retains established breaks alongside comparison diagnostics. The implemented subset includes directional types, primitive enums, nullability, required properties, additional properties, endpoint and parameter changes, and status/media matching. Changes to bounds, patterns and formats require review. A parser failure prevents comparison of that input. Policy files, waivers and GitHub integration have no implementation in this phase.
-- Phase 4 begins the labeled evaluation across distinct APIs. Corpus-wide precision, recall, and performance targets remain unmeasured.
+- At the close of Phase 3, corpus-wide precision, recall and performance still awaited the Phase 4 evaluation.
+
+### Phase 4 evaluation record
+
+**First baseline measured December 5, 2026. Report `P4-20261205-01`.**
+
+- Published a locked corpus, finding-level scoring with held-out API families, a rule support matrix and a repeatable performance benchmark. All 211 labeled comparisons reproduced their recorded behavior in the regression check. [Evaluation report](docs/evaluation.md) · [Case-level evidence](tests/evaluation/results.json)
+- The 108 held-out scenarios exercised 19 breaking rules. The engine matched 107 scenarios exactly. It missed the request type change from number to integer when both versions required an offset of at least 2. A request with `offset=2.5` demonstrates the incompatibility. The checker reported incomplete and blocked the pass.
+- The literal-server change in engine `0.2.0`, ruleset `2`, was developed against the public cookie-parameter example. Of the 37 other public documents, 10 completed both comparisons. On all 38, the public deletion panel detected 11 breaks and returned incomplete on 27.
+- Node 24.22.1 verification passed 37 existing tests and all nine new Vitest tests with zero failures. The sandbox skipped one directory-link setup and used Windows named pipes for sample HTTP traffic. The separate corpus regression run matched the recorded outcomes. Fresh CLI p95 was 369 ms for the course pair and 582 ms near 1 MiB on this machine.
+- Open items include proving bounded numeric type changes, improving public input coverage, evaluating future changes on fresh API families, and verifying timing on the proposed 2-vCPU, 4-GiB runner.
+
+### Phase 5 integration record
+
+**Locally verified December 6, 2026. Test report `P5-20261206-01`.**
+
+- Added PR and main-branch push workflows, a protected contract configuration and a GitHub REST adapter. The default entry is `fixtures/sample/course-v1.openapi.json`. The scan reads immutable Git blobs and produces a versioned artifact with the shared CLI report for each entry. [Setup and acceptance cases](docs/github.md)
+- All 11 integration tests passed on Node 24.22.3. The tests simulated GitHub REST responses and exercised real comparison workers. They covered compatible and breaking fork edits, malformed YAML, unsupported inputs, changes in referenced files, missing and first-baseline contracts, tampered summaries, duplicate delivery, a lost create response, changed base and head commits, rate limits and failed publication. [GitHub tests](packages/github/github.test.ts)
+- The full Windows `npm.cmd test` run on Node 26.14.0 passed 57 tests with zero failures and one OS-restricted directory-link test skipped. GitHub Actions reads the repository's Node 24.22.1 pin.
+- Live Actions execution, fork Git object access, artifact delivery, required-check enforcement and the proposed GitHub timing target remain unverified. Record the PR, commit SHAs and workflow run URL after a live run.
 
 ### Completion record template
 
@@ -856,4 +875,4 @@ Technical references used to check the proposed design:
 - [AWS Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html): event processing, retries, and partial-batch considerations.
 - [Terraform S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3): remote-state and locking configuration.
 
-Keep this file current as evidence accumulates. The next implementation step is Phase 4 evaluation and generalizability testing.
+Keep this file current as evidence accumulates. Verify the Phase 5 workflow on a live test PR and retain the Phase 4 coverage and performance gaps in the target register.

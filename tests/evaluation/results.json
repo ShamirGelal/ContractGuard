@@ -1,0 +1,6493 @@
+{
+  "format": 1,
+  "measuredAt": "2026-12-05T08:57:50.125Z",
+  "engineVersion": "0.2.0",
+  "rulesetVersion": "2",
+  "corpusSha256": "ca37b7c553cd9737db1fd23645dacb7db4ea386247a75ca558ee2a6a4da85cd4",
+  "dependencyLockSha256": "8e87283c5e0b704d091d9a0b4b7530873580a6f03cb30418a7b36dd1539b5def",
+  "codeHashes": {
+    "apps/cli/contractguard.ts": "45d6c7cb1cd116add229106567933315e33192f38b520926f4922603e738ba3e",
+    "packages/contracts/index.ts": "c9030a38204f11b9d9a22fa8e6351aca0ca8c6994a400219c2e47d7edb0b4028",
+    "packages/contracts/input.ts": "e4d2f1d3614654fe3011259807233114b0320f667236f2b2707e2514414cb8c6",
+    "packages/contracts/inspect.ts": "da42337ddc192d0afbf989d726bc6271f3657383d5ef9d0d963263e0958b924e",
+    "packages/contracts/normalize.ts": "e7d98c3a32e3dff489ba73af74c7c41fa72a5f15ca082c65b954c565c07c8fa7",
+    "packages/contracts/worker.ts": "422d0e46d06f1aebc5a0ecce70a12a22f2f3408534615dc0c10bc470ebc7c46d",
+    "packages/engine/compare.ts": "7c7bb3904f65ad4c54a7daa7db0ac174245cd06c708d681900eb8240e4ff1775",
+    "packages/engine/report.ts": "f53f8f14af1bf0c65831d0df269bc55cbe9a5acf19cb3bd16a97843dc203c11a",
+    "packages/engine/schema.ts": "22fb147b24618196213ed2466bb2464bd67abcbe733bbb41057a3f5f50b5ab16"
+  },
+  "evaluatorHashes": {
+    "tests/evaluation/benchmark.ts": "aaecc55a897c3d7ce969315c0bd02a0411cc9f44cc1bfddeb94a842e6b11cb8d",
+    "tests/evaluation/mutations.ts": "cbf560fff1f805dfa98d8788e15594c288fe797accd70e6397f3c5c7fb231b38",
+    "tests/evaluation/run.ts": "087be5575c911f985a218ecebfee702309bc136faaea9c10c575bc464a2bb955",
+    "tests/evaluation/scoring.ts": "c407d953db6dea3fa61a031231940ca7afa353433594dd202e199c7652287b8b"
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "os": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 7 258V",
+    "availableLogicalCpus": 8,
+    "visibleMemoryGiB": 31.48
+  },
+  "authored": {
+    "calibration": {
+      "cases": 27,
+      "supported": 23,
+      "abstained": 4,
+      "incompleteRate": 0.14814814814814814,
+      "verdictMatches": 27,
+      "exactMatches": 27,
+      "failures": [],
+      "duplicates": 0,
+      "breaking": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "review": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "perRule": {
+        "CG002": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG003": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG004": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG005": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG006": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG007": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG009": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG013": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG015": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG016": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG019": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG021": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    "heldout": {
+      "cases": 108,
+      "supported": 100,
+      "abstained": 9,
+      "incompleteRate": 0.08333333333333333,
+      "verdictMatches": 107,
+      "exactMatches": 107,
+      "failures": [
+        "telemetry/fractional-offset-above-bound"
+      ],
+      "duplicates": 0,
+      "breaking": {
+        "tp": 66,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9850746268656716
+      },
+      "review": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "perRule": {
+        "CG001": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG002": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG003": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG004": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG005": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG006": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG007": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG008": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8571428571428571
+        },
+        "CG009": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG011": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG012": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG013": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG014": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG015": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG016": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG019": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG020": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG021": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG023": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    "combined": {
+      "cases": 135,
+      "supported": 123,
+      "abstained": 13,
+      "incompleteRate": 0.0962962962962963,
+      "verdictMatches": 134,
+      "exactMatches": 134,
+      "failures": [
+        "telemetry/fractional-offset-above-bound"
+      ],
+      "duplicates": 0,
+      "breaking": {
+        "tp": 78,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9873417721518988
+      },
+      "review": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "perRule": {
+        "CG001": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG002": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG003": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG004": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG005": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG006": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG007": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG008": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8571428571428571
+        },
+        "CG009": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG011": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG012": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG013": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG014": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG015": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG016": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG019": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG020": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG021": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "CG023": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    "latencies": {
+      "n": 135,
+      "p50Ms": 139.6,
+      "p95Ms": 211.3,
+      "maxMs": 265.2
+    }
+  },
+  "publicCoverage": {
+    "unchanged": {
+      "cases": 38,
+      "supported": 38,
+      "abstained": 27,
+      "incompleteRate": 0.7105263157894737,
+      "verdictMatches": 11,
+      "exactMatches": 11,
+      "failures": [
+        "callbacks.json/unchanged",
+        "complex-nesting.json/unchanged",
+        "discriminators.json/unchanged",
+        "link-example.json/unchanged",
+        "parameters-style.json/unchanged",
+        "petstore-expanded.json/unchanged",
+        "petstore-simple-no-tags.json/unchanged",
+        "petstore-simple.json/unchanged",
+        "petstore.json/unchanged",
+        "polymorphism.json/unchanged",
+        "readme-extensions.json/unchanged",
+        "readme.json/unchanged",
+        "request-examples.json/unchanged",
+        "response-examples.json/unchanged",
+        "response-http-behavior.json/unchanged",
+        "response-multiple-mediatypes.json/unchanged",
+        "response-schemas.json/unchanged",
+        "schema-additional-properties.json/unchanged",
+        "schema-circular.json/unchanged",
+        "schema-deprecated.json/unchanged",
+        "schema-encoding-style.json/unchanged",
+        "schema-enums.json/unchanged",
+        "schema-types.json/unchanged",
+        "security-multiple.json/unchanged",
+        "security.json/unchanged",
+        "server-variables.json/unchanged",
+        "uspto.json/unchanged"
+      ],
+      "duplicates": 0,
+      "breaking": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "review": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "perRule": {}
+    },
+    "removed": {
+      "cases": 38,
+      "supported": 38,
+      "abstained": 27,
+      "incompleteRate": 0.7105263157894737,
+      "verdictMatches": 11,
+      "exactMatches": 11,
+      "failures": [
+        "callbacks.json/remove-method",
+        "complex-nesting.json/remove-method",
+        "discriminators.json/remove-method",
+        "link-example.json/remove-method",
+        "parameters-style.json/remove-method",
+        "petstore-expanded.json/remove-method",
+        "petstore-simple-no-tags.json/remove-method",
+        "petstore-simple.json/remove-method",
+        "petstore.json/remove-method",
+        "polymorphism.json/remove-method",
+        "readme-extensions.json/remove-method",
+        "readme.json/remove-method",
+        "request-examples.json/remove-method",
+        "response-examples.json/remove-method",
+        "response-http-behavior.json/remove-method",
+        "response-multiple-mediatypes.json/remove-method",
+        "response-schemas.json/remove-method",
+        "schema-additional-properties.json/remove-method",
+        "schema-circular.json/remove-method",
+        "schema-deprecated.json/remove-method",
+        "schema-encoding-style.json/remove-method",
+        "schema-enums.json/remove-method",
+        "schema-types.json/remove-method",
+        "security-multiple.json/remove-method",
+        "security.json/remove-method",
+        "server-variables.json/remove-method",
+        "uspto.json/remove-method"
+      ],
+      "duplicates": 0,
+      "breaking": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 27,
+        "precision": 1,
+        "recall": 0.2894736842105263
+      },
+      "review": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "perRule": {
+        "CG002": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 27,
+          "precision": 1,
+          "recall": 0.2894736842105263
+        }
+      }
+    },
+    "completedRemovalFindings": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "bench": {
+    "small": {
+      "oldBytes": 1694,
+      "newBytes": 1695,
+      "oldSha256": "b3c4b7aab442adb15444a4910fd25a27236bd07707a6ca9f366fe759fd3a64e6",
+      "newSha256": "f23e6acfc58682981f2da9eac2e3608bff8013fd0c067c20ae5e3046c7250e01"
+    },
+    "boundary": {
+      "oldBytes": 1048576,
+      "newBytes": 1048575,
+      "operations": 224,
+      "oldSha256": "e6d24094762fa07c41097e4938507323cb0ca4ddb2dd9bf9840ff7db300a12ff",
+      "newSha256": "0fae1695a22ce0a33a6bde03c5e2adff5c2b04110acd71da95b3f0142479dc00"
+    },
+    "groups": [
+      {
+        "size": "small",
+        "mode": "fresh-cli",
+        "warmup": null,
+        "trials": [
+          {
+            "ms": 359.6,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 348.9,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 339.1,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 328,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 368.8,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 340.5,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 348.6,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 346.6,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 348,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 337.3,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          }
+        ],
+        "correct": 10,
+        "n": 10,
+        "p50Ms": 346.6,
+        "p95Ms": 368.8,
+        "maxMs": 368.8
+      },
+      {
+        "size": "small",
+        "mode": "warm-parent",
+        "warmup": {
+          "ms": 138.6,
+          "code": 1,
+          "analysis": "complete",
+          "correct": true,
+          "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+        },
+        "trials": [
+          {
+            "ms": 138.3,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 136.2,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 142.3,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 138.1,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 134.4,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 135,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 134.9,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 135.1,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 144,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          },
+          {
+            "ms": 143.4,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+          }
+        ],
+        "correct": 10,
+        "n": 10,
+        "p50Ms": 136.2,
+        "p95Ms": 144,
+        "maxMs": 144
+      },
+      {
+        "size": "boundary",
+        "mode": "fresh-cli",
+        "warmup": null,
+        "trials": [
+          {
+            "ms": 565.7,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 568.8,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 574.6,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 566,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 576.8,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 582,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 569.9,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 555,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 569.4,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 561.8,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          }
+        ],
+        "correct": 10,
+        "n": 10,
+        "p50Ms": 568.8,
+        "p95Ms": 582,
+        "maxMs": 582
+      },
+      {
+        "size": "boundary",
+        "mode": "warm-parent",
+        "warmup": {
+          "ms": 376.5,
+          "code": 1,
+          "analysis": "complete",
+          "correct": true,
+          "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+        },
+        "trials": [
+          {
+            "ms": 335.1,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 335.1,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 319.9,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 324.9,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 319.2,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 323,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 313.1,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 323.5,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 314.9,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          },
+          {
+            "ms": 332.7,
+            "code": 1,
+            "analysis": "complete",
+            "correct": true,
+            "reportSha256": "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+          }
+        ],
+        "correct": 10,
+        "n": 10,
+        "p50Ms": 323,
+        "p95Ms": 335.1,
+        "maxMs": 335.1
+      }
+    ],
+    "determinism": [
+      {
+        "size": "small",
+        "repeats": 20,
+        "identical": true,
+        "reportHashes": [
+          "8c3b2ecd083ad9fbc0a546c3d0ab239658af8c804fe3e419c904e0564f3a6d51"
+        ]
+      },
+      {
+        "size": "boundary",
+        "repeats": 20,
+        "identical": true,
+        "reportHashes": [
+          "997758c85becd6c4ba363b3649e168b85a8773cec060e6c43b48e2bce1a29ae2"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "parcel/remove-lookup",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /parcels/{tracking}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /parcels/{tracking}",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 180.6,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/fractional-weight-still-valid",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 154.7,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/introduce-unknown-state",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG015",
+            "GET /parcels/{tracking}",
+            "/responses/200/content/application~1json/schema/properties/state"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG015",
+            "GET /parcels/{tracking}",
+            "/responses/200/content/application~1json/schema/properties/state"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 149.4,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/limit-to-shipped",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 150.6,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/drop-weight-guarantee",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG013",
+            "GET /parcels/{tracking}",
+            "/responses/200/content/application~1json/schema/properties/weight"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG013",
+            "GET /parcels/{tracking}",
+            "/responses/200/content/application~1json/schema/properties/weight"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 153.4,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/require-history-query",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG004",
+            "GET /parcels/{tracking}",
+            "/parameters/query/history"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG004",
+            "GET /parcels/{tracking}",
+            "/parameters/query/history"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 142.9,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/new-postcode-query",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG003",
+            "GET /parcels/{tracking}",
+            "/parameters/query/postcode"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG003",
+            "GET /parcels/{tracking}",
+            "/parameters/query/postcode"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 167.6,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/optional-postcode-query",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 158.7,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/add-route-description",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 146.7,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/response-method-rename",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [],
+        "review": [
+          [
+            "SDK002",
+            "GET /parcels/{tracking}",
+            "/operationId"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [
+          [
+            "SDK002",
+            "GET /parcels/{tracking}",
+            "/operationId"
+          ]
+        ],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.4,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/new-rate-limit-status",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG021",
+            "GET /parcels/{tracking}",
+            "/responses/429"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG021",
+            "GET /parcels/{tracking}",
+            "/responses/429"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 150.7,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/reject-newer-dialect",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 155.8,
+      "firstDiagnostic": "proposed.json#: Expected OpenAPI 3.0.x, received 3.1.0",
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/make-body-mandatory",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG005",
+            "POST /leases",
+            "/requestBody/required"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG005",
+            "POST /leases",
+            "/requestBody/required"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 144.1,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/make-duration-mandatory",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG007",
+            "POST /leases",
+            "/requestBody/content/application~1json/schema/properties/duration"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG007",
+            "POST /leases",
+            "/requestBody/content/application~1json/schema/properties/duration"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 138.2,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/new-required-deposit",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG006",
+            "POST /leases",
+            "/requestBody/content/application~1json/schema/properties/deposit"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG006",
+            "POST /leases",
+            "/requestBody/content/application~1json/schema/properties/deposit"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 147.4,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/widen-duration-to-number",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 151.1,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/reject-western-zone",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG009",
+            "POST /leases",
+            "/requestBody/content/application~1json/schema/properties/zone"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG009",
+            "POST /leases",
+            "/requestBody/content/application~1json/schema/properties/zone"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 154.5,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/accept-central-zone",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 149.8,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/allow-extra-keys",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 149.5,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/move-to-vendor-media",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG019",
+            "POST /leases",
+            "/requestBody/content/application~1json"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG019",
+            "POST /leases",
+            "/requestBody/content/application~1json"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 148.9,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/change-document-version",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 150.2,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/response-id-can-be-null",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG016",
+            "POST /leases",
+            "/responses/201/content/application~1json/schema/properties/leaseId"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG016",
+            "POST /leases",
+            "/responses/201/content/application~1json/schema/properties/leaseId"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 151.9,
+      "firstDiagnostic": null,
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "leases/unsupported-authentication",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 157.4,
+      "firstDiagnostic": "proposed.json#/security: Unsupported field",
+      "api": "leases",
+      "split": "calibration"
+    },
+    {
+      "id": "reservations/body-needed-to-book",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG005",
+            "POST /reservations",
+            "/requestBody/required"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG005",
+            "POST /reservations",
+            "/requestBody/required"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 146.3,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/null-bike-count-rejected",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG011",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/bikes"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG011",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/bikes"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 141.1,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/require-old-bike-key",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG007",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/bikes"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG007",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/bikes"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 148.3,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/require-new-discount-code",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG006",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/discount"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG006",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/discount"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 143.2,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/withdraw-fixed-fare",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG009",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/fare"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG009",
+            "POST /reservations",
+            "/requestBody/content/application~1json/schema/properties/fare"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.6,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/offer-saver-fare",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137.2,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/require-office-header",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG004",
+            "POST /reservations",
+            "/parameters/header/X-Office"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG004",
+            "POST /reservations",
+            "/parameters/header/X-Office"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.5,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/header-spelling-only",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 134.9,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/add-required-region",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG003",
+            "POST /reservations",
+            "/parameters/query/region"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG003",
+            "POST /reservations",
+            "/parameters/query/region"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.7,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/platform-always-known",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 265.2,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/remove-locator",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG012",
+            "POST /reservations",
+            "/responses/201/content/application~1json/schema/properties/locator"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG012",
+            "POST /reservations",
+            "/responses/201/content/application~1json/schema/properties/locator"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 209.6,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/body-adds-read-only-id",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 226,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "reservations/cancel-creation",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG001",
+            "POST /reservations",
+            "/path"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG001",
+            "POST /reservations",
+            "/path"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 244.7,
+      "firstDiagnostic": null,
+      "api": "reservations",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/remove-get-keep-head",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /stations/{id}/samples",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /stations/{id}/samples",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 211.3,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/number-sequence-widens",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/sequence"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/sequence"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 223.9,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/integral-watts",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 233.2,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/nullable-sequence",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG016",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/sequence"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG016",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/sequence"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 241.3,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/extend-output-quality",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG015",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/quality"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG015",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/quality"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 193.9,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/subset-output-quality",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/drop-watts-guarantee",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG013",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/watts"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG013",
+            "GET /stations/{id}/samples",
+            "/responses/200/content/application~1json/schema/items/properties/watts"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.5,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/integer-query-offset",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG008",
+            "GET /stations/{id}/samples",
+            "/parameters/query/offset/schema"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG008",
+            "GET /stations/{id}/samples",
+            "/parameters/query/offset/schema"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.6,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/optional-reading-note",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 166.1,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/shuffle-required-list",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 132,
+      "firstDiagnostic": null,
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/fractional-offset-above-bound",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG008",
+            "GET /stations/{id}/samples",
+            "/parameters/query/offset/schema"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "schema-proof"
+        ]
+      },
+      "elapsedMs": 141.9,
+      "firstDiagnostic": "Could not establish a reachable value for this change. The new request schema excludes previously allowed values (fraction).",
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "telemetry/response-size-bound",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "schema-constraint"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "schema-constraint"
+        ]
+      },
+      "elapsedMs": 137.5,
+      "firstDiagnostic": "Changed constraints require review: maxItems",
+      "api": "telemetry",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/retire-flac-uploads",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG019",
+            "PUT /assets/{asset}",
+            "/requestBody/content/audio~1flac"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG019",
+            "PUT /assets/{asset}",
+            "/requestBody/content/audio~1flac"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.2,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/accept-mpeg-uploads",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137.7,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/use-wildcard-uploads",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 138.5,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/emit-ogg",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG020",
+            "GET /assets/{asset}",
+            "/responses/200/content/audio~1ogg"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG020",
+            "GET /assets/{asset}",
+            "/responses/200/content/audio~1ogg"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 130.4,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/drop-optional-codec",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 132.6,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/audio-range-response",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG020",
+            "GET /assets/{asset}",
+            "/responses/200/content/audio~1*"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG020",
+            "GET /assets/{asset}",
+            "/responses/200/content/audio~1*"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 132.7,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/remove-upload-endpoint",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "PUT /assets/{asset}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "PUT /assets/{asset}",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 127.6,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/covered-error-status",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.9,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/new-upload-response",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG021",
+            "PUT /assets/{asset}",
+            "/responses/202"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG021",
+            "PUT /assets/{asset}",
+            "/responses/202"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 132.1,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/make-upload-optional",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 131.5,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/strip-download-body",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "unsupported-change"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported-change"
+        ]
+      },
+      "elapsedMs": 138.4,
+      "firstDiagnostic": "The new response no longer describes a body for this status.",
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "audio/require-accept-codec",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG003",
+            "GET /assets/{asset}",
+            "/parameters/query/codec"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG003",
+            "GET /assets/{asset}",
+            "/parameters/query/codec"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 141.7,
+      "firstDiagnostic": null,
+      "api": "audio",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/untyped-values",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/additionalProperties"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/additionalProperties"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 141.9,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/numeric-translations",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/additionalProperties"
+          ],
+          [
+            "CG008",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/additionalProperties"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/additionalProperties"
+          ],
+          [
+            "CG008",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/additionalProperties"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 138.8,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/no-more-translation-keys",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG023",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/additionalProperties"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG023",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/additionalProperties"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.8,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/declare-literal-key",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.1,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/slash-in-key",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/properties/en~1GB"
+          ],
+          [
+            "CG008",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/properties/en~1GB"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/properties/en~1GB"
+          ],
+          [
+            "CG008",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/properties/en~1GB"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.3,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/tilde-in-key",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/properties/~0fallback"
+          ],
+          [
+            "CG008",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/properties/~0fallback"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /locales/{code}",
+            "/responses/200/content/application~1json/schema/properties/~0fallback"
+          ],
+          [
+            "CG008",
+            "PUT /locales/{code}",
+            "/requestBody/content/application~1json/schema/properties/~0fallback"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 134.5,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/version-bump-only",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 132.6,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/expose-optional-lookup-mode",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 142.1,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/swap-response-media",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG020",
+            "GET /locales/{code}",
+            "/responses/200/content/text~1plain"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG020",
+            "GET /locales/{code}",
+            "/responses/200/content/text~1plain"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.8,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/unresolved-local-schema",
+      "expected": {
+        "analysis": "invalid",
+        "breaking": [],
+        "diagnostics": [
+          "reference"
+        ]
+      },
+      "actual": {
+        "analysis": "invalid",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "reference"
+        ]
+      },
+      "elapsedMs": 135,
+      "firstDiagnostic": "proposed.json#/paths/~1locales~1%7Bcode%7D/get/responses/200/content/application~1json/schema: Missing JSON Pointer target #/components/schemas/Missing",
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "locales/two-methods-removed",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG001",
+            "GET /locales/{code}",
+            "/path"
+          ],
+          [
+            "CG001",
+            "PUT /locales/{code}",
+            "/path"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG001",
+            "GET /locales/{code}",
+            "/path"
+          ],
+          [
+            "CG001",
+            "PUT /locales/{code}",
+            "/path"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 138.7,
+      "firstDiagnostic": null,
+      "api": "locales",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/heading-always-optional",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG013",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/heading"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG013",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/heading"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.4,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/remove-list-guarantee",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG012",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/children"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG012",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/children"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 134.9,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/fractional-depth",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/depth"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/depth"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.6,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/new-outline-style",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG015",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/style"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG015",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/style"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.5,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/subset-style",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.1,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/nullable-heading",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG016",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/heading"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG016",
+            "GET /outlines/{notebook}",
+            "/responses/200/content/application~1json/schema/properties/heading"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.8,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/add-optional-section-id",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 155.5,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/required-additional-heading-format",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 150.6,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/set-link-to-root",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 167.2,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/unsupported-composition",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 171.7,
+      "firstDiagnostic": "proposed.json#/components/schemas/Section/allOf: Unsupported field",
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/remove-entire-outline-route",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG001",
+            "GET /outlines/{notebook}",
+            "/path"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG001",
+            "GET /outlines/{notebook}",
+            "/path"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.4,
+      "firstDiagnostic": null,
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "outlines/missing-responses",
+      "expected": {
+        "analysis": "invalid",
+        "breaking": [],
+        "diagnostics": [
+          "invalid"
+        ]
+      },
+      "actual": {
+        "analysis": "invalid",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "invalid"
+        ]
+      },
+      "elapsedMs": 178.4,
+      "firstDiagnostic": "proposed.json#/paths/~1outlines~1%7Bnotebook%7D/get: Missing required field responses",
+      "api": "outlines",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/integer-units-only",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG008",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/quantity"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG008",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/quantity"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 138.4,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/reject-null-serial",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG011",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/serial"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG011",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/serial"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 141.3,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/require-condition",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG007",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/condition"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG007",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/condition"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 146.5,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/new-required-bin",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG006",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/bin"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG006",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/bin"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.2,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/withdraw-opened-items",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG009",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/condition"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG009",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/properties/condition"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.7,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/allow-a-new-condition",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/close-line-records",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG023",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/additionalProperties"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG023",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema/items/additionalProperties"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 134.9,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/relax-required-quantity",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.2,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/sample-metadata",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137.7,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/schema-array-instead-of-batch",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG008",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG008",
+            "POST /receipts/batch",
+            "/requestBody/content/application~1json/schema"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 130.6,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/change-maximum-batch",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "schema-constraint"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "schema-constraint"
+        ]
+      },
+      "elapsedMs": 131.1,
+      "firstDiagnostic": "Changed constraints require review: maxItems",
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "receipts/require-api-revision",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG003",
+            "POST /receipts/batch",
+            "/parameters/header/X-Revision"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG003",
+            "POST /receipts/batch",
+            "/parameters/header/X-Revision"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 142.9,
+      "firstDiagnostic": null,
+      "api": "receipts",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/response-add-fee",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG023",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/fee"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG023",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/fee"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.8,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/response-open-ledger",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG023",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/additionalProperties"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG023",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/additionalProperties"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/offer-euro-output",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG015",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/currency"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG015",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/currency"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.9,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/support-euro-filter",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.6,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/require-currency-filter",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG004",
+            "GET /settlements",
+            "/parameters/query/currency"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG004",
+            "GET /settlements",
+            "/parameters/query/currency"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 138.7,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/integral-totals-only",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 142.1,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/missing-total-guarantee",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG013",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/total"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG013",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/total"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.8,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/count-can-be-null",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG016",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/count"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG016",
+            "GET /settlements",
+            "/responses/200/content/application~1json/schema/properties/count"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 167.1,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/new-pending-status",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG021",
+            "GET /settlements",
+            "/responses/202"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG021",
+            "GET /settlements",
+            "/responses/202"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 143.8,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/retire-empty-success",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [],
+        "review": [
+          [
+            "CG021",
+            "GET /settlements",
+            "/responses/204"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [
+          [
+            "CG021",
+            "GET /settlements",
+            "/responses/204"
+          ]
+        ],
+        "diagnostics": []
+      },
+      "elapsedMs": 132.6,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/rename-sdk-function",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [],
+        "review": [
+          [
+            "SDK002",
+            "GET /settlements",
+            "/operationId"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [
+          [
+            "SDK002",
+            "GET /settlements",
+            "/operationId"
+          ]
+        ],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.1,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "ledger/correct-parameter-description",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.9,
+      "firstDiagnostic": null,
+      "api": "ledger",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/offer-jpeg",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG020",
+            "GET /tiles/{z}/{x}/{y}",
+            "/responses/2XX/content/image~1jpeg"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG020",
+            "GET /tiles/{z}/{x}/{y}",
+            "/responses/2XX/content/image~1jpeg"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.5,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/recognize-specific-success",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.6,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/unexpected-error-status",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG021",
+            "GET /tiles/{z}/{x}/{y}",
+            "/responses/418"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG021",
+            "GET /tiles/{z}/{x}/{y}",
+            "/responses/418"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 134.2,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/require-palette-cookie",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG004",
+            "GET /tiles/{z}/{x}/{y}",
+            "/parameters/cookie/palette"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG004",
+            "GET /tiles/{z}/{x}/{y}",
+            "/parameters/cookie/palette"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137.4,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/restrict-cookie-options",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG009",
+            "GET /tiles/{z}/{x}/{y}",
+            "/parameters/cookie/palette/schema"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG009",
+            "GET /tiles/{z}/{x}/{y}",
+            "/parameters/cookie/palette/schema"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.7,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/expand-cookie-options",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 143.4,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/wider-zoom-input",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 134.1,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/require-scale-header",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG003",
+            "GET /tiles/{z}/{x}/{y}",
+            "/parameters/header/X-Scale"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG003",
+            "GET /tiles/{z}/{x}/{y}",
+            "/parameters/header/X-Scale"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.4,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/optional-scale-header",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 164.1,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/document-cache-behavior",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 129.7,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/remove-get-leave-template",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /tiles/{z}/{x}/{y}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /tiles/{z}/{x}/{y}",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.9,
+      "firstDiagnostic": null,
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "tiles/unsupported-cookie-serialization",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 138.5,
+      "firstDiagnostic": "proposed.json#/paths/~1tiles~1%7Bz%7D~1%7Bx%7D~1%7By%7D/get/parameters/0/style: Unsupported field",
+      "api": "tiles",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/require-write-only-secret",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG007",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json/schema/properties/secret"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG007",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json/schema/properties/secret"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.6,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/mark-read-only-revision-required",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.4,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/extra-patch-keys-allowed",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/add-required-compression",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG006",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json/schema/properties/compress"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG006",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json/schema/properties/compress"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.7,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/remove-csv-mode",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG009",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json/schema/properties/mode"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG009",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json/schema/properties/mode"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 136.8,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/allow-parquet-mode",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.7,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/get-output-can-fail",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG015",
+            "GET /exports/{key}",
+            "/responses/200/content/application~1json/schema/properties/phase"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG015",
+            "GET /exports/{key}",
+            "/responses/200/content/application~1json/schema/properties/phase"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 145.9,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/get-output-rows-as-text",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG014",
+            "GET /exports/{key}",
+            "/responses/200/content/application~1json/schema/properties/rows"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG014",
+            "GET /exports/{key}",
+            "/responses/200/content/application~1json/schema/properties/rows"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.3,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/remove-patch-representation",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG019",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG019",
+            "PATCH /exports/{key}",
+            "/requestBody/content/application~1json"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 135.7,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/mixed-break-and-unknown",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [
+          [
+            "CG002",
+            "PATCH /exports/{key}",
+            "/method"
+          ]
+        ],
+        "diagnostics": [
+          "schema-constraint"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "breaking",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [
+          [
+            "CG002",
+            "PATCH /exports/{key}",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": [
+          "schema-constraint"
+        ]
+      },
+      "elapsedMs": 139.7,
+      "firstDiagnostic": "Changed constraints require review: minimum",
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/runtime-example-only",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 143.1,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "exports/missing-field-guarantee",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG012",
+            "GET /exports/{key}",
+            "/responses/200/content/application~1json/schema/properties/rows"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG012",
+            "GET /exports/{key}",
+            "/responses/200/content/application~1json/schema/properties/rows"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137.7,
+      "firstDiagnostic": null,
+      "api": "exports",
+      "split": "heldout"
+    },
+    {
+      "id": "parcel/literal-server-description",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 141.1,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/server-move-needs-review",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "server-change"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "server-change"
+        ]
+      },
+      "elapsedMs": 137.2,
+      "firstDiagnostic": "Changed server URLs require deployment context.",
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/default-server",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140,
+      "firstDiagnostic": null,
+      "api": "parcel",
+      "split": "calibration"
+    },
+    {
+      "id": "parcel/server-variables",
+      "expected": {
+        "analysis": "partial",
+        "breaking": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 137.2,
+      "firstDiagnostic": "proposed.json#/servers/0/variables: Unsupported field",
+      "api": "parcel",
+      "split": "calibration"
+    }
+  ],
+  "publicCases": [
+    {
+      "id": "callbacks.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 134.2,
+      "firstDiagnostic": "callbacks.json#/paths/~1streams/post/callbacks: Unsupported field"
+    },
+    {
+      "id": "callbacks.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /streams",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 135.3,
+      "firstDiagnostic": "callbacks.json#/paths/~1streams/post/callbacks: Unsupported field"
+    },
+    {
+      "id": "circular-paths.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 144.9,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "circular-paths.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137.5,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "circular.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "circular.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.6,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "complex-nesting.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 144.3,
+      "firstDiagnostic": "complex-nesting.json#/components/schemas/ObjectOfObjectsAndArrays/properties/arrayOfObjects: Reference siblings are unsupported"
+    },
+    {
+      "id": "complex-nesting.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/top-level-array",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 144.3,
+      "firstDiagnostic": "complex-nesting.json#/components/schemas/ObjectOfObjectsAndArrays/properties/arrayOfObjects: Reference siblings are unsupported"
+    },
+    {
+      "id": "discriminators.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 148.4,
+      "firstDiagnostic": "discriminators.json#/tags: Unsupported field"
+    },
+    {
+      "id": "discriminators.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "PATCH /discriminator-with-mapping",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 164.9,
+      "firstDiagnostic": "discriminators.json#/tags: Unsupported field"
+    },
+    {
+      "id": "file-uploads.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 140.5,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "file-uploads.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/image-png",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/image-png",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 132.2,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "form-data.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.3,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "form-data.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 137,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "http-status-codes.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 181.6,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "http-status-codes.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /status/100",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /status/100",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 176.3,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "link-example.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 151.3,
+      "firstDiagnostic": "link-example.json#/components/links: Unsupported field"
+    },
+    {
+      "id": "link-example.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /2.0/repositories/{username}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 142.6,
+      "firstDiagnostic": "link-example.json#/components/links: Unsupported field"
+    },
+    {
+      "id": "parameters-common.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 139.6,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "parameters-common.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/{id}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/{id}",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 144.1,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "parameters-cookies.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 146.2,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "parameters-cookies.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /post",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "POST /post",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 146.3,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "parameters-extreme.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 145.3,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "parameters-extreme.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/all-param-types/{id}/{id2}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/all-param-types/{id}/{id2}",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 144.8,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "parameters-style.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 162.7,
+      "firstDiagnostic": "parameters-style.json#/tags: Unsupported field"
+    },
+    {
+      "id": "parameters-style.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/form-data",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 176.6,
+      "firstDiagnostic": "parameters-style.json#/tags: Unsupported field"
+    },
+    {
+      "id": "petstore-expanded.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 147.4,
+      "firstDiagnostic": "petstore-expanded.json#/info/contact: Unsupported field"
+    },
+    {
+      "id": "petstore-expanded.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /pets",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 147.4,
+      "firstDiagnostic": "petstore-expanded.json#/info/contact: Unsupported field"
+    },
+    {
+      "id": "petstore-simple-no-tags.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 196.4,
+      "firstDiagnostic": "petstore-simple-no-tags.json#/components/securitySchemes: Unsupported field"
+    },
+    {
+      "id": "petstore-simple-no-tags.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /pet/{id}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 188.1,
+      "firstDiagnostic": "petstore-simple-no-tags.json#/components/securitySchemes: Unsupported field"
+    },
+    {
+      "id": "petstore-simple.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 150.7,
+      "firstDiagnostic": "petstore-simple.json#/components/securitySchemes: Unsupported field"
+    },
+    {
+      "id": "petstore-simple.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /pet/{id}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 166.5,
+      "firstDiagnostic": "petstore-simple.json#/components/securitySchemes: Unsupported field"
+    },
+    {
+      "id": "petstore.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 148.2,
+      "firstDiagnostic": "petstore.json#/externalDocs: Unsupported field"
+    },
+    {
+      "id": "petstore.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /pet",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 159,
+      "firstDiagnostic": "petstore.json#/externalDocs: Unsupported field"
+    },
+    {
+      "id": "polymorphism.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 161.7,
+      "firstDiagnostic": "polymorphism.json#/components/schemas/Cat/allOf: Unsupported field"
+    },
+    {
+      "id": "polymorphism.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /any-of-with-type",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 169.7,
+      "firstDiagnostic": "polymorphism.json#/components/schemas/Cat/allOf: Unsupported field"
+    },
+    {
+      "id": "readme-extensions.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 164.6,
+      "firstDiagnostic": "readme-extensions.json#/tags: Unsupported field"
+    },
+    {
+      "id": "readme-extensions.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /x-code-samples",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 148.2,
+      "firstDiagnostic": "readme-extensions.json#/tags: Unsupported field"
+    },
+    {
+      "id": "readme.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 188.5,
+      "firstDiagnostic": "readme.json#/tags: Unsupported field"
+    },
+    {
+      "id": "readme.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 187.4,
+      "firstDiagnostic": "readme.json#/tags: Unsupported field"
+    },
+    {
+      "id": "request-examples.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 161.1,
+      "firstDiagnostic": "request-examples.json#/tags: Unsupported field"
+    },
+    {
+      "id": "request-examples.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /parameterExamples/{param1}/{param2}",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 167.5,
+      "firstDiagnostic": "request-examples.json#/tags: Unsupported field"
+    },
+    {
+      "id": "response-examples.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 146.8,
+      "firstDiagnostic": "response-examples.json#/components/responses/400-Response-Ref/content/application~1xml/examples: Unsupported field"
+    },
+    {
+      "id": "response-examples.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /example",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 136.5,
+      "firstDiagnostic": "response-examples.json#/components/responses/400-Response-Ref/content/application~1xml/examples: Unsupported field"
+    },
+    {
+      "id": "response-http-behavior.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 139.8,
+      "firstDiagnostic": "response-http-behavior.json#/info/license: Unsupported field"
+    },
+    {
+      "id": "response-http-behavior.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /cache",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 139.5,
+      "firstDiagnostic": "response-http-behavior.json#/info/license: Unsupported field"
+    },
+    {
+      "id": "response-multiple-mediatypes.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 174.2,
+      "firstDiagnostic": "response-multiple-mediatypes.json#/paths/~1multiple-types-multiple-examples/post/responses/200/content/application~1json/examples: Unsupported field"
+    },
+    {
+      "id": "response-multiple-mediatypes.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /multiple-types-multiple-examples",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 135.4,
+      "firstDiagnostic": "response-multiple-mediatypes.json#/paths/~1multiple-types-single-example/post/responses/200/content/application~1json/examples: Unsupported field"
+    },
+    {
+      "id": "response-schemas.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 150.9,
+      "firstDiagnostic": "response-schemas.json#/paths/~1anything~1polymorphism/get/responses/200/content/application~1json/schema/oneOf: Unsupported field"
+    },
+    {
+      "id": "response-schemas.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/array-of-objects",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 149.1,
+      "firstDiagnostic": "response-schemas.json#/paths/~1anything~1polymorphism/get/responses/200/content/application~1json/schema/oneOf: Unsupported field"
+    },
+    {
+      "id": "schema-additional-properties.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 146.5,
+      "firstDiagnostic": "schema-additional-properties.json#/paths/~1post/post/requestBody/content/application~1json/schema/properties/object%20with%20%60additionalPropeties%60%20within%20an%20allOf/allOf: Unsupported field"
+    },
+    {
+      "id": "schema-additional-properties.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /post",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 140.3,
+      "firstDiagnostic": "schema-additional-properties.json#/paths/~1post/post/requestBody/content/application~1json/schema/properties/object%20with%20%60additionalPropeties%60%20within%20an%20allOf/allOf: Unsupported field"
+    },
+    {
+      "id": "schema-circular.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 161.7,
+      "firstDiagnostic": "schema-circular.json#/paths/~1circular/put/parameters/0: This reserved header has special OpenAPI semantics"
+    },
+    {
+      "id": "schema-circular.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "PUT /circular",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 150.8,
+      "firstDiagnostic": "schema-circular.json#/paths/~1circular/put/parameters/0: This reserved header has special OpenAPI semantics"
+    },
+    {
+      "id": "schema-deprecated.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 145,
+      "firstDiagnostic": "schema-deprecated.json#/components/schemas/Pet/properties/category_alt: Reference siblings are unsupported"
+    },
+    {
+      "id": "schema-deprecated.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 141.6,
+      "firstDiagnostic": "schema-deprecated.json#/components/schemas/Pet/properties/category_alt: Reference siblings are unsupported"
+    },
+    {
+      "id": "schema-encoding-style.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 134,
+      "firstDiagnostic": "schema-encoding-style.json#/info/contact: Unsupported field"
+    },
+    {
+      "id": "schema-encoding-style.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "PUT /form/primitive",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 133.7,
+      "firstDiagnostic": "schema-encoding-style.json#/info/contact: Unsupported field"
+    },
+    {
+      "id": "schema-enums.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 139.1,
+      "firstDiagnostic": "schema-enums.json#/tags: Unsupported field"
+    },
+    {
+      "id": "schema-enums.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/strings",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 137.2,
+      "firstDiagnostic": "schema-enums.json#/tags: Unsupported field"
+    },
+    {
+      "id": "schema-types.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 157.5,
+      "firstDiagnostic": "schema-types.json#/tags: Unsupported field"
+    },
+    {
+      "id": "schema-types.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/arrays",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 164.7,
+      "firstDiagnostic": "schema-types.json#/tags: Unsupported field"
+    },
+    {
+      "id": "schema-validation.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 160.4,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "schema-validation.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/booleans",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/booleans",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 154.1,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "schema-visibility.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 133.1,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "schema-visibility.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "POST /",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 131.3,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "security-multiple.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 132.2,
+      "firstDiagnostic": "security-multiple.json#/components/securitySchemes: Unsupported field"
+    },
+    {
+      "id": "security-multiple.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "POST /anything/and",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 136.5,
+      "firstDiagnostic": "security-multiple.json#/components/securitySchemes: Unsupported field"
+    },
+    {
+      "id": "security.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 149.4,
+      "firstDiagnostic": "security.json#/tags: Unsupported field"
+    },
+    {
+      "id": "security.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /anything/apiKey",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 153,
+      "firstDiagnostic": "security.json#/tags: Unsupported field"
+    },
+    {
+      "id": "server-variables.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 141.7,
+      "firstDiagnostic": "server-variables.json#/servers/0/variables: Unsupported field"
+    },
+    {
+      "id": "server-variables.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "PUT /combo",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 135.1,
+      "firstDiagnostic": "server-variables.json#/servers/0/variables: Unsupported field"
+    },
+    {
+      "id": "star-trek.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "compatible",
+        "decision": "pass",
+        "exitCode": 0,
+        "breaking": [],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 507.8,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "star-trek.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /animal",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "complete",
+        "compatibility": "breaking",
+        "decision": "fail",
+        "exitCode": 1,
+        "breaking": [
+          [
+            "CG002",
+            "GET /animal",
+            "/method"
+          ]
+        ],
+        "review": [],
+        "diagnostics": []
+      },
+      "elapsedMs": 458.7,
+      "firstDiagnostic": null
+    },
+    {
+      "id": "uspto.json/unchanged",
+      "expected": {
+        "analysis": "complete",
+        "breaking": []
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 147.2,
+      "firstDiagnostic": "uspto.json#/tags: Unsupported field"
+    },
+    {
+      "id": "uspto.json/remove-method",
+      "expected": {
+        "analysis": "complete",
+        "breaking": [
+          [
+            "CG002",
+            "GET /",
+            "/method"
+          ]
+        ]
+      },
+      "actual": {
+        "analysis": "partial",
+        "compatibility": "unknown",
+        "decision": "incomplete",
+        "exitCode": 2,
+        "breaking": [],
+        "review": [],
+        "diagnostics": [
+          "unsupported"
+        ]
+      },
+      "elapsedMs": 159,
+      "firstDiagnostic": "uspto.json#/tags: Unsupported field"
+    }
+  ]
+}
