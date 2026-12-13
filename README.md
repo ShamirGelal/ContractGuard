@@ -2,7 +2,7 @@
 
 ## Compare two API contracts
 
-ContractGuard checks whether clients written for the old contract can still call the new API and consume its responses. It runs offline on two local OpenAPI 3.0.x files. From the project root, install dependencies with `npm ci` using Node.js 24.12+ in the 24.x series. On Windows PowerShell you can use `npm.cmd`.
+ContractGuard checks whether clients written for the old contract can still call the new API and consume its responses. It compares two local OpenAPI 3.0.x files offline by default. From the project root, install dependencies with `npm ci` using Node.js 24.12+ in the 24.x series. On Windows PowerShell you can use `npm.cmd`.
 
 ```sh
 npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json
@@ -41,6 +41,24 @@ npm run --silent compare -- fixtures/comparison/readings-v1.yaml fixtures/compar
 For a schema break, the engine checks that an example value could reach the changed location under the sending contract. If it cannot establish that, it reports uncertainty. The tool analyzes documented wire behavior. Runtime behavior and generated SDK source compatibility have separate requirements.
 
 JSON reports include analysis state, policy decision, coverage, diagnostics, rule IDs, schema locations, before/after evidence and stable finding fingerprints. Input manifests include the SHA-256 of every loaded contract file. A formatting edit can change an input hash while leaving a finding's fingerprint intact.
+
+## Explain findings and suggest fixes
+
+Add `--explain` for remediation advice. The CLI looks for `GEMINI_API_KEY` in the shell environment first, then in the Git-ignored `.env` beside ContractGuard's `package.json`. With a key, the flag authorizes up to four requests to Google Gemini per comparison using [anonymized evidence](docs/explanations.md). With no key, the CLI suggests fixes offline. Without the flag, the CLI skips the file and makes no model requests.
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --explain
+```
+
+For the course example, a caller expecting an integer can reject the new string value. In JavaScript, adding 3 to `"3"` produces `"33"`. The report puts the provider fix first, then separates the versioning alternative from changes an individual caller could make. The result still exits with code 1.
+
+Preview the [Markdown report](docs/course-change.md) locally without a model request. Add `--explain` to include Gemini's assessment of consumer impact and migration advice.
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --format markdown --output review.md
+```
+
+Use `--format json --explain` for `explanations.records` linked to findings by fingerprint. [Setup, output fields and privacy](docs/explanations.md)
 
 ## Check pull requests on GitHub
 

@@ -44,3 +44,5 @@ jobs:
       checks: write
     with:
       pull: ${{ matrix.number }}
+    secrets:
+      gemini_key: ${{ secrets.CONTRACTGUARD_GEMINI_KEY }}

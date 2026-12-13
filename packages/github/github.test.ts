@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { parse } from 'yaml';
 import { runStage } from './actions.ts';
+import { explainScan } from './explain.ts';
 import { GitHub } from './api.ts';
 import { beginCheck, currentTarget, finishCheck, name } from './check.ts';
 import { encode, preview, publication } from './presentation.ts';
@@ -91,6 +92,9 @@ test('publishes compatible, unchanged and breaking fork comparisons at the actua
     assert.equal(f.state.paths.filter(p => p.startsWith('/git/blobs/')).length,2);
     if (next === changed) {
       assert.match(result.summary,/CG014.*credits.*integer.*string/);
+      assert.match(result.summary,/Previous \| New \| Suggested action/);
+      assert.match(result.summary,/Keep credits as an integer/);
+      assert.doesNotMatch(result.summary,/AI suggestion|consumerAction/);
       assert.equal(report.entries[0].report.exitCode,1);
     }
   }
@@ -148,6 +152,13 @@ test('publisher rejects a different run, revision, path, malformed summary and f
   for (const fields of [{path:'other.json'},{lines:['bad\n::error::injection']},{decision:'pass'},{breaking:-1},{matched:2}]) {
     assert.throws(()=>publication(target,run,encode({...packet,rows:[{...packet.rows[0],...fields}]})));
   }
+  const [row] = packet.rows;
+  for (const change of [{operation:'GET /x\n## forged'}, {action:'x'.repeat(161)}, {classification:'review'}, {previous:{}}]) {
+    const changes = [{...row.changes[0],...change}];
+    assert.throws(()=>publication(target,run,encode({...packet,rows:[{...row, changes}]})));
+  }
+  row.changes[0].subject = 'x`|[open](url)`';
+  assert.match(publication(target,run,encode(packet)).summary,/x\\u0060\\u007c/);
 });
 
 test('duplicate delivery and a lost create response reconcile to one check and one result', async () => {
@@ -211,8 +222,19 @@ test('workflow pins actions to immutable commits and limits scan credentials to 
   assert.ok(trigger.on.pull_request_target.types.includes('synchronize'));
   assert.deepEqual(trigger.on.push.branches,['main']);
   assert.deepEqual(workflow.jobs.scan.permissions,{contents:'read'});
+  const steps = workflow.jobs.scan.steps;
+  const advice = steps.findIndex((s:any) => s.id === 'guidance');
+  assert.ok(advice > steps.findIndex((s:any) => s.uses?.startsWith('actions/upload-artifact@')));
+  assert.match(steps[advice].if,/vars.CONTRACTGUARD_EXPLAIN == 'true' && needs.prepare.outputs.sameRepository == 'true'/);
+  assert.equal(steps[advice]['continue-on-error'],true);
+  assert.equal(steps[advice+1]['continue-on-error'],true);
+  assert.equal(steps[advice].env.GH_TOKEN,undefined);
+  assert.equal(trigger.jobs.check.secrets.gemini_key, '${{ secrets.CONTRACTGUARD_GEMINI_KEY }}');
+  assert.equal(workflow.on.workflow_call.secrets.gemini_key.required, false);
+  assert.equal(steps[advice].env.GEMINI_API_KEY, '${{ secrets.gemini_key }}');
   for (const job of [trigger.jobs.discover,...Object.values<any>(workflow.jobs)]) {
     for (const step of job.steps) {
+      if (step.id !== 'guidance') assert.ok(!JSON.stringify(step).includes('gemini_key'));
       if (step.uses) assert.match(step.uses,/@[a-f0-9]{40}$/);
       if (step.uses?.startsWith('actions/checkout@')) {
         assert.equal(step.with.ref,'$'+'{{ github.workflow_sha }}');
@@ -243,12 +265,14 @@ test('Actions stage outputs connect discovery, preparation, archived evidence an
   assert.equal((await outputs()).pulls,'[3]');
   await runStage('prepare');
   const prepared = await outputs();
+  assert.equal(prepared.sameRepository,'false');
   process.env.EXPECTED_TARGET = prepared.target;
   process.env.CHECK_ID = prepared.check;
   await runStage('scan');
   const artifact = JSON.parse(await readFile(join(temp,'contractguard-report.json'),'utf8'));
   assert.equal(artifact.target.head,head);
   assert.equal(artifact.entries[0].report.findings[0].ruleId,'CG014');
+  await assert.rejects(explainScan(), /Untrusted explanation target/);
   process.env.SCAN_PACKET = (await outputs()).packet;
   process.env.SCAN_STATUS = 'success';
   await runStage('publish');
@@ -257,4 +281,70 @@ test('Actions stage outputs connect discovery, preparation, archived evidence an
   process.env.SCAN_STATUS = 'failure';
   await assert.rejects(runStage('publish'),/Integration incomplete/);
   assert.match(f.state.check.output.title,/integration incomplete/);
+});
+
+test('same-repository guidance is separate from the required check and original artifact', async t => {
+  const temp = await mkdtemp(join(tmpdir(),'cg-guidance-'));
+  const original = process.env;
+  t.after(async () => { process.env = original; await rm(temp,{recursive:true,force:true}); });
+  const same = {...target, headRepositoryId:target.repositoryId};
+  const f = fixture({[path]:old},{[path]:changed});
+  const report = await scan(f.api,same);
+  const source = join(temp,'contractguard-report.json');
+  const evidence = JSON.stringify({...report,run});
+  const packet = encode(preview(report,run));
+  await writeFile(source,evidence);
+  process.env = {...original, GITHUB_REPOSITORY_ID:'10', PR_NUMBER:'3', EXPECTED_TARGET:encode(same),
+    TRUSTED_SHA:base, GITHUB_RUN_ID:run.id, GITHUB_RUN_ATTEMPT:run.attempt, GEMINI_API_KEY:'fixture-only',
+    RUNNER_TEMP:temp, GITHUB_STEP_SUMMARY:join(temp,'summary')};
+  let calls = 0;
+  t.mock.method(globalThis,'fetch',async () => {
+    calls++;
+    return response({error:'private failure detail',decision:'pass'},401);
+  });
+  await explainScan();
+  assert.equal(calls,1);
+  const guidance = JSON.parse(await readFile(join(temp,'contractguard-explanations.json'),'utf8'));
+  assert.equal(guidance.provider,'gemini');
+  assert.equal(guidance.records[0].path,path);
+  assert.equal(guidance.records[0].fingerprint,report.entries[0].report.findings[0].fingerprint);
+  assert.equal(guidance.records[0].status,'unavailable');
+  const summary = await readFile(join(temp,'summary'),'utf8');
+  assert.match(summary,/explanation unavailable/);
+  assert.match(summary,/Breaking change.*GET \/courses\/\{courseId\}.*credits.*Recommended fix.*Keep credits as an integer/s);
+  assert.match(summary,/Illustrative example.*"33"/s);
+  assert.doesNotMatch(summary,/private failure detail|fixture-only/);
+  assert.equal(await readFile(source,'utf8'),evidence);
+  assert.equal(publication(same,run,packet).conclusion,'failure');
+});
+
+test('successful PR guidance ranks the provider fix locally and never enters the published check', async t => {
+  const temp = await mkdtemp(join(tmpdir(),'cg-guidance-success-'));
+  const original = process.env;
+  t.after(async () => { process.env = original; await rm(temp,{recursive:true,force:true}); });
+  const same = {...target, headRepositoryId:target.repositoryId};
+  const f = fixture({[path]:old},{[path]:changed});
+  const report = await scan(f.api,same);
+  await writeFile(join(temp,'contractguard-report.json'),JSON.stringify({...report,run}));
+  process.env = {...original, GITHUB_REPOSITORY_ID:'10', PR_NUMBER:'3', EXPECTED_TARGET:encode(same),
+    TRUSTED_SHA:base, GITHUB_RUN_ID:run.id, GITHUB_RUN_ATTEMPT:run.attempt, GEMINI_API_KEY:'fixture-only',
+    RUNNER_TEMP:temp, GITHUB_STEP_SUMMARY:join(temp,'summary')};
+  let sent = '';
+  t.mock.method(globalThis,'fetch',async (_url: unknown, init: RequestInit) => {
+    sent = String(init.body);
+    const body = JSON.parse(sent);
+    const {findingId} = JSON.parse(body.input.slice(10,-11));
+    const text = JSON.stringify({findingId,possibleImpact:'Clients may concatenate text when adding values.',
+      consumerAction:'Test client arithmetic with string values.'});
+    return response({object:'interaction',model:body.model,status:'completed',
+      steps:[{type:'model_output',content:[{type:'text',text}]}]});
+  });
+  await explainScan();
+  assert.doesNotMatch(sent,/courses|credits|fixture-only|course-v1/);
+  const summary = await readFile(join(temp,'summary'),'utf8');
+  assert.match(summary,/credits.*Clients may concatenate.*Recommended fix.*Keep credits.*Alternative.*Consumer migration.*Test client arithmetic/s);
+  assert.doesNotMatch(summary,/findingId|typeChange|fixture-only/);
+  const check = publication(same,run,encode(preview(report,run)));
+  assert.equal(check.conclusion,'failure');
+  assert.doesNotMatch(check.summary,/concatenate|Test client arithmetic/);
 });

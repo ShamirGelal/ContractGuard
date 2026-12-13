@@ -32,7 +32,7 @@ The configuration allows one to eight entry files. Use a dedicated root with por
 | Situation | Check outcome |
 | --- | --- |
 | All entries have a complete pass | Success. Review warnings can accompany it. |
-| A proven break | Failure. The summary includes the operation, rule, location and old/new evidence for sampled findings. |
+| A proven break | Failure. The summary table shows the rule, operation, affected area, previous and new values, and suggested action for up to three findings per contract. |
 | Invalid input, unsupported construct, unreadable snapshot or missing entry | Failure with an incomplete result and diagnostic. |
 | New monitored contract with no old version | Failure with `first-baseline`. The proposed contract is inspected, and its initial adoption requires review. |
 | Removed monitored contract | Failure with `deleted`. |
@@ -42,6 +42,16 @@ The configuration allows one to eight entry files. Use a dedicated root with por
 The versioned `contractguard-report.json` artifact contains the repository and PR identity, base and head SHAs, baseline policy, monitored paths, run ID, attempt and each engine report. Retention is 14 days. The publisher consumes a bounded, separately validated summary from the same run. It verifies check ownership, repository, PR, revision, configuration and run identity. It renders contributor-controlled text as literal data. File annotations give aggregate counts. The JSON artifact carries full evidence.
 
 A stable check identifier covers the repository, PR, head repository, both SHAs, trusted workflow revision and configuration. Duplicate deliveries reconcile the existing check before creation. Transient errors have bounded retries. Rerun **all jobs** after an integration error so the publication attempt matches the scan attempt.
+
+## Optional explanations for same-repository pull requests
+
+The default check uses no AI. After reviewing the [external data policy and limits](explanations.md), a maintainer can save a [Gemini key](https://aistudio.google.com/apikey) as the Actions repository secret `CONTRACTGUARD_GEMINI_KEY` and set the repository variable `CONTRACTGUARD_EXPLAIN` to `true`. The workflow exposes the key as `GEMINI_API_KEY` only to the guidance step. Remove the variable to disable guidance. A contract edit cannot opt in. Forks skip the step, including when a push to `main` triggers a rescan.
+
+The scan first saves the compatibility packet and uploads `contractguard-report.json`. The PR check uses only local evidence and rule-based suggestions. Its internal version 2 packet carries bounded, validated table cells. The check publisher never reads model output.
+
+Open the workflow run from the check details to see [expanded explanations](course-change.md) for up to ten findings. A separate step gets the model key, verifies the prepared repository, revision and run identity, and reads the local report. It has no `GH_TOKEN` environment variable. The workflow summary labels model suggestions and separates provider fixes from consumer migration. The `contractguard-explanations.json` artifact covers every finding with 14-day retention. Match each entry to the original by contract path and finding fingerprint. Both optional steps use `continue-on-error` and a one-minute timeout each.
+
+To verify on GitHub, compare the same PR with the variable off and on. Check for matching decisions and fingerprints, a separate guidance artifact on the enabled run, and a skipped guidance step for fork PRs. A missing key on an enabled same-repository run should show offline advice.
 
 ## Verify the integration
 

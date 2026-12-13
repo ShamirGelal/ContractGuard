@@ -56,6 +56,7 @@ export async function runStage(mode: string) {
       return;
     }
     const id = await beginCheck(api, target, details);
+    await output('sameRepository', String(target.headRepositoryId === repoId));
     await output('target', encode(target));
     await output('check', String(id));
     await output('active', 'true');
