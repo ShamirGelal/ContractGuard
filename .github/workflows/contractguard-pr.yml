@@ -5,6 +5,9 @@ on:
       pull:
         required: true
         type: number
+    secrets:
+      gemini_key:
+        required: false
 permissions: {}
 concurrency:
   group: contractguard-pr-${{ github.repository_id }}-${{ inputs.pull }}
@@ -24,6 +27,7 @@ jobs:
       active: ${{ steps.open.outputs.active }}
       target: ${{ steps.open.outputs.target }}
       check: ${{ steps.open.outputs.check }}
+      sameRepository: ${{ steps.open.outputs.sameRepository }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -65,6 +69,24 @@ jobs:
         with:
           name: contractguard-pr-${{ inputs.pull }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/contractguard-report.json
+          if-no-files-found: error
+          retention-days: 14
+      # Optional advice runs only after the deterministic packet and artifact are complete.
+      - id: guidance
+        if: vars.CONTRACTGUARD_EXPLAIN == 'true' && needs.prepare.outputs.sameRepository == 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        run: node packages/github/explain.ts
+        env:
+          GEMINI_API_KEY: ${{ secrets.gemini_key }}
+          EXPECTED_TARGET: ${{ needs.prepare.outputs.target }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: steps.guidance.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 1
+        with:
+          name: contractguard-guidance-${{ inputs.pull }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/contractguard-explanations.json
           if-no-files-found: error
           retention-days: 14
   publish:

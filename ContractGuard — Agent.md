@@ -24,7 +24,7 @@ This file consolidates the available conversation and supplies explicitly labele
 
 **Verified achievements at preparation:** This specification was assembled. All ten implementation phases were unverified when the guide was first prepared.
 
-**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Live PR and branch-rule verification remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md)
+**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Phases 6 and 6.1 have live Gemini CLI results for the course example. Prompt 2 removed internal labels from the prose. Live fork and branch-rule checks, GitHub guidance delivery and explanation quality across other rules remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md) · [Explanations](docs/explanations.md)
 
 The retrieved source contained five recent turns and reported no older page. It covered API foundations, generalizability, drift, the final roadmap, and the request for this file. The earlier OpenSesame posting and its exact contents were unavailable. The user confirmed the internship-posting origin directly in this chat. Do not fabricate earlier dialogue, dates, employer requirements, architecture, incidents, or completed work.
 
@@ -166,7 +166,7 @@ A static compatibility result establishes nothing about unexercised runtime beha
 
 ## 5. Architecture and component boundaries
 
-**Confirmed technology direction:** TypeScript, Node.js, React, OpenAPI, GitHub APIs, an LLM API with Claude discussed as the initial example, AWS, DynamoDB, Terraform, GitHub Actions, and Vitest. Exact versions and concrete library choices were not settled. Pin supported versions during implementation after checking their official documentation.
+**Confirmed technology direction:** TypeScript, Node.js, React, OpenAPI, GitHub APIs, Google Gemini for optional explanations, AWS, DynamoDB, Terraform, GitHub Actions, and Vitest. Pin supported versions during implementation after checking their official documentation.
 
 **Proposed design:** Use one reusable core with thin adapters. Keep parsing, comparison, policy, explanations, storage, and UI separate so the CLI and hosted service produce the same verdict for the same inputs and ruleset.
 
@@ -414,21 +414,17 @@ Use least-privilege credentials, read-only repository contents where sufficient,
 
 ## 8. AI explanation and remediation
 
-**Confirmed direction:** An LLM explains deterministic findings and suggests fixes. Claude was discussed as an example provider. No provider account, model version, integration, cost, or observed explanation quality is verified.
+ContractGuard explains the change and suggests provider fixes locally. When explicitly enabled, Google Gemini can supply a possible consumer impact and a client action. Section 18 records simulated tests and two user-reported live CLI runs on the same example. Cost, latency and explanation quality across other rules remain unmeasured.
 
-**Proposed design:** A provider adapter accepts a minimal, structured finding bundle and returns validated explanatory fields. Keep the provider replaceable and optional.
+The optional provider adapter accepts a minimal, structured finding bundle and returns validated explanatory fields.
 
 ### 8.1 Inputs and output
 
-Send rule IDs, operations, relevant schema fragments, before/after evidence, deterministic rationale, and only explicitly permitted dependency evidence. Avoid whole private repositories or full specifications by default.
+The [evidence builder](packages/explanations/evidence.ts) sends a rule, classification, method, operation area, coarse before and after shapes, built-in rationale and an anonymous ID. Keep contract paths, field names, examples, raw values and fingerprints local.
 
-Request:
+Prompt 2 asks for the matching ID, a possible failure mechanism and one concrete action a client developer can take. Cache only the two validated sentences per anonymous change within a scan. Join them to each finding's local context and never print the anonymous ID.
 
-- A plain-language explanation of the specific finding.
-- Potential consumer consequences, clearly marked as possible unless evidence establishes them.
-- Remediation options such as restoring a field, a deprecation window, a compatible adapter, or a versioned endpoint.
-- References to the supplied finding IDs and any supplied consumer evidence.
-- Limitations and assumptions.
+The [local report](docs/course-change.md) identifies the endpoint and field, shows the old and new values, and explains the change. Include an illustration when the rule supports one. Prioritize preserving compatibility for existing callers, then offer an alternative and identify separate migration steps for updated clients. State what evidence was unavailable.
 
 Validate the returned schema, length, and finding references. Render it as untrusted text. Do not allow it to add executable commands, issue tool calls, alter findings, or change merge decisions.
 
@@ -666,7 +662,7 @@ Candidate fixture sources discussed were GitHub, Stripe, Petstore, and DigitalOc
 | Engine performance | p95 at most 2 seconds on pinned pairs up to 1 MiB per input, on a documented 2-vCPU/4-GiB reference runner, excluding network/AI | Boundary-pair fresh CLI p95 was 582 ms on the local Windows machine. Reference-runner verification remains open. |
 | Resource safety | Explicit size/depth/time limits; oversized or pathological input returns an incomplete/error result | Proposed release gate |
 | GitHub completion | p95 within 60 seconds for reference inputs, excluding optional AI; report retrieval/publish delays separately | Proposed integration target |
-| AI isolation | No change to deterministic verdicts across enabled/disabled/failing-provider cases | Proposed release gate |
+| AI isolation | No change to deterministic verdicts across enabled/disabled/failing-provider cases | Verified locally with simulated Gemini success, failure and forged output. See `P6-20261212-02`. |
 | Dependency evidence | At least 95% precision and 90% recall on labeled supported patterns; unresolved coverage reported | Proposed phase 7 target |
 | Tenant isolation | All defined unauthorized-access integration cases rejected | Proposed hosted release gate |
 | Runtime drift | All deliberate drift fixtures detected for exercised supported probes; unexercised operations shown | Proposed phase 10 gate |
@@ -675,7 +671,7 @@ Targets added here are proposals, not historical promises. If a target changes, 
 
 ## 14. Ten-phase roadmap and acceptance criteria
 
-Phases 1 through 3 have met their exit criteria. Phase 4 has published its first evaluation. Phase 5 has passed local integration fixtures and awaits verification on GitHub. Phases 6 through 10 remain planned. Record the acceptance evidence and known shortfalls for each phase.
+Phases 1 through 3 have met their exit criteria. Phase 4 has published its first evaluation. Phases 5 and 6 have passed local integration fixtures. The Phase 6 CLI has one live example. GitHub verification remains open. Phases 7 through 10 remain planned. Record the acceptance evidence and known shortfalls for each phase.
 
 | Phase | Build | Required exit evidence |
 | --- | --- | --- |
@@ -746,7 +742,7 @@ Always state the contract version and probe coverage. Runtime conformance and ba
 | Compatibility model | Schema-level directional compatibility with explicit consumer assumptions; no complete semantic proof. |
 | Baseline selection | Base-tip versus head proposed as default. Decide and document exceptions for merge-base, release-tag, or deployed baselines. |
 | Parser/resolver libraries | Phase 2 pins `yaml@2.9.1` (ISC) and implements root-confined local references and normalization in TypeScript. The README records the supported subset. |
-| LLM provider/model | Claude was discussed; exact model, account, region, retention policy, and budget remain unselected. |
+| LLM provider/model | Optional Google Gemini `gemini-3.5-flash-lite`. Four attempts per scan including retries. Account, region, retention and aggregate spend controls belong to the operator. |
 | GitHub integration | The Phase 5 workflow runs from the trusted main branch and separates a read-only scan from check publication. A hosted App is proposed for phase 9. |
 | Consumer analysis | Only authorized registered snapshots and supported TypeScript patterns; mappings are required where inference is insufficient. |
 | AWS region and accounts | Unselected. Choose with budget, data handling, and operational needs; do not invent deployed resources. |
@@ -843,6 +839,33 @@ In addition to the MVP: measured TypeScript evidence analysis, a faithful authen
 - The full Windows `npm.cmd test` run on Node 26.14.0 passed 57 tests with zero failures and one OS-restricted directory-link test skipped. GitHub Actions reads the repository's Node 24.22.1 pin.
 - Live Actions execution, fork Git object access, artifact delivery, required-check enforcement and the proposed GitHub timing target remain unverified. Record the PR, commit SHAs and workflow run URL after a live run.
 
+### Phase 6 explanation record
+
+**Locally verified December 12, 2026. Test report `P6-20261212-01`.** Working tree based on `7bdd3e0`, Windows, Node 24.24.0.
+
+- The CLI accepts `--explain`. The same adapter runs in a separate optional GitHub step for same-repository PRs after the comparison artifact is saved. The original findings and publisher packet stay independent of model output. [Usage and external data policy](docs/explanations.md)
+- Anonymous rule evidence excludes contract-authored strings. Each scan has a private in-memory cache, four serial attempts and a 15-second deadline. Records link to local fingerprints and retain deterministic guidance on failure.
+- All ten [explanation tests](packages/explanations/explanations.test.ts) and twelve [GitHub tests](packages/github/github.test.ts) passed. CLI comparisons retained their decisions, findings, diagnostics and exit codes with AI disabled, simulated success, missing credentials, an outage and a forged pass. The reviewed examples are authored test data. No live API request or GitHub publication was made in this verification.
+- All 211 corpus comparisons matched the prior regression baseline. The active test branch already has an example of 10 credits while the sample server returns 3. The two affected sample assertions failed before Phase 6. An isolated full `npm test` run using only the original v1 fixture from `main` (`0e0f270`) passed 68 tests with zero failures. Windows permissions skipped one directory-link test. The branch fixture was preserved.
+- Still open for the MVP are live explanation review and workflow verification, the Phase 5 fork and required-check cases, and the earlier evaluation gaps. Phase 7 is downstream TypeScript analysis. Runtime drift remains Phase 10.
+
+**Gemini migration, December 12, 2026. Test report `P6-20261212-02`.** The user selected Gemini for Phase 6. The CLI reads `GEMINI_API_KEY`. The optional Actions step uses the repository secret `CONTRACTGUARD_GEMINI_KEY`. The adapter requests stateless, structured output from the Gemini Interactions API and accepts only a completed, validated text response. All 22 explanation and GitHub tests passed, including simulated provider errors and unexpected tool steps. The isolated suite using the original v1 fixture again passed 68 tests with one Windows skip. Live Gemini and Actions verification remain open.
+
+**Local key loading, December 13, 2026. Test report `P6-20261213-01`.** The CLI reads `GEMINI_API_KEY` from the project-root `.env` when the shell variable is absent and `--explain` has findings. GitHub continues to use its separate Actions secret. All 36 engine, explanation and GitHub tests passed on Node 24.24.0. A local CLI check intercepted the request and verified the authentication header and unchanged report without contacting Gemini. Provider authentication remains unverified.
+
+**First live Gemini CLI result, December 13, 2026. Test report `P6-20261213-02`.** The user supplied terminal output for the course v1 to v2 comparison with `--explain`. One request to `gemini-3.5-flash-lite` with prompt 1 produced an accepted explanation for `CG014`. An independent offline rerun matched the operation, integer-to-string evidence and `breaking (complete, fail)` verdict and returned exit 1. The [review](docs/explanations.md#live-course-example) distinguishes a compatible provider fix from a client migration. No live GitHub run was demonstrated by this CLI result.
+
+### Phase 6.1 explanation quality record
+
+**Locally verified December 13, 2026. Test report `P6.1-20261213-01`.** Working tree based on `7bdd3e0`, Windows, Node 24.24.0.
+
+- Prompt 1 repeated an internal ID and label. Prompt 2 restricts model advice to possible impact and a client action. The CLI and Actions summary share a renderer. The required check displays only local evidence and a suggested action. [Preview](docs/course-change.md) and [version 2 explanation fields](docs/explanations.md#read-the-output).
+- All 28 explanation and GitHub tests passed. They cover cache isolation between fields, anonymous evidence, invalid responses, display escaping, review findings and unchanged decisions. All 211 corpus comparisons matched the existing regression baseline, including its known gaps.
+- The isolated suite with the original v1 course fixture from `main` passed 74 tests. Windows permissions skipped one directory-link test. The test branch's existing 10-credit example remains unchanged.
+- This test used simulated Gemini responses and GitHub publication.
+
+**Live prompt 2 review, December 13, 2026. Test report `P6.1-20261213-02`.** The user reported one accepted `gemini-3.5-flash-lite` request for the course comparison. The report kept the internal ID and `typeChange` out of the prose and separated provider fixes from client migration. An offline comparison on Node 24.24.0 reproduced `CG014`, `breaking (complete, fail)` and exit 1. Both sample servers returned valid JSON over HTTP 200. The original client computed 6 with v1 and rejected the string with v2 before addition. The [review](docs/explanations.md#prompt-2-review) explains the distinction between JSON parsing and type validation. Live GitHub delivery and evaluation across other rules remain open.
+
 ### Completion record template
 
 Use one entry per phase or release; do not prefill successful outcomes.
@@ -875,4 +898,4 @@ Technical references used to check the proposed design:
 - [AWS Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html): event processing, retries, and partial-batch considerations.
 - [Terraform S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3): remote-state and locking configuration.
 
-Keep this file current as evidence accumulates. Verify the Phase 5 workflow on a live test PR and retain the Phase 4 coverage and performance gaps in the target register.
+Keep this file current as evidence accumulates. Verify the workflow on a live test PR, review real provider output when enabled and retain the Phase 4 coverage and performance gaps in the target register.

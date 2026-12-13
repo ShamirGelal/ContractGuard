@@ -4,8 +4,11 @@ import { open, realpath, rename, unlink } from 'node:fs/promises';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { compareFiles } from '../../packages/engine/compare.ts';
 import type { Report } from '../../packages/engine/report.ts';
+import { configuredProvider, explain, type Explanations } from '../../packages/explanations/index.ts';
+import { literal, renderFinding } from '../../packages/explanations/render.ts';
 
-const usage = 'Usage: contractguard <old-file> <new-file> [--format text|json] [--output file] [--old-root dir] [--new-root dir]';
+const usage = 'Usage: contractguard <old-file> <new-file> [--format text|json|markdown] [--output file] [--old-root dir] [--new-root dir] [--explain]\n' +
+  '  --explain  Use GEMINI_API_KEY from the environment or ContractGuard root .env to send anonymized findings to Gemini. Otherwise show offline advice.';
 
 function options(args: string[]) {
   const files: string[] = [];
@@ -16,26 +19,34 @@ function options(args: string[]) {
       files.push(arg);
       continue;
     }
-    if (!['--format','--output','--old-root','--new-root'].includes(arg) || flags.has(arg)) {
+    if (!['--format','--output','--old-root','--new-root','--explain'].includes(arg) || flags.has(arg)) {
       throw new Error('Unknown or repeated option ' + arg);
     }
+    if (arg === '--explain') { flags.set(arg, 'true'); continue; }
     const value = args[++i];
     if (!value || value.startsWith('--')) throw new Error('Missing value for ' + arg);
     flags.set(arg,value);
   }
   if (files.length !== 2) throw new Error('Expected an old contract and a new contract.');
   const format = flags.get('--format') ?? 'text';
-  if (format !== 'text' && format !== 'json') throw new Error('Expected --format text or json.');
-  return { files, format, output: flags.get('--output'), roots: { old: flags.get('--old-root'), new: flags.get('--new-root') } };
+  if (!['text','json','markdown'].includes(format)) throw new Error('Expected --format text, json or markdown.');
+  return { files, format, explain: flags.has('--explain'), output: flags.get('--output'),
+    roots: { old: flags.get('--old-root'), new: flags.get('--new-root') } };
 }
 
-function render(report: Report) {
-  const lines = ['ContractGuard ' + report.compatibility + ' (' + report.analysis + ', ' + report.decision + ')'];
-  for (const f of report.findings) {
-    lines.push('',f.ruleId + ' [' + f.classification + '] ' + f.operation + ' ' + f.location,
+function render(report: Report, markdown: boolean, explanations?: Explanations) {
+  const lines = [(markdown ? '## ' : '') + 'ContractGuard ' + report.compatibility + ' (' + report.analysis + ', ' + report.decision + ')'];
+  if (explanations) lines.push('', 'AI provider ' + explanations.model + ' (prompt ' +
+    explanations.promptVersion + ', ' + explanations.requests + (explanations.requests === 1 ? ' request)' : ' requests)'));
+  for (const [i, f] of report.findings.entries()) {
+    if (explanations || markdown) lines.push('',renderFinding(f, explanations?.records[i], markdown ? 'markdown' : 'text'));
+    else lines.push('',f.ruleId + ' [' + f.classification + '] ' + f.operation + ' ' + f.location,
       '  ' + JSON.stringify(f.before) + ' -> ' + JSON.stringify(f.after), '  ' + f.reason);
   }
-  for (const d of report.diagnostics) lines.push('',[d.code,d.operation,d.location].filter(Boolean).join(' ') + ': ' + d.message);
+  for (const d of report.diagnostics) {
+    const text = [d.code,d.operation,d.location].filter(Boolean).join(' ') + ': ' + d.message;
+    lines.push('',markdown ? literal(text) : text);
+  }
   lines.push('',report.coverage.matchedOperations + ' of ' + report.coverage.oldOperations + ' baseline operations matched.');
   return lines.join('\n');
 }
@@ -76,7 +87,12 @@ async function main(args: string[]) {
   try { config = options(args); }
   catch (error) { console.error((error as Error).message + '\n' + usage); return 2; }
   const report = await compareFiles(config.files[0],config.files[1],config.roots);
-  const body = (config.format === 'json' ? JSON.stringify(report,null,2) : render(report)) + '\n';
+  // Resolve against this installation, never the contract directory or caller's working directory.
+  const provider = config.explain && report.findings.length
+    ? configuredProvider(new URL('../../.env', import.meta.url)) : undefined;
+  const explanations = config.explain ? await explain(report.findings, provider) : undefined;
+  const body = (config.format === 'json'
+    ? JSON.stringify({...report, explanations},null,2) : render(report, config.format === 'markdown', explanations)) + '\n';
   if (config.output) await writeReport(config.output,body,report,config);
   else process.stdout.write(body);
   return report.exitCode;
