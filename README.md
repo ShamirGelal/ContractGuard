@@ -44,13 +44,33 @@ JSON reports include analysis state, policy decision, coverage, diagnostics, rul
 
 ## Explain findings and suggest fixes
 
-Add `--explain` for remediation advice. The CLI looks for `GEMINI_API_KEY` in the shell environment first, then in the Git-ignored `.env` beside ContractGuard's `package.json`. With a key, the flag authorizes up to four requests to Google Gemini per comparison using [anonymized evidence](docs/explanations.md). With no key, the CLI suggests fixes offline. Without the flag, the CLI skips the file and makes no model requests.
+Add `--explain` to see why a change matters and how to fix it. Without an API key, ContractGuard provides offline advice. Gemini can add an assessment of consumer impact and a suggested migration step. The compatibility verdict stays the same either way.
 
-```sh
-npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --explain
-```
+### Optional Gemini AI setup
 
-For the course example, a caller expecting an integer can reject the new string value. In JavaScript, adding 3 to `"3"` produces `"33"`. The report puts the provider fix first, then separates the versioning alternative from changes an individual caller could make. The result still exits with code 1.
+With a key, `--explain` allows up to four requests to Gemini per comparison using [anonymized evidence](docs/explanations.md#what-leaves-the-machine). Requests may incur charges. Without `--explain`, the CLI skips `.env` and makes no model requests.
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Create a file named `.env` in the ContractGuard project root, beside `package.json`. If the file already exists, open it.
+3. Add this line, replacing `your_api_key_here` with your key, then save the file.
+
+   ```dotenv
+   GEMINI_API_KEY=your_api_key_here
+   ```
+
+   **Never commit your API key.** Git ignores the project's `.env` file. If your shell already defines `GEMINI_API_KEY`, that value takes precedence.
+
+4. Run the sample comparison from the project root. In Windows PowerShell, use `npm.cmd` in place of `npm`.
+
+   ```sh
+   npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --explain
+   ```
+
+Look for **Why it matters (AI suggestion, unverified)** to confirm Gemini supplied advice. Exit code `1` is expected because the sample contains a breaking change.
+
+### Read and export the report
+
+For the course example, a caller expecting an integer can reject the new string value. In JavaScript, adding 3 to `"3"` produces `"33"`. The report puts the provider fix first, then separates the versioning alternative from changes an individual caller could make.
 
 Preview the [Markdown report](docs/course-change.md) locally without a model request. Add `--explain` to include Gemini's assessment of consumer impact and migration advice.
 
@@ -59,6 +79,37 @@ npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/samp
 ```
 
 Use `--format json --explain` for `explanations.records` linked to findings by fingerprint. [Setup, output fields and privacy](docs/explanations.md)
+
+## Trace a breaking change to TypeScript code
+
+Use `--consumers` with a [consumer registration](apps/sample-api/consumers.json) to trace findings to specific functions in a local TypeScript or TSX snapshot. This step runs offline and needs no Gemini key.
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --consumers apps/sample-api/consumers.json
+```
+
+In the [sample client](apps/sample-api/consumer.ts), `projectedCredits()` reads `credits` on line 11. Its check on line 12 rejects a string before the addition on line 15. Both API versions return valid JSON. The type check explains why the client fails with v2. The comparison still exits with code 1.
+
+The [sample report](docs/course-impact.md) distinguishes a conflicting check from a field read or call site that needs review. Add `--format json` for the versioned `impact` object or `--format markdown --output review.md` to save a report. Add `--explain` separately for optional Gemini advice. Consumer source stays local.
+
+See [registering a consumer](docs/consumer-impact.md) for file hashes, generated clients, supported patterns and unresolved coverage. A scan with no matches cannot establish that a change is safe for every caller.
+
+### Test against open-source clients
+
+On [12 additional repositories](docs/consumer-replication.md), the unchanged analyzer found **39 of 75 uses (52% recall)**, including only one of 16 indirect response-field reads. Adding two SDK registrations in a follow-up run recovered 13 uses (69.3% recall). Both runs missed the 90% target and flagged none of the 54 negative controls.
+
+The [Phase 7.3 evaluation](docs/phase-7-3-evaluation.md) found 201 of 205 uses with reviewed import mappings or with the corresponding helper files, 30 of 30 on the previous seven clients and 46 of 47 on 11 new clients. The original 40 files without the extra mappings still yielded 147 of 205. Snapshot preparation matters. Use [`--include-imports`](docs/consumer-impact.md#register-a-consumer) when preparing a registration.
+
+```sh
+node tests/impact/oss/run.ts --fetch --check --target
+node tests/impact/oss/run.ts --linked --fetch --check --target
+node tests/impact/oss/run.ts --holdout --fetch --check --target
+node tests/impact/oss/run.ts --validation --fetch --check --target
+node tests/impact/oss/run.ts --replication --fetch --check
+node tests/impact/oss/run.ts --replication-sdk --fetch --check
+```
+
+The first run fetches pinned public files from GitHub and verifies their hashes. Later runs can omit `--fetch` for offline use. Add `--json` for individual matches and misses. `--check` verifies the published counts. `--target` requires at least 90% recall, at least 95% precision and zero flagged controls. The evaluation never executes downloaded code or contacts Gemini.
 
 ## Check pull requests on GitHub
 

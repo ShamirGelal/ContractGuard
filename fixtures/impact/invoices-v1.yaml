@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info: { title: Invoice service, version: '1.0' }
+paths:
+  /invoices/{id}:
+    get:
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Invoice
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total]
+                properties:
+                  total: { type: integer }
+                  tax: { type: number }

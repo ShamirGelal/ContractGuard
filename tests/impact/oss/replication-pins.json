@@ -1,0 +1,129 @@
+[
+  {
+    "repository": "calibreapp/image-actions",
+    "revision": "66830b91455640a2f36fd66cec124187d8edd297",
+    "license": "GPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/get-changed-images.ts": "5202146300bad16906168715817e61ea65863a71f455a91e2c8d3db75e1047e1",
+      "src/github-commit.ts": "064f973b0919543c8f34f69e74e001bbecec1c12ce98ac065d65caab7fc02ccd",
+      "src/github-pr-comment.ts": "af8c97086553be86a324d56aee98d3741bb36dace9d38d49aaa76eba9158c9c5"
+    }
+  },
+  {
+    "repository": "villesau/ai-codereviewer",
+    "revision": "a9a064dfa1db8c83f40ef63f6e247fa09c935ed6",
+    "license": "MIT",
+    "licensePath": "LICENCE",
+    "files": {
+      "src/main.ts": "5745465dbfba954784890b5cb69e031d5f8ddcbd003f4a575693ca868d0c6dda"
+    }
+  },
+  {
+    "repository": "hmarr/auto-approve-action",
+    "revision": "05a696a09d381a5a0d142c755f7eacbb19eb6525",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/approve.ts": "61dddee335c333cea38a50cde167cf7095341bc80cb1f79c59cf9a5f6da0c6cd"
+    }
+  },
+  {
+    "repository": "kentaro-m/auto-assign-action",
+    "revision": "6776ca45a3375542b40d20bb6f8eb80ee9624cf7",
+    "license": "MIT",
+    "licensePath": "LICENCE",
+    "files": {
+      "src/pull_request.ts": "b2c51d1855b78beb1844fa1abca9e4b14171aa0b5c779965db9bba581375c88b",
+      "src/utils.ts": "27babecd68d689170718ea9e47fa87d9bc7c3f6d8f5c2cc39f89d85f1d12f5bc"
+    },
+    "dependencies": {
+      "src/types.ts": "29ca4a42ba01af200b9668a15d8c6facbfe15c7c15ea6f28622655122cdfc655"
+    }
+  },
+  {
+    "repository": "MishaKav/pytest-coverage-comment",
+    "revision": "38c3e0798b1109df8cfeac8eabd2d492c5485f46",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/index.ts": "e84d4eb8ff60ba8d89ae9bdad856e39c6bef579a6ac074bafed5d4a687352200"
+    }
+  },
+  {
+    "repository": "kentaro-m/auto-assign",
+    "revision": "a31f3dea3b3300efec3950ec79e7a495730ea549",
+    "license": "ISC",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/handler.ts": "2a7aeda9ba138cba7074f4ad6d90e0890f29cc45769cc63998276738dd6f20dd"
+    }
+  },
+  {
+    "repository": "chinthakagodawita/autoupdate",
+    "revision": "0707656cd062a3b0cf8fa9b2cda1d1404d74437e",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/autoupdater.ts": "e9cd2616357d50bd2d0941d140b8b0422189d12a3c8b2279c2db165372f0b211"
+    }
+  },
+  {
+    "repository": "Madrapps/jacoco-report",
+    "revision": "e479eff67ddcf7b62673507fe303078800920e06",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/action.ts": "03c15ff591f490efccbad2be1db2bb28574ff6da8bc6481b47d7c0a34b1936f5"
+    }
+  },
+  {
+    "repository": "winnin/farol",
+    "revision": "28a309d5605fb1b6f7d6f8fc407303d31f01d0f7",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github/client.ts": "95a8f9bddc274f827a259a89ac40091daeadd592085940292ccba4fab02bb596"
+    }
+  },
+  {
+    "repository": "AlexSim93/pull-request-analytics-action",
+    "revision": "2393847d9ed95dbecf321a527f7402aeb3012040",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/createOutput.ts": "6456144b449f761fdc7e82e231b14a0f58d7af347f639c8370d67744b5cbfa64",
+      "src/requests/clearComments.ts": "37b62754f20a2a1f402f688b4840d9b9cfd879ff781d14d95cafb083b73efe9c",
+      "src/requests/createComment.ts": "36a284c71f5ca3d6206983e37f96650c5c1c0553ee9a36d4aba02f9c81d6b4ab",
+      "src/requests/createIssue.ts": "374ca24b98bba2b1c073f79471c987d76d76445481b2b8a7bd370c8ef0c7f43d",
+      "src/requests/getPullRequestData.ts": "00ba7609237f408c79be3eac6620acba036a77a0f84d20c9bdf39dea8dc5e08a",
+      "src/requests/getPullRequests.ts": "f4ee260f1552635bac2196a324b6df50bb5963a8352fc06816b6fc39f29dd0f4",
+      "src/requests/getRateLimit.ts": "c7d0551fec1ff76069bb98875975cf5e8435cfa9533a0316e6ebbe23e599c273"
+    },
+    "dependencies": {
+      "src/octokit/index.ts": "5c3cbcae3e8ca083bb74c8132f72239562c76784e7aa29f3eae32eb835ed4223",
+      "src/octokit/octokit.ts": "f3e3ace21167e5fa49488b9b3ff9e532577e338fb3c62da1836e7a4901ec4fb6",
+      "src/requests/index.ts": "2b64a89a0f828955d2b49e5ba10eaad4cf0709a16728c2f0567655ec1ca3a3a7"
+    }
+  },
+  {
+    "repository": "afc163/surge-preview",
+    "revision": "121c0d4aa75baa5d70a6580c9e82aef561110bb1",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/comment.ts": "4c4733406a7c295d629ba1ed468e7f1fdf25c2ba2ea214a704f618e115f399d1",
+      "src/commentToPullRequest.ts": "c146601796749dc095d2d5882cf6129b22bf578b3f33e34deea4677a32285b6e",
+      "src/main.ts": "6f8cbfea49a5a1b681032c877002aecda810f66573950f668d4f8b0ed207965c"
+    }
+  },
+  {
+    "repository": "borchero/terraform-plan-comment",
+    "revision": "19cceabd2371b509b51760bdc5116dbedc940d7b",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/comment.ts": "dc7f58adfdd8610c12adb95b638eed5bd2fc14ffff5cd0f8641321356f16da99"
+    }
+  }
+]

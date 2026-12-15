@@ -1,0 +1,172 @@
+[
+  {
+    "repository": "github/rest-api-description",
+    "revision": "0c949b6ae5e662b4f8bbb697f0a73bb543e400fc",
+    "license": "MIT",
+    "licensePath": "LICENSE.md",
+    "files": {
+      "descriptions/api.github.com/api.github.com.2022-11-28.json": "c484d26d9829c07f7675b248404cf5b247ead6c8d60c6986109f700df8fbc495"
+    }
+  },
+  {
+    "repository": "immich-app/immich",
+    "revision": "a24ee80125fa0450527b52065fc80d4c57e82e19",
+    "license": "AGPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "open-api/immich-openapi-specs.json": "82a27e60db236f2ba75ae5d4ec442f39fddf6e0e604be7185068136f18017fae",
+      "packages/cli/src/commands/asset.ts": "9a2e1ef7705c752e1d45e64d29e06d889062233e4cd17276d602ba17176cf0c2",
+      "packages/cli/src/commands/auth.ts": "97151691ba8d22960ce24168c0a40f7155ae0aad8c57f4ee4abcc0a9c9bc2b70",
+      "packages/cli/src/commands/server-info.ts": "a0e8f2091a9d7aa2fb6c8538b6a4d4bbbaa4bcb46bc2ed45fdc8fe069b9f1c0f",
+      "web/src/lib/queries/activity.query.ts": "4e81c28dabe938110a7bf03ad950104f522abfea0e82ef267096b4214ccf9c48",
+      "web/src/lib/queries/album.query.ts": "4ff499fb3b505365f22b12f6cdbf00afadbcc5de77fefee2204b628ed82e5300",
+      "web/src/lib/queries/asset.query.ts": "eab7bc053a8916e28aa94da69ef18e7a239c585cc4053d9533abe9919dc1b978",
+      "web/src/lib/queries/config-admin.query.ts": "ee4c83193e7d822c7565ba39b5e5e03464c0e3475f84ca7b163cc1d97a0edb0a",
+      "web/src/lib/queries/person.query.ts": "e2089f6a36345790a17054a05843458332a787dae80f4f5eed9d65c54e31d44c",
+      "web/src/lib/queries/search.query.ts": "d8aa4bc0f81cc262ca8b7958ad1f74a99123de76dbb5c3ff70dbfdd75ff256ea",
+      "web/src/lib/queries/server-info.query.ts": "00d173907625ce354c372fe7ad3c31afb8dc011c5db7d3c6f6a7538e314bcf69",
+      "web/src/lib/queries/user.query.ts": "c0a1c1733e1cc7301f29cabacf7ffb5192b67cca5e6417a54f2cd8a7d565a32b",
+      "web/src/lib/services/album.service.ts": "a2cae07cb8100270821c0438f0fa3cf60cb50065a86cb06f5ba22fc66ecd7763",
+      "web/src/lib/services/api-key.service.ts": "a0dbbaf77fc6cdf8f9297fccc0c8bd2780dd34bd8007beb2ee1b03b00ed5d7fc",
+      "web/src/lib/services/library.service.ts": "e3e7a4af98ada6a5e8ae32fa79e953495ebeeb69d02d4326e372131d66dce53b",
+      "web/src/lib/services/passkey.service.ts": "acbd63deb0634a4a0dd205baed4fcfa6ef78817f6f22dab04c512e3f4fa771e8",
+      "web/src/lib/services/person.service.ts": "f21b75b36e76703541a6761374e8452041eba966f88812e62b1f7853af960340",
+      "web/src/lib/services/shared-link.service.ts": "6cea27687dbab2fb9b3e6b931978d611b9e058eb238b364851a6aefbe3d2b9fc",
+      "web/src/lib/services/stack.service.ts": "ec88b14261d693efbe9c98a27082170669b256595f978e2fdb344b2e6754a715",
+      "web/src/lib/services/user-admin.service.ts": "0daabd3735d22988337982d5c15900ce513e9cb9a605978c1f78b143de4e42d1",
+      "web/src/lib/services/workflow.service.ts": "472625cf77e2972657a0bcb8ba9a480e99a476da0a096863e6d03859b2e72db7"
+    }
+  },
+  {
+    "repository": "actions/checkout",
+    "revision": "f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github-api-helper.ts": "b483b4cdd5ae1e6a156405cf579ecd4390cf1c10727c4eac73f1b69fa64af1a1",
+      "src/ref-helper.ts": "c6691be71e698dffb0d7ddeb7eb7363ffa50250df376ec5e55a63d4a86af4d33"
+    }
+  },
+  {
+    "repository": "actions/labeler",
+    "revision": "a12924890132b5b4f2332a8ca369c5f4bccc0a19",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/api/add-labels.ts": "777579bb4410c8111ea899ee024bf2591d27e1a9f9769456af4b906952f2bd60",
+      "src/api/get-changed-files.ts": "b19a3b5bbe25aa718f6204eef7192ee5fa06935a0c44d214683b6b75b1d3732c",
+      "src/api/get-changed-pull-requests.ts": "75b68a65a0d3941afa50d044b66b372239b66e317887e6b505c52602e608207a",
+      "src/api/get-content.ts": "7006f31f1c2ca80b130b781d99262d3b480917ad7325473f6f17d97e96c00d45"
+    }
+  },
+  {
+    "repository": "actions/stale",
+    "revision": "6238f13463b150810b59a13e67ef5ebee7d09418",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/classes/issues-processor.ts": "72378c9f39a4b0f6ef7d51e091d2320c4c623e8d7b92774df472d825023eaac1"
+    }
+  },
+  {
+    "repository": "actions/first-interaction",
+    "revision": "a1db7729b356323c7988c20ed6f0d33fe31297be",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "12a13ba9b9af2d4669b05a2821d168f8d64769e968ef2d16609aa59a11365b84"
+    }
+  },
+  {
+    "repository": "peter-evans/create-pull-request",
+    "revision": "197560e40247a4a511e4a792e6dbcfbcabd37b03",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github-helper.ts": "499c903671196413e679340db73fca158f9b4a30de1d8bac161d284f8c947b5e"
+    }
+  },
+  {
+    "repository": "peter-evans/create-or-update-comment",
+    "revision": "53bb879dae21b4ebf0fd46fa5f5d8759e0995e88",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/create-or-update-comment.ts": "102652fe8b3bf85578f4f3f4705f14bdc5f2f3feb8aecf1e05bdf601ce7980a4"
+    }
+  },
+  {
+    "repository": "peter-evans/find-comment",
+    "revision": "22212692a65f6815a8ae74302d55e939da5a754e",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/find.ts": "b12ee4b56fe8510a0905fe9b530b736d941b2ee91f77de383471262ec64e77ff"
+    }
+  },
+  {
+    "repository": "softprops/action-gh-release",
+    "revision": "5a36e001e7b9eb3028ec19a661393b97f050f7ac",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github.ts": "aa1a04c8c80ccb126e200ebc5d7a7458d8115f9404f36a0e186744d30a6329b4"
+    }
+  },
+  {
+    "repository": "dorny/paths-filter",
+    "revision": "f3360c560367c9daf72b88c0e6164162034c5721",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "448afbd3b483e6c20044f77ccc21ca0bed3b2bdce5e749b31a47e4be146160e6"
+    }
+  },
+  {
+    "repository": "changesets/action",
+    "revision": "615034bb14e5d240e559f941ce9769beb5e14fb0",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github.ts": "0f4988aed4bae1df81ea1683f627e3220749f820ab24273f991bea2d13332115",
+      "src/pr-comment/index.ts": "480b0c6fc6d304495f42bf992359ee6013b7a2560f7230ad40c69b4eecf0950a"
+    }
+  },
+  {
+    "repository": "actions/dependency-review-action",
+    "revision": "789feb0d345fabae66e2f42aa6c3e49ff814c35a",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/comment-pr.ts": "b8c2c35a1ae1d03dad5c792fb182d1c4d605617ac1651fc54f29a1db301b5fee",
+      "src/config.ts": "80242643685ae81decef92fe2d26a931923db5dd79359ce088207f406e62ad44"
+    }
+  },
+  {
+    "repository": "release-drafter/release-drafter",
+    "revision": "edddf1e8d377fc538e783e262a58c40e957d7f72",
+    "license": "ISC",
+    "licensePath": "LICENSE",
+    "files": {
+      "packages/github-adapter/src/index.ts": "292d607dcd97aa7ae1b9399171c2e231f528ef5d4315f669898ea6cdd09fe36d"
+    }
+  },
+  {
+    "repository": "varun-raj/immich-power-tools",
+    "revision": "718bdeff5d9b6a2f7ab5d3c9ed2e7604440dacc5",
+    "license": "AGPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/pages/api/albums/merge.ts": "02dd1712b58aa334c3935db9a44d5f8e9203cb9514c7965531133341774dcf90"
+    }
+  },
+  {
+    "repository": "alangrainger/immich-public-proxy",
+    "revision": "8529715818acca29aa2ad6d4e3228cf6f9c7b692",
+    "license": "AGPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "shared/src/immich/client.ts": "b097a6a12f89db2b62484f7ca3a16663094101e63c5035b1d36808503f079e67"
+    }
+  }
+]

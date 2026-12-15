@@ -1,0 +1,102 @@
+[
+  {
+    "repository": "peter-evans/create-or-update-project-card",
+    "revision": "0328ccdce49998763ca888c908c09802fb5772ec",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "9d4e1b38755004e8c6083ebb4bdab829777ae0309184e90f0e35f66e50c208e6"
+    }
+  },
+  {
+    "repository": "actions-ecosystem/action-create-comment",
+    "revision": "2d454408d85bd2179062b5cdec3ca153dee48096",
+    "license": "Apache-2.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "e7968b0c042e7912d220b2ee02ab059e91ff6517522c88096978e962501db11b"
+    }
+  },
+  {
+    "repository": "actions-ecosystem/action-get-merged-pull-request",
+    "revision": "136e2f3a66a0d28e8d85094e1042ddbe5abea267",
+    "license": "Apache-2.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "4eed1021aeac5d425f0c6652ea5ed9c98ee485907cd26f814604df29de5d568e"
+    }
+  },
+  {
+    "repository": "actions-ecosystem/action-add-assignees",
+    "revision": "a73fcabd82d847c5e7433fcfdd58ef9f7e8a3993",
+    "license": "Apache-2.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "5e34a994fe5657e00fa43a848ac04de13780fd977228861ae5f0760f6feef628"
+    }
+  },
+  {
+    "repository": "jwalton/gh-find-current-pr",
+    "revision": "8adf30db44cd0384087fcff3a04664ad46798646",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "252fead5e3c91a8793952e9afb1cb7ed5a31baeda8f89bd9e7424cb55d438e7a"
+    }
+  },
+  {
+    "repository": "thollander/actions-comment-pull-request",
+    "revision": "e4a76dd2b0a3c2027c3fd84147a67c22ee4c90fa",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "83a350fae7090fb5968c82be7664f1224605254fb429404376e080b5453ad574",
+      "src/cleanup.ts": "d5b834d3c9ebdbca7e4a09c929ae7645a4405307ac2e01ae9599bd409901397b"
+    }
+  },
+  {
+    "repository": "xt0rted/pull-request-comment-branch",
+    "revision": "19dc39fb67f585a8c58f5326e493b511320fbe43",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/PullRequests.ts": "fdd6ebb7d9b7603bc12b0b0ea7ecc59452c36e899aaa6321b8cfe2b6b12c417b"
+    }
+  },
+  {
+    "repository": "peter-evans/repository-dispatch",
+    "revision": "3a4d3d07cdafaea1f8bf7da965901626f387be2e",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "3b17e7d2f1566be2f79b4c54b7a616c902dadc2c891bd4dc3530e6b581724de5"
+    }
+  },
+  {
+    "repository": "peter-evans/commit-comment",
+    "revision": "90e09813a5a04230ad5fa1d2a18772f7afc80945",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/commit-comment.ts": "5393243d0c2e01c6d71675a6f3d8ac26d455b89956de720c1fdce5f008193f38"
+    }
+  },
+  {
+    "repository": "trilom/file-changes-action",
+    "revision": "a6ca26c14274c33b15e6499323aac178af06ad4b",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/GithubHelper.ts": "2c171fa0871424fbb919902a19322b9b3bc473784bc6d4d9ae23c9dae9c43a41"
+    }
+  },
+  {
+    "repository": "JasonEtco/create-an-issue",
+    "revision": "56fdd2d6f960e970fa9d5ca3cf3884b6ba5af477",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/action.ts": "e2ea3f6881b9e859bdf5c64f8d3e36427ecee1378813d29f9c5f22d67257459a"
+    }
+  }
+]

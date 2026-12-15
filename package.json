@@ -8,9 +8,13 @@
   "scripts": {
     "start": "node apps/sample-api/server.ts",
     "consumer": "node apps/sample-api/consumer.ts",
+    "consumer:hash": "node packages/dependency-analysis/hash.ts",
     "inspect": "node packages/contracts/inspect.ts",
     "compare": "node apps/cli/contractguard.ts",
-    "test": "node --test apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts packages/github/github.test.ts packages/explanations/explanations.test.ts && npm run test:evaluation",
+    "test": "node --test apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts packages/github/github.test.ts packages/explanations/explanations.test.ts packages/dependency-analysis/impact.test.ts tests/impact/oss/oss.test.ts && npm run test:evaluation",
+    "test:impact": "node --test packages/dependency-analysis/impact.test.ts",
+    "evaluate:impact": "node tests/impact/evaluate.ts",
+    "evaluate:oss": "node tests/impact/oss/run.ts",
     "test:explanations": "node --test packages/explanations/explanations.test.ts",
     "test:github": "node --test packages/github/github.test.ts",
     "test:evaluation": "vitest run tests/evaluation/evaluation.test.ts",
@@ -18,6 +22,7 @@
     "test:corpus": "node tests/evaluation/run.ts --check"
   },
   "dependencies": {
+    "typescript": "5.9.3",
     "yaml": "2.9.1"
   },
   "devDependencies": {

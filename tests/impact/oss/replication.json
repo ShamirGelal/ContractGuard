@@ -1,0 +1,201 @@
+{
+  "calibreapp/image-actions": {
+    "src/get-changed-images.ts": [
+      [12,52,"control","number"],
+      [26,23,"pagination","pulls/list-files"]
+    ],
+    "src/github-commit.ts": [
+      [34,12,"octokit","git/create-blob"],
+      [63,22,"wrapped","git/create-blob","sha"],
+      [83,67,"control","sha"],
+      [92,30,"octokit","git/get-commit"],
+      [98,43,"control","sha"],
+      [112,25,"octokit","git/create-tree"],
+      [119,42,"wrapped","git/create-tree","sha"],
+      [121,24,"octokit","git/create-commit"],
+      [125,24,"wrapped","git/create-tree","sha"],
+      [134,41,"wrapped","git/create-commit","sha"],
+      [137,9,"octokit","git/update-ref"],
+      [141,22,"wrapped","git/create-commit","sha"]
+    ],
+    "src/github-pr-comment.ts": [
+      [9,54,"control","number"],
+      [15,10,"octokit","issues/create-comment"]
+    ]
+  },
+  "villesau/ai-codereviewer": {
+    "src/main.ts": [
+      [27,23,"control","number"],
+      [30,28,"octokit","pulls/get"],
+      [39,28,"wrapped","pulls/get","title"],
+      [49,26,"octokit","pulls/get"],
+      [201,28,"octokit","repos/compare-commits"]
+    ]
+  },
+  "hmarr/auto-approve-action": {
+    "src/approve.ts": [
+      [26,46,"control","number"],
+      [45,7,"octokit","pulls/get"],
+      [51,28,"control","sha"],
+      [137,34,"octokit","users/get-authenticated"]
+    ]
+  },
+  "kentaro-m/auto-assign-action": {
+    "src/pull_request.ts": [
+      [15,39,"control","number"],
+      [16,26,"octokit","pulls/request-reviewers"],
+      [26,40,"control","number"],
+      [27,26,"octokit","issues/add-assignees"],
+      [40,13,"control","labels"]
+    ],
+    "src/utils.ts": [
+      [109,24,"octokit","repos/get-content"]
+    ]
+  },
+  "MishaKav/pytest-coverage-comment": {
+    "src/index.ts": [
+      [63,43,"control","sha"],
+      [206,38,"octokit","issues/list-comments"],
+      [213,9,"control","body"],
+      [218,13,"octokit","issues/update-comment"],
+      [221,29,"control","id"],
+      [226,13,"octokit","issues/create-comment"],
+      [361,25,"control","html_url"],
+      [367,49,"control","sha"],
+      [619,28,"control","number"],
+      [627,13,"octokit","repos/create-commit-comment"],
+      [644,15,"octokit","issues/create-comment"],
+      [681,17,"octokit","issues/create-comment"],
+      [729,43,"control","sha"],
+      [730,43,"control","sha"],
+      [740,32,"octokit","pulls/get"],
+      [771,24,"octokit","repos/compare-commits"]
+    ]
+  },
+  "kentaro-m/auto-assign": {
+    "src/handler.ts": [
+      [32,46,"control","title"],
+      [48,36,"control","draft"],
+      [78,30,"octokit","pulls/request-reviewers"],
+      [94,30,"octokit","issues/add-assignees"]
+    ]
+  },
+  "chinthakagodawita/autoupdate": {
+    "src/autoupdater.ts": [
+      [171,29,"pagination","pulls/list"],
+      [174,38,"control","number"],
+      [193,50,"control","number"],
+      [234,54,"control","number"],
+      [266,15,"octokit","repos/compare-commits"],
+      [292,32,"control","labels"],
+      [310,49,"control","draft"],
+      [317,59,"control","draft"],
+      [345,16,"control","labels"],
+      [434,72,"control","sha"]
+    ]
+  },
+  "Madrapps/jacoco-report": {
+    "src/action.ts": [
+      [95,32,"control","sha"],
+      [101,58,"control","sha"],
+      [103,69,"control","number"],
+      [145,28,"octokit","pulls/get"],
+      [150,31,"control","sha"],
+      [157,28,"octokit","pulls/get"],
+      [162,31,"control","sha"],
+      [278,26,"octokit","repos/compare-commits"],
+      [318,28,"octokit","issues/list-comments"],
+      [322,56,"control","body"],
+      [327,74,"control","body"],
+      [329,13,"octokit","issues/update-comment"],
+      [330,29,"control","id"],
+      [340,11,"octokit","issues/create-comment"],
+      [364,26,"octokit","repos/list-pull-requests-associated-with-commit"],
+      [372,54,"control","number"]
+    ]
+  },
+  "winnin/farol": {
+    "src/github/client.ts": [
+      [89,30,"http-wrapper","issues/list-comments"],
+      [98,28,"http-wrapper","issues/create-comment"],
+      [103,28,"http-wrapper","issues/update-comment"]
+    ]
+  },
+  "AlexSim93/pull-request-analytics-action": {
+    "src/createOutput.ts": [
+      [44,33,"wrapped","issues/create","html_url"],
+      [50,41,"octokit","issues/create-comment"],
+      [53,36,"wrapped","issues/create","number"],
+      [63,41,"octokit","issues/create-comment"],
+      [66,36,"wrapped","issues/create","number"],
+      [70,35,"wrapped","issues/create","html_url"],
+      [80,39,"octokit","issues/create-comment"],
+      [83,36,"wrapped","issues/create","number"],
+      [87,35,"wrapped","issues/create","html_url"],
+      [107,35,"wrapped","issues/create","html_url"],
+      [112,56,"wrapped","issues/create","number"],
+      [122,51,"control","title"],
+      [123,40,"wrapped","issues/create-comment","html_url"],
+      [126,20,"wrapped","issues/create","number"]
+    ],
+    "src/requests/clearComments.ts": [
+      [7,26,"octokit","issues/list-comments"],
+      [13,11,"octokit","issues/delete-comment"],
+      [16,27,"control","id"]
+    ],
+    "src/requests/createComment.ts": [
+      [9,3,"octokit","issues/create-comment"]
+    ],
+    "src/requests/createIssue.ts": [
+      [24,20,"octokit","issues/update"],
+      [36,20,"octokit","issues/create"]
+    ],
+    "src/requests/getPullRequestData.ts": [
+      [12,5,"octokit","pulls/get"]
+    ],
+    "src/requests/getPullRequests.ts": [
+      [21,25,"octokit","pulls/list"]
+    ],
+    "src/requests/getRateLimit.ts": [
+      [5,3,"octokit","rate-limit/get"]
+    ]
+  },
+  "afc163/surge-preview": {
+    "src/comment.ts": [
+      [13,36,"octokit","issues/list-comments"],
+      [18,45,"control","body"],
+      [29,9,"octokit","issues/update-comment"],
+      [46,9,"octokit","issues/create-comment"],
+      [60,9,"octokit","issues/delete-comment"]
+    ],
+    "src/commentToPullRequest.ts": [
+      [42,57,"control","body"],
+      [48,18,"control","id"]
+    ],
+    "src/main.ts": [
+      [66,34,"control","sha"],
+      [73,15,"control","number"],
+      [85,28,"octokit","search/issues-and-pull-requests"],
+      [88,26,"control","number"],
+      [163,42,"control","id"]
+    ]
+  },
+  "borchero/terraform-plan-comment": {
+    "src/comment.ts": [
+      [72,95,"control","sha"],
+      [148,56,"control","number"],
+      [154,26,"pagination","issues/list-comments"],
+      [161,65,"control","body"],
+      [167,13,"octokit","issues/update-comment"],
+      [170,41,"control","id"],
+      [174,13,"octokit","issues/create-comment"],
+      [185,11,"octokit","issues/delete-comment"],
+      [188,39,"control","id"],
+      [201,26,"pagination","issues/list-comments"],
+      [204,40,"control","number"],
+      [210,17,"control","body"],
+      [211,13,"octokit","issues/delete-comment"],
+      [214,29,"control","id"]
+    ]
+  }
+}
