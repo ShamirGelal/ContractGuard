@@ -24,7 +24,7 @@ This file consolidates the available conversation and supplies explicitly labele
 
 **Verified achievements at preparation:** This specification was assembled. All ten implementation phases were unverified when the guide was first prepared.
 
-**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Phases 6 and 6.1 have live Gemini CLI results for the course example. Phase 7 traces registered TypeScript consumers locally. The [Phase 7.3 evaluation](docs/phase-7-3-evaluation.md) found 277 of 282 labeled uses with reviewed registrations. The [12-project replication](docs/consumer-replication.md) found 39 of 75 uses. SDK recognition and response tracing still limit recall. Live fork and branch-rule checks, GitHub guidance delivery, broader explanation review and improved consumer coverage remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md) · [Explanations](docs/explanations.md) · [Consumer analysis](docs/consumer-impact.md)
+**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Phases 6 and 6.1 have live Gemini CLI results for the course example. Phase 7 traces registered TypeScript consumers locally. [Phase 7.5](docs/phase-7-5-evaluation.md) retained 350 of 357 labeled uses across the first 45 projects. On the next 16 projects, recall improved from [43/139](docs/phase-7-4-independent.md) to 127/139 after development on that set. Live fork and branch-rule checks, GitHub guidance delivery, broader explanation review and evaluation on unseen consumers remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md) · [Explanations](docs/explanations.md) · [Consumer analysis](docs/consumer-impact.md)
 
 The retrieved source contained five recent turns and reported no older page. It covered API foundations, generalizability, drift, the final roadmap, and the request for this file. The earlier OpenSesame posting and its exact contents were unavailable. The user confirmed the internship-posting origin directly in this chat. Do not fabricate earlier dialogue, dates, employer requirements, architecture, incidents, or completed work.
 
@@ -663,7 +663,7 @@ Candidate fixture sources discussed were GitHub, Stripe, Petstore, and DigitalOc
 | Resource safety | Explicit size/depth/time limits; oversized or pathological input returns an incomplete/error result | Proposed release gate |
 | GitHub completion | p95 within 60 seconds for reference inputs, excluding optional AI; report retrieval/publish delays separately | Proposed integration target |
 | AI isolation | No change to deterministic verdicts across enabled/disabled/failing-provider cases | Verified locally with simulated Gemini success, failure and forged output. See `P6-20261212-02`. |
-| Dependency evidence | At least 95% precision and 90% recall on labeled supported patterns, with unresolved coverage reported | [Phase 7.3](docs/phase-7-3-evaluation.md) matched 277 of 282 uses with reviewed mappings. The sparse registration scored 147/205. The [12-project replication](docs/consumer-replication.md) fell below target at 39/75 with zero extra predictions. |
+| Dependency evidence | At least 95% precision and 90% recall on labeled supported patterns, with unresolved coverage reported | [Phase 7.5](docs/phase-7-5-evaluation.md) matched 350/357 uses on the first 45 projects and 127/139 on the next 16, including 34 conditional matches on those 16. The latter set now measures regression. An unseen evaluation remains open. |
 | Tenant isolation | All defined unauthorized-access integration cases rejected | Proposed hosted release gate |
 | Runtime drift | All deliberate drift fixtures detected for exercised supported probes; unexercised operations shown | Proposed phase 10 gate |
 
@@ -910,6 +910,29 @@ In addition to the MVP: measured TypeScript evidence analysis, a faithful authen
 
 - The unchanged analyzer found 39/75 uses with the previous validation settings. Four of twelve projects reached 90% recall. Two extra SDK registrations raised the follow-up score to 52/75. Neither run flagged any of the 54 controls.
 - Both scores reproduced offline. The previous 11-project validation still passed at 46/47. Strict type checking of the benchmark passed. The full suite passed 112 tests with one Windows directory-link permission skip.
+
+### Phase 7.4 consumer tracing
+
+**December 18, 2026. Test report `P7.4-20261218-01`.** Windows, Node 24.24.0. [Measurements, limits and reproduction](docs/phase-7-4-evaluation.md).
+
+- Added automatic recognition of known Octokit package exports, branch-aware response tracing, destructured parameter analysis, native fetch wrapper resolution and method aliases. Conditional matches retain evidence of possible origins and cannot establish a guard conflict.
+- Preserved the Phase 7.3 labels and scores. The 12-project sample reached 96% recall including 11 conditional matches. Two callback or collection reads and one ambiguous HTTP route remain unresolved. The earlier 11-project validation reached 47/47.
+- Strict type checking passed. The suite passed 122 tests with one Windows directory-link permission skip. A fresh evaluation on previously unseen projects remains open.
+
+### Phase 7.4 independent evaluation
+
+**December 18, 2026. Test report `P7.4-20261218-02`.** Windows, Node 24.24.0. [Results, source pins and reproduction](docs/phase-7-4-independent.md).
+
+- Tested 16 additional projects from previously unrepresented owners. The same 139 uses, 71 controls and 92 simulated changes yielded 34 hits for Phase 7.3 and 43 for Phase 7.4. Both missed the recall target. All 16 scans had partial coverage.
+- Both outputs reproduced offline. The earlier replication still matched 72/75. Strict type checking and 123 tests passed, with one Windows directory-link permission skip. The analyzer stayed unchanged during this evaluation.
+
+### Phase 7.5 application data flow
+
+**December 20, 2026. Test report `P7.5-20261220-01`.** Windows, Node 24.24.0. [Results and reproduction](docs/phase-7-5-evaluation.md).
+
+- Added source locations for promise callbacks, decoding, aliases, return values, arguments, parameters and reads. A scalar read can now point to a rejecting guard in a separate helper. The offline two-file test reproduces both example outcomes.
+- Improved SDK identity and HTTP transport resolution. Kept the OpenAPI compatibility decision separate from optional analysis of pinned callers.
+- Reused the 16-project sample as a regression set. The analyzer retained all 43 earlier hits and recovered 84 more without extra predictions. Of 29 response reads, five remain unresolved. Repeat on unseen applications before claiming generalization.
 
 ### Completion record template
 

@@ -90,26 +90,39 @@ npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/samp
 
 In the [sample client](apps/sample-api/consumer.ts), `projectedCredits()` reads `credits` on line 11. Its check on line 12 rejects a string before the addition on line 15. Both API versions return valid JSON. The type check explains why the client fails with v2. The comparison still exits with code 1.
 
+To follow the same change across files, run the [two-file example](fixtures/impact/flow/consumers.json).
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --consumers fixtures/impact/flow/consumers.json
+```
+
+[catalog.ts](fixtures/impact/flow/catalog.ts) decodes the response. In [view.ts](fixtures/impact/flow/view.ts), `renderCourse()` passes `course.credits` to `projectedCredits()`. The report links the read on line 10 to the throwing check on line 4. The offline test uses both contracts' JSON examples. The old value `3` produces `6` and the new value `"3"` throws.
+
 The [sample report](docs/course-impact.md) distinguishes a conflicting check from a field read or call site that needs review. Add `--format json` for the versioned `impact` object or `--format markdown --output review.md` to save a report. Add `--explain` separately for optional Gemini advice. Consumer source stays local.
 
 See [registering a consumer](docs/consumer-impact.md) for file hashes, generated clients, supported patterns and unresolved coverage. A scan with no matches cannot establish that a change is safe for every caller.
 
 ### Test against open-source clients
 
-On [12 additional repositories](docs/consumer-replication.md), the unchanged analyzer found **39 of 75 uses (52% recall)**, including only one of 16 indirect response-field reads. Adding two SDK registrations in a follow-up run recovered 13 uses (69.3% recall). Both runs missed the 90% target and flagged none of the 54 negative controls.
+[Phase 7.5](docs/phase-7-5-evaluation.md) found **127 of 139 labeled uses (91.4% recall)** on the 16 repositories where [Phase 7.4 found 43](docs/phase-7-4-independent.md). This includes 24 of 29 response-field reads. Of the 127 matches, 34 are conditional. All 16 scans reported partial coverage. These projects informed the changes, so the score now measures regression performance. A fresh sample is needed to measure generalization.
 
-The [Phase 7.3 evaluation](docs/phase-7-3-evaluation.md) found 201 of 205 uses with reviewed import mappings or with the corresponding helper files, 30 of 30 on the previous seven clients and 46 of 47 on 11 new clients. The original 40 files without the extra mappings still yielded 147 of 205. Snapshot preparation matters. Use [`--include-imports`](docs/consumer-impact.md#register-a-consumer) when preparing a registration.
+The [Phase 7.4 evaluation](docs/phase-7-4-evaluation.md) found **72 of 75 uses (96% recall)** on the same 12 repositories that [previously scored 52%](docs/consumer-replication.md). Indirect response-field reads improved from 1/16 to 14/16. No prediction hit the 54 negative controls. These repositories informed the implementation, so this measures regression performance.
+
+When a registration declares the Octokit protocol, ContractGuard recognizes common GitHub SDK imports automatically. It can also follow destructured parameters, SDK aliases, conditional returns and selected HTTP helpers. Use [`--include-imports`](docs/consumer-impact.md#register-a-consumer) to pin local adapters. Omitting those files and their mappings still lowers recall to 147/205 on the original sample.
 
 ```sh
 node tests/impact/oss/run.ts --fetch --check --target
 node tests/impact/oss/run.ts --linked --fetch --check --target
 node tests/impact/oss/run.ts --holdout --fetch --check --target
 node tests/impact/oss/run.ts --validation --fetch --check --target
-node tests/impact/oss/run.ts --replication --fetch --check
-node tests/impact/oss/run.ts --replication-sdk --fetch --check
+node tests/impact/oss/run.ts --replication --fetch --check --target
+node tests/impact/oss/run.ts --replication-sdk --fetch --check --target
+node tests/impact/oss/run.ts --independent --fetch --check --target
 ```
 
 The first run fetches pinned public files from GitHub and verifies their hashes. Later runs can omit `--fetch` for offline use. Add `--json` for individual matches and misses. `--check` verifies the published counts. `--target` requires at least 90% recall, at least 95% precision and zero flagged controls. The evaluation never executes downloaded code or contacts Gemini.
+
+The `--independent` flag retains the original cohort name. To compare it with Phase 7.3 using the same cached files, run `node tests/impact/oss/run.ts --independent-73 --check` with Git and commit `da15480` available locally.
 
 ## Check pull requests on GitHub
 

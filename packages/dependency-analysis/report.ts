@@ -12,6 +12,10 @@ export type Conflict = {
   at: Site; test: string; rejects: string; arithmetic?: Site;
 };
 
+export type TraceStep = Site & {
+  action: 'decode' | 'unwrap' | 'argument' | 'parameter' | 'return' | 'then' | 'tuple' | 'alias' | 'read';
+};
+
 export type Match = Site & {
   fingerprint: string;
   operation: string;
@@ -21,6 +25,9 @@ export type Match = Site & {
   category: 'guard-conflict' | 'field-read' | 'operation-call';
   via: 'fetch' | 'generated-client' | 'generated-model' | 'sdk-instance' | 'pagination' | 'request-wrapper';
   source: Site;
+  trace?: TraceStep[];
+  conditional?: true;
+  alternativeSources?: Site[];
   conflict?: Conflict;
 };
 

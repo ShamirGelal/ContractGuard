@@ -11,7 +11,7 @@ const reasons: Record<Gap['reason'],string> = {
   'missing-import':'Import outside the registered snapshot or mappings',
   'unresolved-symbol':'Cannot resolve the value to a declaration',
   'dynamic-key':'Computed field name',
-  'any':'Explicit any prevents tracing',
+  'any':'Explicit any limits tracing',
   'unsupported-flow':'Cannot trace this value through the surrounding code',
   'mutable':'Mutable value or property write',
   'syntax':'Source has syntax errors',
@@ -21,10 +21,20 @@ const reasons: Record<Gap['reason'],string> = {
 
 function location(s: Site) { return s.file + ':' + s.line + ':' + s.column; }
 
+const actions = {
+  then:'Promise callback', decode:'Decode JSON', unwrap:'Unwrap data', tuple:'Select result',
+  alias:'Bind value', read:'Read field', argument:'Pass argument', parameter:'Receive argument', return:'Return value'
+} as const;
+
 function consequence(m: Match) {
+  if (m.conditional) return m.category === 'field-read'
+    ? 'This field can come from the changed operation. Verify which response reaches this read at runtime.'
+    : 'This call can reach the changed operation. Check the runtime configuration and request path.';
   if (m.conflict) {
     const action = m.conflict.arithmetic ? ' before performing arithmetic' : '';
-    return 'This function rejects ' + m.conflict.rejects + ' values' + action + '. It throws an error for the new type.';
+    const at = m.conflict.at;
+    const subject = at.function===m.function && at.file===m.file ? 'This function' : display(at.function)+'()';
+    return subject+' rejects ' + m.conflict.rejects + ' values' + action + '. It throws an error for the new type.';
   }
   return m.category === 'field-read' ? 'Reads the affected field. Check how the caller handles the change.'
     : 'Calls the changed operation. Check whether this caller relies on the old behavior.';
@@ -52,6 +62,14 @@ export function renderImpact(impact: Impact, findings: Finding[], md: boolean) {
       lines.push('',(md ? '**' + label + '**' : label) + ' · ' + code(f.ruleId) + ' · ' + code(m.operation) + field,
         '',code(location(m)) + ' → ' + code(fn) + ' · ' + code(m.snippet),'',consequence(m),
         '', 'Source ' + code(location(m.source)) + ' (' + m.via + ')');
+      if (m.trace?.length) {
+        lines.push('', 'Data flow', '');
+        for (const step of m.trace) {
+          const owner = step.function.startsWith('<') ? '' : ' in '+code(step.function+'()');
+          lines.push('- '+actions[step.action]+owner+' at '+code(location(step)));
+        }
+      }
+      for (const source of m.alternativeSources ?? []) lines.push('Other possible source ' + code(location(source)));
       if (m.conflict) {
         lines.push('', 'Guard ' + code(location(m.conflict.at)) + ' · ' + code(m.conflict.test));
         if (m.conflict.arithmetic) lines.push('','Arithmetic ' + code(location(m.conflict.arithmetic)));

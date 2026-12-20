@@ -27,13 +27,13 @@ export function registrationFor(provider: string, repository: string, edition: s
   const mapped = edition==='reviewed' || edition==='initial';
   const sparse = edition==='sparse';
   if (provider===github) {
-    const sources: SDKSource[] = [...githubSDK.sources];
+    const sources: SDKSource[] = [...(githubSDK.sources ?? [])];
     if (!sparse) {
       sources.push({module:'@actions/github',export:'GitHub',kind:'constructor'},
         {module:'actions-toolkit',export:'Toolkit',kind:'type',member:'github'});
     }
     if (mapped) sources.push(...(adapters[repository] ?? []));
-    const sdk: SDK = {...githubSDK,sources};
+    const sdk = {...githubSDK,sources};
     return {bindings:operations,sdks:{github:sdk}};
   }
   if (repository===immich) return {bindings:operations};

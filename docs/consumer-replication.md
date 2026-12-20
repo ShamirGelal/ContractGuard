@@ -1,5 +1,7 @@
 # Phase 7.3 replication on 12 additional repositories
 
+**Historical results.** Use commit `da15480` to reproduce this report. The [Phase 7.4 evaluation](phase-7-4-evaluation.md) uses the same pinned files and labels with updated tracing. On the current branch `--check` verifies the Phase 7.4 results.
+
 **December 15, 2026 · P7.3-20261215-02 · Windows · Node 24.24.0**
 
 ContractGuard found **39 of 75 labeled uses (52.0% recall)**. Four projects reached 90% recall and four returned no matches at all. The analyzer found only **one of 16 indirect response-field reads**. A clean scan provides little assurance for code that passes an API response through helpers.

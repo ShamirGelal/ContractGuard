@@ -1,0 +1,294 @@
+{
+  "mattallty/jest-github-action": {
+    "src/action.ts": [
+      [52,15,"octokit","issues/create-comment"],
+      [66,26,"octokit","issues/list-comments"],
+      [75,55,"control","body"],
+      [77,19,"octokit","issues/delete-comment"],
+      [77,81,"control","id"],
+      [181,40,"control","number"],
+      [185,60,"control","sha"],
+      [201,56,"control","title"]
+    ]
+  },
+  "8BitJonny/gh-get-current-pr": {
+    "src/adapter/get-prs-associated-with-commit.ts": [
+      [19,24,"octokit","repos/list-pull-requests-associated-with-commit"],
+      [24,58,"control","url"]
+    ]
+  },
+  "bts-io/codehawk": {
+    "packages/action/src/github.ts": [
+      [131,30,"http-wrapper","issues/list-for-repo"],
+      [142,38,"control","body"],
+      [143,120,"control","html_url"],
+      [149,28,"http-wrapper","issues/create"],
+      [150,27,"wrapped","issues/create","number"],
+      [150,45,"wrapped","issues/create","html_url"],
+      [154,28,"http-wrapper","issues/create-comment"],
+      [155,23,"wrapped","issues/create-comment","id"],
+      [155,37,"wrapped","issues/create-comment","html_url"],
+      [162,30,"http-wrapper","issues/list-comments"],
+      [172,23,"control","id"],
+      [176,28,"http-wrapper","issues/update-comment"],
+      [177,23,"wrapped","issues/update-comment","id"],
+      [177,37,"wrapped","issues/update-comment","html_url"],
+      [190,37,"control","html_url"],
+      [208,28,"http-wrapper","pulls/create"],
+      [209,27,"wrapped","pulls/create","number"],
+      [209,45,"wrapped","pulls/create","html_url"],
+      [209,68,"wrapped","pulls/create","node_id"],
+      [214,11,"http-wrapper","issues/remove-label"]
+    ],
+    "packages/action/src/settings.ts": [
+      [128,40,"http-wrapper","repos/get"],
+      [129,31,"wrapped","repos/get","default_branch"],
+      [131,32,"http-wrapper","pulls/get"],
+      [134,13,"http-wrapper","repos/get-content"],
+      [138,30,"http-wrapper","pulls/list-files"],
+      [155,26,"http-wrapper","repos/get"],
+      [156,31,"wrapped","repos/get","default_branch"],
+      [160,28,"http-wrapper","repos/get-content"],
+      [285,139,"control","body"],
+      [286,43,"http-wrapper","issues/delete-comment"],
+      [286,110,"control","id"],
+      [287,56,"control","id"],
+      [333,32,"http-wrapper","issues/list-comments"],
+      [339,30,"http-wrapper","issues/update-comment"],
+      [340,25,"wrapped","issues/update-comment","id"],
+      [340,39,"wrapped","issues/update-comment","html_url"]
+    ]
+  },
+  "peaceiris/actions-label-commenter": {
+    "src/classes/issue.ts": [
+      [52,10,"control","id"],
+      [53,10,"control","number"],
+      [58,54,"octokit","issues/create-comment"],
+      [59,37,"control","number"],
+      [68,81,"wrapped","issues/create-comment","html_url"],
+      [85,47,"octokit","issues/update"],
+      [262,80,"control","url"],
+      [264,47,"control","id"]
+    ],
+    "src/classes/config.ts": [
+      [77,12,"control","draft"],
+      [128,50,"octokit","repos/get-content"],
+      [132,25,"control","sha"],
+      [160,29,"control","labels"]
+    ]
+  },
+  "codician-team/diffinery": {
+    "apps/cli/src/commands/migrate.ts": [
+      [116,27,"control","html_url"],
+      [166,66,"http-wrapper","pulls/list"],
+      [167,58,"http-wrapper","issues/list-for-repo"],
+      [187,73,"control","title"],
+      [206,83,"http-wrapper","issues/list-comments"],
+      [208,119,"control","number"],
+      [408,22,"http-wrapper","repos/get"],
+      [416,25,"wrapped","repos/get","default_branch"],
+      [417,58,"wrapped","repos/get","default_branch"],
+      [418,28,"wrapped","repos/get","default_branch"],
+      [517,19,"control","html_url"]
+    ],
+    "apps/diffinery/src/web/github-stars.ts": [
+      [38,21,"http-wrapper","repos/get"],
+      [50,21,"control","f("],
+      [145,43,"control","url"]
+    ]
+  },
+  "daun/playwright-report-summary": {
+    "src/github.ts": [
+      [14,29,"octokit","pulls/get"],
+      [16,10,"control","sha"],
+      [24,35,"octokit","issues/list-comments"],
+      [32,34,"octokit","issues/create-comment"],
+      [40,34,"octokit","issues/update-comment"]
+    ]
+  },
+  "mi-kas/kover-report": {
+    "src/action.ts": [
+      [224,24,"control","sha"],
+      [283,41,"control","number"],
+      [311,28,"octokit","issues/list-comments"],
+      [317,11,"control","body"],
+      [321,13,"octokit","issues/update-comment"],
+      [322,29,"control","id"],
+      [331,11,"octokit","issues/create-comment"],
+      [345,26,"octokit","repos/compare-commits"]
+    ]
+  },
+  "antongulin/robin": {
+    "src/main.ts": [
+      [99,52,"control","body"],
+      [133,68,"control","id"],
+      [136,32,"control","number"],
+      [400,13,"octokit","issues/create-comment"],
+      [492,11,"octokit","reactions/create-for-issue-comment"],
+      [512,28,"octokit","issues/create-comment"],
+      [526,17,"wrapped","issues/create-comment","id"],
+      [543,11,"octokit","issues/update-comment"],
+      [719,56,"control","id"],
+      [784,43,"octokit","pulls/get"],
+      [790,30,"control","sha"],
+      [828,43,"octokit","pulls/get"],
+      [880,9,"octokit","issues/create-comment"],
+      [1032,26,"octokit","pulls/get"]
+    ],
+    "src/git-utils.ts": [
+      [13,30,"request","pulls/get"],
+      [27,30,"octokit","pulls/get"],
+      [28,53,"control","sha"],
+      [43,30,"octokit","repos/get-content"]
+    ]
+  },
+  "carloscastrojumo/github-cherry-pick-action": {
+    "src/github-helper.ts": [
+      [42,28,"control","title"],
+      [54,27,"control","body"],
+      [60,22,"control","number"],
+      [66,24,"octokit","pulls/create"],
+      [79,37,"control","labels"],
+      [90,13,"octokit","issues/add-labels"],
+      [93,33,"wrapped","pulls/create","number"],
+      [101,13,"octokit","issues/add-assignees"],
+      [104,33,"wrapped","pulls/create","number"],
+      [113,15,"octokit","pulls/request-reviewers"],
+      [116,34,"wrapped","pulls/create","number"],
+      [122,15,"octokit","pulls/request-reviewers"],
+      [125,34,"wrapped","pulls/create","number"]
+    ]
+  },
+  "lerebear/sizeup-action": {
+    "src/commenting.ts": [
+      [41,10,"control","draft"],
+      [80,11,"octokit","issues/update-comment"],
+      [90,11,"octokit","issues/create-comment"],
+      [93,26,"control","number"],
+      [103,26,"pagination","issues/list-comments"],
+      [109,12,"control","body"],
+      [111,27,"control","id"]
+    ],
+    "src/main.ts": [
+      [76,67,"control","number"],
+      [134,10,"control","draft"],
+      [220,32,"pagination","issues/list-labels-on-issue"],
+      [241,11,"octokit","issues/add-labels"],
+      [244,26,"control","number"],
+      [259,15,"octokit","issues/remove-label"]
+    ]
+  },
+  "wei/pull": {
+    "src/processor/pull.ts": [
+      [104,33,"control","number"],
+      [163,11,"octokit","issues/update"],
+      [196,73,"control","sha"],
+      [247,32,"octokit","repos/compare-commits"],
+      [287,23,"octokit","issues/list-for-repo"],
+      [300,26,"octokit","pulls/get"],
+      [303,30,"control","number"],
+      [314,39,"control","number"],
+      [334,31,"octokit","pulls/create"],
+      [344,39,"wrapped","pulls/create","number"],
+      [362,13,"octokit","issues/update"],
+      [376,24,"octokit","pulls/get"],
+      [400,24,"octokit","pulls/get"],
+      [436,11,"octokit","pulls/request-reviewers"],
+      [481,11,"octokit","git/update-ref"]
+    ],
+    "src/utils/get-pull-config.ts": [
+      [47,45,"control","default_branch"],
+      [87,38,"octokit","repos/get"]
+    ]
+  },
+  "electron/trop": {
+    "src/index.ts": [
+      [122,13,"octokit","issues/create-comment"],
+      [124,28,"control","number"],
+      [253,15,"octokit","git/delete-ref"],
+      [286,22,"control","sha"],
+      [431,45,"control","default_branch"],
+      [495,50,"control","title"],
+      [527,43,"octokit","pulls/get"],
+      [892,13,"octokit","issues/create-comment"],
+      [909,19,"octokit","pulls/get"],
+      [914,19,"octokit","issues/create-comment"],
+      [923,19,"octokit","issues/create-comment"],
+      [939,19,"octokit","pulls/get"],
+      [946,19,"octokit","issues/create-comment"],
+      [956,17,"octokit","issues/create-comment"],
+      [974,38,"octokit","pulls/get"],
+      [990,23,"octokit","issues/create-comment"],
+      [1006,21,"octokit","issues/create-comment"],
+      [1019,19,"octokit","issues/create-comment"],
+      [1048,38,"octokit","pulls/get"],
+      [1056,19,"octokit","issues/create-comment"]
+    ],
+    "src/utils.ts": [
+      [120,38,"control","number"],
+      [135,33,"control","sha"],
+      [155,11,"octokit","issues/create-comment"],
+      [406,41,"octokit","pulls/get"],
+      [610,13,"octokit","pulls/request-reviewers"],
+      [668,11,"octokit","issues/create-comment"],
+      [680,9,"octokit","issues/create-comment"],
+      [816,54,"control","default_branch"],
+      [824,15,"octokit","issues/create-comment"],
+      [844,11,"octokit","issues/create-comment"],
+      [889,76,"control","id"],
+      [1080,39,"octokit","pulls/create"],
+      [1092,33,"wrapped","pulls/create","number"],
+      [1106,17,"octokit","issues/create-comment"],
+      [1108,33,"control","number"],
+      [1110,31,"wrapped","pulls/create","number"],
+      [1183,23,"wrapped","pulls/create","number"],
+      [1193,51,"wrapped","pulls/create","number"],
+      [1200,93,"wrapped","pulls/create","number"],
+      [1202,17,"octokit","issues/create-comment"],
+      [1205,153,"wrapped","pulls/create","number"],
+      [1261,19,"octokit","issues/create-comment"],
+      [1326,17,"octokit","issues/create-comment"]
+    ]
+  },
+  "ohmyzsh/ohmyzsh-bot": {
+    "src/actions/assign.ts": [
+      [5,36,"control","number"],
+      [25,26,"octokit","issues/create-comment"],
+      [87,39,"octokit","pulls/list-files"],
+      [97,42,"octokit","repos/get-content"]
+    ],
+    "src/actions/triage.ts": [
+      [12,36,"control","number"],
+      [13,60,"control","labels"],
+      [52,42,"octokit","pulls/list-files"],
+      [167,12,"octokit","repos/get-content"],
+      [184,10,"octokit","repos/get-content"]
+    ]
+  },
+  "offu/close-issue-app": {
+    "src/api.ts": [
+      [8,41,"control","number"],
+      [10,9,"octokit","issues/update"],
+      [39,9,"octokit","issues/add-labels"],
+      [42,35,"control","number"],
+      [53,9,"octokit","issues/create-comment"],
+      [64,22,"octokit","repos/get-content"]
+    ]
+  },
+  "dkhmelenko/autoapproval": {
+    "src/index.ts": [
+      [9,30,"control","html_url"],
+      [29,35,"control","labels"],
+      [93,11,"octokit","issues/add-labels"]
+    ]
+  },
+  "skywarth/darkest-PR": {
+    "src/ActionHandler/ActionHandlerStrategy.ts": [
+      [32,19,"octokit","issues/create-comment"]
+    ],
+    "src/ActionHandler/PullRequest/PullRequestStrategy.ts": [
+      [16,71,"octokit","pulls/list"],
+      [25,56,"control","id"]
+    ]
+  }
+}

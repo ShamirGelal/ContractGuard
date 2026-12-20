@@ -56,8 +56,8 @@ export function score(labels: Labels, lines: Map<string,string[]>, predictions: 
       else if (kind==='sdk') assert.ok(text.startsWith(id),'Wrong SDK call at '+position(label));
       else if (kind==='dynamic') assert.ok(text.startsWith('fetch('));
       else if (kind==='helper') assert.ok(text.startsWith('request('));
-      else if (kind==='http-wrapper') assert.ok(text.startsWith('this.request('));
-      else assert.match(text,/^(?:this\.|octo|client\.|github\.|tools\.github\.|api(?:\.|\s*$)|context\.octokit\.)/);
+      else if (kind==='http-wrapper') assert.match(text,/^(?:(?:(?:this|github)\.)?request\(|gh\.(?:paginate|get)<|f\()/);
+      else assert.match(text,/^(?:this\.|octo|client\.|github(?:Client)?\.|tools\.github\.|api(?:\.|\s*$)|context\.(?:octokit|github)\.)/);
       wanted.set(key(label),label);
     }
   }

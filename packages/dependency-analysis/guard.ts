@@ -15,14 +15,23 @@ export function conflict(checker: ts.TypeChecker, f: Finding, local: ts.Identifi
   if (typeof proposed !== 'string' || !['string','number','boolean'].includes(proposed) ||
       !['string','number','boolean'].includes(String(original)) || proposed === original) return;
 
-  const decl = ts.findAncestor(local,ts.isVariableDeclaration);
-  if (!decl || !ts.isVariableDeclarationList(decl.parent) || !(decl.parent.flags & ts.NodeFlags.Const) ||
-      decl.parent.declarations.length !== 1 || !ts.isVariableStatement(decl.parent.parent)) return;
-  const statement = decl.parent.parent;
-  const block = statement.parent;
-  if (!ts.isBlock(block)) return;
-  const index = block.statements.indexOf(statement);
-  const guard = block.statements[index+1];
+  let block:ts.Block, index:number;
+  if (ts.isParameter(local.parent)) {
+    const fn = local.parent.parent;
+    if (!(ts.isFunctionDeclaration(fn) || ts.isFunctionExpression(fn) || ts.isArrowFunction(fn)) ||
+        !fn.body || !ts.isBlock(fn.body) || local.parent.initializer || local.parent.dotDotDotToken) return;
+    block = fn.body;
+    index = 0;
+  } else {
+    const decl = ts.findAncestor(local,ts.isVariableDeclaration);
+    if (!decl || !ts.isVariableDeclarationList(decl.parent) || !(decl.parent.flags & ts.NodeFlags.Const) ||
+        decl.parent.declarations.length !== 1 || !ts.isVariableStatement(decl.parent.parent)) return;
+    const statement = decl.parent.parent;
+    if (!ts.isBlock(statement.parent)) return;
+    block = statement.parent;
+    index = block.statements.indexOf(statement)+1;
+  }
+  const guard = block.statements[index];
   if (!guard || !ts.isIfStatement(guard) || guard.elseStatement) return;
   const then = guard.thenStatement;
   if (!ts.isThrowStatement(then) && !(ts.isBlock(then) && then.statements.length === 1 &&
@@ -37,7 +46,7 @@ export function conflict(checker: ts.TypeChecker, f: Finding, local: ts.Identifi
       ts.isTypeOfExpression(expr.left) && same(expr.left.expression) && staticText(expr.right) === original;
   }
   if (!rejects(guard.expression)) return;
-  const after = block.statements[index+2];
+  const after = block.statements[index+1];
   const value = after && ts.isReturnStatement(after) && after.expression;
   let arithmetic;
   if (original === 'number' && value && ts.isBinaryExpression(value) &&

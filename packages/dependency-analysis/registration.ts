@@ -9,8 +9,9 @@ export type SDKSource = Imported & {
   member?: string;
 };
 export type SDK = {
-  sources: SDKSource[];
+  sources?: SDKSource[];
   protocol?: 'octokit';
+  autoDetect?: boolean;
   response?: 'data';
 };
 export type Binding = {
@@ -19,7 +20,7 @@ export type Binding = {
   origin?: string;
   baseParameter?: { file: string; function: string; parameter: string };
   client?: Imported & { method?: string };
-  sdk?: { name: string; method: string };
+  sdk?: { name: string; method: string; aliases?: string[] };
   request?: { file: string; function: string };
   model?: Imported;
 };
@@ -52,10 +53,18 @@ function validSDKSource(v: SDKSource, files: Record<string,string>) {
 }
 
 function validSDK(s: SDK, files: Record<string,string>) {
-  return keys(s,['sources','protocol','response']) &&
+  return keys(s,['sources','protocol','response','autoDetect']) &&
+    (s.autoDetect === undefined || (s.protocol === 'octokit' && typeof s.autoDetect === 'boolean')) &&
     (s.protocol === undefined || s.protocol === 'octokit') && (s.response === undefined || s.response === 'data') &&
-    Array.isArray(s.sources) && s.sources.length > 0 && s.sources.length <= 32 &&
-    s.sources.every(v => validSDKSource(v,files));
+    (s.sources === undefined ? s.protocol === 'octokit' && s.autoDetect !== false :
+      Array.isArray(s.sources) && s.sources.length > 0 && s.sources.length <= 32 &&
+      s.sources.every(v => validSDKSource(v,files)));
+}
+
+function methodPath(value: unknown) {
+  if (typeof value !== 'string' || value.length > 240) return false;
+  const parts = value.split('.');
+  return parts.length <= 8 && parts.every(identifier);
 }
 
 function validBinding(b: Binding, {files,sdks}: Registration) {
@@ -76,9 +85,10 @@ function validBinding(b: Binding, {files,sdks}: Registration) {
   if (b.model !== undefined && (!keys(b.model,['module','export']) ||
       !moduleName(b.model.module) || !identifier(b.model.export))) return false;
   const s = b.sdk, w = b.request;
-  if (s !== undefined && (!keys(s,['name','method']) || !sdks || !identifier(s.name) ||
-      !Object.hasOwn(sdks,s.name) || typeof s.method !== 'string' || s.method.length > 240 ||
-      s.method.split('.').length > 8 || !s.method.split('.').every(identifier))) return false;
+  if (s !== undefined && (!keys(s,['name','method','aliases']) || !sdks || !identifier(s.name) ||
+      !Object.hasOwn(sdks,s.name) || !methodPath(s.method) ||
+      (s.aliases !== undefined && (!Array.isArray(s.aliases) || s.aliases.length > 16 ||
+        !s.aliases.every(methodPath) || new Set([s.method,...s.aliases]).size !== s.aliases.length+1)))) return false;
   if (w !== undefined && (!keys(w,['file','function']) || typeof w.file !== 'string' ||
       !Object.hasOwn(files,w.file) || !identifier(w.function))) return false;
   return !!(p || b.origin || b.client || b.model || s || w);

@@ -1,10 +1,12 @@
 import ts from 'typescript';
 import type { Binding, Registration } from './registration.ts';
-import type { Gap, Match } from './report.ts';
-import { fileOf, functionName, nameOf, staticText, type link } from './program.ts';
+import type { Gap, Match, TraceStep } from './report.ts';
+import { fileOf, functionName, nameOf, site, staticText, type link } from './program.ts';
 
-import { symbols, isConst, returned } from './symbols.ts';
+import { bindingPath, literalMember, symbols, isConst, returned } from './symbols.ts';
 import { sdkResolver } from './sdk.ts';
+import { httpWrappers } from './http.ts';
+import { assignedBranch, branchResult, truth, type Frame } from './branches.ts';
 
 type Issue = (reason: Gap['reason'], node: ts.Node) => void;
 type Flow = {
@@ -14,7 +16,21 @@ type Flow = {
   kind: 'http' | 'body' | 'envelope' | 'pages';
   pending: boolean;
   path: string[];
+  steps?: TraceStep[];
+  lastRead?:ts.Node;
+  conditional?: true;
 };
+type Result = Flow[] | null | undefined;
+
+function step(f:Flow, action:TraceStep['action'], at:ts.Node):Flow {
+  return {...f,steps:[...f.steps ?? [],{action,...site(at)}]};
+}
+
+function transform(flows: Result, fn: (flow: Flow) => Flow | undefined): Result {
+  if (!flows) return flows;
+  const mapped = flows.flatMap(f=>fn(f) ?? []);
+  return mapped.length ? mapped : undefined;
+}
 
 function routeMatches(template: string, path: string) {
   const segments = path.split('/');
@@ -39,7 +55,6 @@ function method(options?: ts.Expression) {
 }
 
 type Input = ts.Expression | ts.ParameterDeclaration | ts.BindingElement;
-type Frame = {call: ts.CallExpression; outer?: Frame};
 
 export function tracer(program: ReturnType<typeof link>, registration: Registration, issue: Issue, writes: Set<ts.Symbol>) {
   const {checker} = program;
@@ -47,10 +62,22 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
   const lookup = symbols(checker,writes);
   const {declaration,imported,wrapper} = lookup;
   const sdk = sdkResolver(program,registration,lookup,issue);
+  const http = httpWrappers(checker,lookup,bindings,issue);
+  const counts = new Map<ts.Symbol,number>();
+  function index(n:ts.Node, assigned:boolean) {
+    lookup.index(n);
+    if (assigned && ts.isIdentifier(n)) {
+      const sym = checker.getSymbolAtLocation(n);
+      if (sym) counts.set(sym,(counts.get(sym) ?? 0)+1);
+    }
+    sdk.index(n,assigned);
+    http.index(n,assigned);
+  }
   const editedTuples = new Set<ts.CallExpression>();
 
   function invalidate(base: ts.Expression) {
     sdk.invalidate(base);
+    http.invalidate(base);
     // A write to an element of an awaited result changes the positional
     // mapping for every alias of that tuple.
     for (let depth=0; depth<=24; depth++) {
@@ -67,12 +94,12 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
     }
   }
 
-  function match(list: Binding[], source: ts.Node, via: Match['via']): Flow | undefined {
+  function match(list: Binding[], source: ts.Node, via: Match['via']): Flow[] | undefined {
     if (list.length > 1) { issue('ambiguous-binding',source); return; }
-    if (list.length === 1) return {
+    if (list.length === 1) return [{
       binding:list[0],via,source,kind:via === 'fetch' ? 'http' : 'body',
       pending:via !== 'generated-model',path:[]
-    };
+    }];
   }
 
   function parameter(id: ts.Identifier,b: Binding) {
@@ -85,7 +112,7 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
     return ts.isFunctionDeclaration(fn) && ts.isSourceFile(fn.parent);
   }
 
-  function fetchCall(node: ts.CallExpression): Flow | undefined | null {
+  function fetchCall(node: ts.CallExpression): Result {
     const [input,options] = node.arguments;
     const verb = method(options);
     if (!verb || node.arguments.length > 2) { issue('dynamic-method',node); return; }
@@ -151,15 +178,15 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
     return routes.length ? match(routes,n,'request-wrapper') ?? null : null;
   }
 
-  function property(flow: Flow, key: string): Flow | undefined {
+  function property(flow: Flow, key: string, at:ts.Node): Flow | undefined {
     if (flow.pending) return;
-    if (flow.kind === 'envelope' && key === 'data') return {...flow,kind:'body'};
-    if (flow.kind === 'body') return {...flow,path:[...flow.path,key]};
+    if (flow.kind === 'envelope' && key === 'data') return {...step(flow,'unwrap',at),kind:'body'};
+    if (flow.kind === 'body') return {...step(flow,'read',at),lastRead:at,path:[...flow.path,key]};
   }
 
   // Promise.all preserves positions, even when an unrelated element is
   // unresolved. A spread, mutable tuple or shadowed Promise defeats the proof.
-  function tuple(n: ts.Expression, index: number, depth: number, frame?: Frame, awaited = false): Flow | undefined {
+  function tuple(n: ts.Expression, index: number, depth: number, frame?: Frame, awaited = false): Result {
     if (depth > 24) { issue('trace-limit',n); return; }
     if (ts.isAwaitExpression(n)) return tuple(n.expression,index,depth+1,frame,true);
     if (ts.isParenthesizedExpression(n)) return tuple(n.expression,index,depth+1,frame,awaited);
@@ -177,30 +204,47 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
     const [items] = n.arguments;
     if (!awaited || n.arguments.length !== 1 || !ts.isArrayLiteralExpression(items) ||
         items.elements.some(ts.isSpreadElement) || !items.elements[index]) { issue('unsupported-flow',n); return; }
-    const flow = trace(items.elements[index],depth+1,frame);
-    if (flow) return {...flow,pending:false};
+    return transform(trace(items.elements[index],depth+1,frame),f=>({...step(f,'tuple',items.elements[index]),pending:false}));
+  }
+
+  function choose(condition:ts.Expression, yes:ts.Expression, no:ts.Expression, depth:number, frame?:Frame): Result {
+    const known = truth(condition,lookup,checker,frame);
+    if (known !== undefined) return trace(known ? yes : no,depth+1,frame);
+    const left = trace(yes,depth+1,frame), right = trace(no,depth+1,frame);
+    if (!left || !right) {
+      if (left || right) issue('unsupported-flow',condition);
+      return;
+    }
+    if (left.length + right.length > 8) { issue('trace-limit',condition); return; }
+    return [...left,...right].map(f=>({...f,conditional:true}));
   }
 
   // Walk backwards from a read to its producer. Awaiting the fetch and
   // awaiting the parsed JSON body are distinct steps. Null denotes a known
   // different producer. Undefined leaves provenance unresolved.
   let budget = 120_000;
-  function trace(n: Input, depth = 0, frame?: Frame): Flow | undefined | null {
+  function trace(n: Input, depth = 0, frame?: Frame): Result {
     if (--budget < 0) throw new Error('Work limit');
     if (depth > 24) { issue('trace-limit',n); return; }
     const next = (expr: Input) => trace(expr,depth+1,frame);
     if (ts.isObjectLiteralExpression(n)) return null;
+    if (ts.isConditionalExpression(n)) return choose(n.condition,n.whenTrue,n.whenFalse,depth,frame);
     if (ts.isParenthesizedExpression(n) || ts.isNonNullExpression(n) || ts.isSatisfiesExpression(n)) return next(n.expression);
     if (ts.isAsExpression(n) || ts.isTypeAssertionExpression(n)) {
       if (n.type.kind === ts.SyntaxKind.AnyKeyword) { issue('any',n); return; }
       return next(n.expression);
     }
     if (ts.isAwaitExpression(n)) {
-      const flow = next(n.expression);
-      if (flow) return {...flow,pending:false};
-      return flow;
+      return transform(next(n.expression),f=>({...f,pending:false}));
     }
     if (ts.isBindingElement(n)) {
+      // A wrapper can receive an envelope directly or as a named member
+      // of an object literal. Only substitute at this exact invocation.
+      const selection = bindingPath(n);
+      if (selection && ts.isParameter(selection.root) && ts.isObjectBindingPattern(selection.root.name)) {
+        const flows = fromArguments(selection.root,selection.path,depth,frame);
+        if (flows !== undefined) return flows;
+      }
       const owner = n.parent.parent;
       let base: Input;
       if (ts.isVariableDeclaration(owner) && owner.initializer) {
@@ -220,7 +264,7 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
       if (n.dotDotDotToken || n.initializer) { issue('unsupported-flow',n); return; }
       const key = nameOf(n.propertyName ?? n.name);
       if (key === undefined) { issue('dynamic-key',n); return; }
-      return property(flow,key);
+      return transform(flow,f=>property(f,key,n.propertyName ?? n.name));
     }
     if (ts.isIdentifier(n) || ts.isParameter(n)) {
       const d = ts.isParameter(n) ? n : declaration(n);
@@ -229,11 +273,8 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
         if (ts.isIdentifier(n) && writes.has(checker.getSymbolAtLocation(n)!)) { issue('mutable',n); return; }
         const type = d.type;
         if (type?.kind === ts.SyntaxKind.AnyKeyword) { issue('any',n); return; }
-        if (frame && ts.isIdentifier(frame.call.expression) && d.parent === wrapper(frame.call.expression) &&
-            !d.dotDotDotToken && !d.initializer && ts.isIdentifier(d.name) && !frame.call.arguments.some(ts.isSpreadElement)) {
-          const arg = frame.call.arguments[d.parent.parameters.indexOf(d)];
-          if (arg) return trace(arg,depth+1,frame.outer);
-        }
+        const flows = fromArguments(d,[],depth,frame);
+        if (flows !== undefined) return flows;
         if (!type || !ts.isTypeReferenceNode(type) || !ts.isIdentifier(type.typeName)) return;
         const src = imported(type.typeName,true);
         if (src) return match(bindings.filter(b => b.model?.module === src.module &&
@@ -241,20 +282,28 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
         if (!declaration(type.typeName)) issue('unresolved-symbol',type);
         return;
       }
-      if (ts.isBindingElement(d)) return next(d);
-      if (!ts.isVariableDeclaration(d) || !d.initializer) return;
+      if (ts.isBindingElement(d)) {
+        if (ts.isIdentifier(n) && lookup.written(n)) { issue('mutable',n); return; }
+        return next(d);
+      }
+      if (!ts.isVariableDeclaration(d)) return;
       if (d.type?.kind === ts.SyntaxKind.AnyKeyword) { issue('any',d); return; }
+      if (!d.initializer) {
+        const branch = ts.isIdentifier(n) && assignedBranch(d,n,checker,counts);
+        if (branch) return choose(branch.condition,branch.yes,branch.no,depth,frame);
+        return;
+      }
       const flow = next(d.initializer);
       if (!flow) return flow;
       if (!isConst(d) || (ts.isIdentifier(n) && lookup.written(n))) { issue('mutable',d); return; }
-      return flow;
+      return transform(flow,f=>step(f,'alias',d.name));
     }
     if (ts.isPropertyAccessExpression(n) || ts.isElementAccessExpression(n)) {
       const flow = next(n.expression);
       if (!flow) return flow;
       const key = ts.isPropertyAccessExpression(n) ? n.name.text : staticText(n.argumentExpression);
       if (key === undefined) { issue('dynamic-key',n); return; }
-      return property(flow,key);
+      return transform(flow,f=>property(f,key,ts.isPropertyAccessExpression(n) ? n.name : n.argumentExpression));
     }
     if (!ts.isCallExpression(n)) return;
     const fn = n.expression;
@@ -262,31 +311,87 @@ export function tracer(program: ReturnType<typeof link>, registration: Registrat
     const sdkCall = sdk.call(n);
     if (sdkCall) {
       const flow = match(sdkCall.list,n,sdkCall.pagination ? 'pagination' : 'sdk-instance');
-      if (flow) flow.kind = sdkCall.pagination ? 'pages' : sdkCall.envelope ? 'envelope' : 'body';
+      if (flow) flow[0].kind = sdkCall.pagination ? 'pages' : sdkCall.envelope ? 'envelope' : 'body';
+      if (flow && sdkCall.conditional) flow[0].conditional = true;
       return flow;
     }
     const client = clientCall(n);
     if (client !== undefined) return client;
     if (ts.isPropertyAccessExpression(fn) && fn.name.text === 'json' && !n.arguments.length) {
-      const flow = next(fn.expression);
-      if (flow && !flow.pending && flow.kind === 'http') return {...flow,kind:'body',pending:true};
-      if (!flow) return flow;
-      return;
+      return transform(next(fn.expression),f=>!f.pending && f.kind === 'http'
+        ? {...step(f,'decode',fn.name),kind:'body',pending:true} : undefined);
     }
-    if (ts.isIdentifier(fn)) {
-      const wrapped = wrapper(fn);
-      if (!wrapped?.body || wrapped.asteriskToken) return;
-      if (wrapped.type?.kind === ts.SyntaxKind.AnyKeyword) { issue('any',n); return; }
-      if (ts.isFunctionDeclaration(wrapped)) {
-        const bound = registeredRequest(n,wrapped);
-        if (bound !== undefined) return bound;
+    if (ts.isPropertyAccessExpression(fn) && fn.name.text === 'then' && n.arguments.length===1) {
+      const handler = n.arguments[0];
+      if (!ts.isArrowFunction(handler) && !ts.isFunctionExpression(handler)) return;
+      const result = returned(handler,checker);
+      if (!result || !next(fn.expression)?.every(f=>f.pending)) return;
+      return transform(next(result),f=>({...step(f,'return',result),pending:true}));
+    }
+    const wrapped = ts.isIdentifier(fn) ? wrapper(fn) : undefined;
+    if (wrapped && ts.isFunctionDeclaration(wrapped)) {
+      const bound = registeredRequest(n,wrapped);
+      if (bound !== undefined) return bound;
+    }
+    const inferred = http.call(n);
+    if (inferred) {
+      const flows = match(inferred.list,n,'request-wrapper');
+      if (flows) {
+        if (!inferred.decoded) flows[0].kind = 'http';
+        else if (inferred.envelope) flows[0].kind = 'envelope';
+        if (inferred.decoder) flows[0] = step(flows[0],'decode',inferred.decoder);
+        if (inferred.conditional) flows[0].conditional = true;
       }
+      return flows;
+    }
+    if (wrapped) {
+      if (!wrapped.body || wrapped.asteriskToken) return;
+      if (wrapped.type?.kind === ts.SyntaxKind.AnyKeyword) { issue('any',n); return; }
       const expr = returned(wrapped,checker);
-      if (!expr) return;
-      const flow = trace(expr,depth+1,{call:n,outer:frame});
-      if (flow) return {...flow,pending:flow.pending || !!wrapped.modifiers?.some(m => m.kind === ts.SyntaxKind.AsyncKeyword)};
-      return flow;
+      const branch = !expr && branchResult(wrapped,checker,counts);
+      const inner = {call:n,fn:wrapped,outer:frame};
+      const flows = expr ? trace(expr,depth+1,inner) : branch
+        ? choose(branch.condition,branch.yes,branch.no,depth+1,inner) : undefined;
+      const async = wrapped.modifiers?.some(m => m.kind === ts.SyntaxKind.AsyncKeyword);
+      return transform(flows,f=>({...step(f,'return',n),pending:f.pending || !!async}));
     }
   }
-  return {trace,index:sdk.index,invalidate};
+  function fromArguments(p:ts.ParameterDeclaration, path:string[], depth:number, frame?:Frame):Result {
+    if (p.initializer || p.dotDotDotToken || p.type?.kind===ts.SyntaxKind.AnyKeyword) return;
+    const handler = p.parent;
+    const call = handler.parent;
+    if ((ts.isArrowFunction(handler) || ts.isFunctionExpression(handler)) && handler.parameters[0]===p &&
+        ts.isCallExpression(call) && call.arguments[0]===handler && ts.isPropertyAccessExpression(call.expression) &&
+        call.expression.name.text==='then') {
+      let value = transform(trace(call.expression.expression,depth+1,frame),
+        f=>f.pending ? {...step(f,'then',p),pending:false} : undefined);
+      for (const key of path) value = transform(value,f=>property(f,key,p));
+      return value;
+    }
+    const exact = frame && p.parent === frame.fn;
+    const calls = exact ? undefined : lookup.argumentsFor(p,true);
+    const args = exact ? frame.call.arguments.some(ts.isSpreadElement) ? undefined :
+      [frame.call.arguments[frame.fn.parameters.indexOf(p)]] : calls?.args;
+    if (!args) return;
+    if (args.length>8) { issue('trace-limit',p); return; }
+    const candidates:Flow[] = [];
+    for (let arg of args) {
+      if (!arg) return;
+      const keys = [...path];
+      while (keys.length && ts.isObjectLiteralExpression(arg)) {
+        const member = literalMember(arg,keys.shift()!);
+        if (!member) return;
+        arg = member;
+      }
+      let flows = trace(arg,depth+1,exact ? frame.outer : undefined);
+      for (const key of keys) flows = transform(flows,f=>property(f,key,p));
+      if (!flows || candidates.length+flows.length>8) return;
+      candidates.push(...flows.map(f=>step(step(f,'argument',arg),'parameter',p)));
+    }
+    if (args.length===1 && !calls?.external) return candidates;
+    const [first] = candidates;
+    if (candidates.every(f=>f.binding===first.binding && f.kind===first.kind && f.pending===first.pending &&
+        JSON.stringify(f.path)===JSON.stringify(first.path))) return candidates.map(f=>({...f,conditional:true}));
+  }
+  return {trace,index,invalidate,knowsModule:sdk.knowsModule};
 }

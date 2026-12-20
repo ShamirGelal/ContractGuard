@@ -225,6 +225,332 @@ test('shadowing, mixed call sites, writes, any and ambiguous client maps fail cl
   assert.ok(edit.matches.every(m=>m.category==='operation-call'));
   assert.ok(edit.unresolved.some(g=>g.reason==='mutable'));
 });
+test('Octokit detects exact package exports, namespace aliases and Probot holders with no explicit sources', async t => {
+  const dir = await temporary(t), file = join(dir,'registration.json');
+  const text = `import {Octokit as Actions} from '@octokit/action';
+    import type {Context as Hook} from 'probot';
+    import * as core from '@octokit/core';
+    new Actions().rest.courses.get();
+    function run(ctx: Hook) { ctx.octokit.courses.get(); ctx.other.courses.get(); }
+    new core.Octokit().courses.get();
+    function shadow(Actions: any) { new Actions().courses.get(); }
+    import {Octokit} from 'not-octokit';
+    new Octokit().courses.get();`;
+  await writeFile(join(dir,'app.ts'),text);
+  const save = async (gh:unknown, aliases:unknown=[])=>writeFile(file,JSON.stringify({version:1,consumers:[
+    {repository:'sdk',files:{'app.ts':hash(text)},sdks:{gh},bindings:[{...mapped,sdk:{...mapped.sdk,aliases}}]}
+  ]}));
+  await save({protocol:'octokit'});
+  const result = await analyzeConsumers(file,[removed]);
+  assert.deepEqual(result.consumers[0].matches.map(m=>m.line),[4,5,6]);
+  assert.deepEqual(result.consumers[0].unresolved.filter(g=>g.reason==='missing-import').map(g=>g.at?.line),[8]);
+  await save({...sdks.gh,autoDetect:false});
+  assert.deepEqual((await analyzeConsumers(file,[removed])).consumers[0].matches,[]);
+  for (const invalid of [{},{protocol:'octokit',autoDetect:false},{...sdks.gh,autoDetect:'yes'}]) {
+    await save(invalid);
+    assert.throws(()=>registrations(file),/Invalid consumer/);
+  }
+  for (const aliases of ['legacy',['rest..get'],['x','x'],['rest.courses.get'],Array(17).fill('x')]) {
+    await save({protocol:'octokit'},aliases);
+    assert.throws(()=>registrations(file),/Invalid consumer/);
+  }
+});
+
+test('method aliases stay scoped to their receiver, resource and operation, including pagination', () => {
+  const compare = {...mapped,sdk:{name:'gh',method:'rest.repos.compareCommitsWithBasehead'}};
+  const result = scan(factory+`
+    client.repos.compareCommits();
+    const {compareCommits: compare} = client.rest.repos;
+    client.paginate(compare);
+    client.rest.other.compareCommits();
+    client.rest.repos.compareCommitsWithBasehead();
+    other.repos.compareCommits();`,[compare]);
+  assert.deepEqual(result.matches.map(m=>[m.line,m.via]),[[3,'sdk-instance'],[5,'pagination'],[7,'sdk-instance']]);
+  const code = "import {Client} from 'school'; const api=new Client(); api.legacy.read(); api.v2.read(); api.read();";
+  const custom = {...mapped,sdk:{name:'school',method:'v2.read',aliases:['legacy.read']}};
+  assert.equal(scan(code,[custom]).matches.length,2);
+  const r = scan(code,[custom,{operation:'GET /foreign',sdk:{name:'school',method:'legacy.read'}}]);
+  assert.equal(r.matches.length,1);
+  assert.ok(r.unresolved.some(g=>g.reason==='ambiguous-binding'));
+});
+
+test('destructuring preserves typed and privately supplied client identities through renamed and nested keys', () => {
+  const r = scan(ctor+`
+    interface Options { service: { sdk:InstanceType<typeof Kit> } }
+    type Config = Options;
+    function view({service:{sdk:api}}:Config) { api.courses.get(); }
+    function list({kit:c}:{kit:Kit}) { c.paginate(c.courses.get); }
+    const actual = new Kit();
+    const use = ({actual:client})=>client.courses.get();
+    use({actual});
+    function mixed({v}) { v.courses.get(); }
+    mixed({v:actual}); mixed({v:foreign});
+    function reset({kit:k}:{kit:Kit}) { k=foreign; k.courses.get(); }
+    function defaults({k=actual}:{k:Kit}) { k.courses.get(); }
+    function loose({k}:{k:any}) { k.courses.get(); }
+    function unknown({rest}:{rest:unknown}) { rest.courses.get(); }
+    export const exposed = ({actual:x})=>x.courses.get();
+    exposed({actual});`);
+  assert.deepEqual(r.matches.map(m=>m.line),[5,6,8]);
+  assert.ok(r.unresolved.some(g=>g.reason==='mutable'));
+});
+
+test('private destructured parameters trace a response at the read and through returned arguments', () => {
+  const r = scan(factory+`
+    function show({data:{credits:units}}) { return units; }
+    const unwrap = ({reply:{data:value}}) => value;
+    const reply = await client.courses.get();
+    show(reply);
+    unwrap({reply}).credits;
+    function mixed({data:{credits}}) { return credits; }
+    mixed(reply); mixed(other);
+    const reset = ({data}) => { data = foreign; return data; };
+    reset(reply).credits;`);
+  assert.deepEqual(r.matches.filter(m=>m.category==='field-read').map(m=>[m.line,m.source.line]),[[3,5],[7,5]]);
+});
+
+test('if/else, return arms and ternaries keep only possible producers, without asserting a guard conflict', () => {
+  const other = {operation:'GET /other',sdk:{name:'gh',method:'rest.other.get'}};
+  for (const body of [
+    'if (take) return client.courses.get(); return client.other.get();',
+    'if (take) { return client.courses.get(); } else { return client.other.get(); }',
+    'let r; if (take) r=await client.courses.get(); else r=await client.other.get(); return r;',
+    'return take ? client.courses.get() : client.other.get();'
+  ]) {
+    const r = scan(factory+`
+      async function get(take) { ${body} }
+      (await get(true)).data.credits;
+      (await get(false)).data.credits;
+      const units = (await get(flag)).data.credits;
+      if (typeof units !== 'number') throw Error();`,[mapped,other]);
+    const reads = r.matches.filter(m=>m.category!=='operation-call');
+    assert.deepEqual(reads.map(m=>[m.line,m.conditional,m.category]),[[4,undefined,'field-read'],[6,true,'field-read']],body);
+    assert.match(renderImpact({version:1,status:'analyzed',consumers:[r]},[removed,change],false),/can come from/);
+  }
+});
+
+test('local joins deduplicate one field read, preserve both source positions and reject extra assignments', () => {
+  const code = factory+`
+    let value;
+    if (flag) value = await client.courses.get();
+    else value = await client.courses.get();
+    value.data.credits;`;
+  const fields = (text:string)=>scan(text).matches.filter(m=>m.category==='field-read');
+  const reads = fields(code);
+  assert.equal(reads.length,1);
+  assert.equal(reads[0].conditional,true);
+  assert.equal(reads[0].source.line,4);
+  assert.equal(reads[0].alternativeSources?.[0].line,5);
+  for (const invalid of [
+    code+'value=other;',
+    code.replace('else value = await client.courses.get();','else value = foreign();'),
+    code.replace('else value = await client.courses.get();',''),
+    code.replace('else value = await client.courses.get();','else value = {data:other};'),
+    code+'value.data.credits = 9;'
+  ]) assert.deepEqual(fields(invalid),[]);
+});
+
+test('native fetch wrappers trace raw and decoded responses with exact verb and origin checks', () => {
+  const r = check(`
+    const raw = (verb,url) => fetch(url,{method:verb});
+    async function load(url) { const res = await fetch(url); return res.json(); }
+    const response = await raw('GET','https://api.example/courses/42?key=private');
+    (await response.json()).credits;
+    response.credits;
+    const decoded = await load('https://api.example/courses/42');
+    decoded.credits;
+    load('https://elsewhere.example/courses/42');
+    raw('POST','https://api.example/courses/42');
+    raw(verb,'https://api.example/courses/42');
+    raw('GET',url);
+    raw('GET','https://api.example/courses/../42');
+    load('https://api.example/courses/42/extra');
+    function fake(verb,url) { return transport(url,{method:verb}); }
+    fake('GET','https://api.example/courses/42');`,[removed,change]);
+  assert.deepEqual(r.matches.map(m=>[m.line,m.source.line,m.via]),
+    [[4,4,'request-wrapper'],[5,4,'request-wrapper'],[7,7,'request-wrapper'],[8,7,'request-wrapper']]);
+  assert.doesNotMatch(JSON.stringify(r.matches),/private/);
+  for (const reason of ['dynamic-method','dynamic-url']) assert.ok(r.unresolved.some(g=>g.reason===reason));
+});
+
+test('optional fetch options default to GET, while unknown overrides and any do not resolve', () => {
+  const r = check(`const get = (path, init?)=>fetch('https://api.example'+path,init);
+    get('/courses/42');
+    get('/courses/42',{method:'POST'});
+    get('/courses/42',options);
+    const request = (id)=>fetch(\`https://api.example/courses/\${id}\`);
+    request(42);
+    request(unknown as any);
+    const method = 'GET';
+    const run = (method,url)=>fetch(url,{method});
+    run(method,'https://api.example/courses/42');`,[removed]);
+  assert.deepEqual(r.matches.map(m=>m.line),[2,6,10]);
+});
+
+test('class HTTP helpers use the actual transport and treat configurable origins and paths as conditional', () => {
+  const helper = `class Client {
+    private readonly base:string;
+    private readonly send:typeof fetch;
+    constructor(options) {
+      this.base=options.url ?? 'https://api.example';
+      this.send=options.transport ?? fetch;
+    }
+    private async call(method,url) {
+      let response;
+      try { response = await this.send(url,{method}); } catch(e) { throw e; }
+      if (!response.ok) throw Error();
+      return response;
+    }
+    async read(id) {
+      const r=await this.call('GET',\`\${this.base}/courses/\${id}\`);
+      const row=await r.json();
+      return row.credits;
+    }
+  }`;
+  const r = check(helper,[removed,change]);
+  assert.deepEqual(r.matches.map(m=>[m.line,m.conditional]),[[15,true],[17,true]]);
+  for (const invalid of [
+    helper.replace('options.transport ?? fetch','options.transport'),
+    helper.replace('this.send(url,{method})','this.send(url,{method,...settings})'),
+    helper.replace("options.url ?? 'https://api.example'",'options.url'),
+    helper.replace('https://api.example','https://other.example'),
+    helper.replace('return response;', 'return arbitrary();'),
+    helper.replace('throw Error();','return other;'),
+    helper.replace('await this.send','await fake'),
+    helper.replace('private readonly base','private base'),
+    helper.replace('async read(id) {','async read(id) { this.call=foreign;')
+  ]) assert.deepEqual(check(invalid,[removed,change]).matches,[],invalid);
+});
+
+test('HTTP path templates never choose arbitrarily between a single and compound path parameter', () => {
+  const src = "const read = (url)=>fetch(url); read(`https://api.example/courses/${value}/sections/${id}`);";
+  const two = {...binding,operation:'GET /courses/{school}/{class}/sections/{id}'};
+  const one = {...binding,operation:'GET /courses/{class}/sections/{id}'};
+  const finding = {...removed,operation:two.operation};
+  const ambiguous = check(src,[finding],[two,one]);
+  assert.deepEqual(ambiguous.matches,[]);
+  assert.ok(ambiguous.unresolved.some(g=>g.reason==='ambiguous-binding'));
+  assert.equal(check(src,[finding],[two]).matches[0]?.conditional,true);
+  assert.deepEqual(check('function f(fetch){'+src+'}',[finding],[two]).matches,[]);
+});
+
+test('traces a decoded response through an imported typed consumer and a second helper', () => {
+  const r = scan(`import { display as show } from './view';
+    fetch('https://api.example/courses/1?key=private').then(r=>r.json()).then(row=>show(row));`,
+    [binding],{'view.ts':`export function display(row:{credits:number}) { return render(row); }
+    function render(course:{credits:number}) { return course.credits; }`});
+  const fields = r.matches.filter(m=>m.property.length);
+  assert.equal(fields.length,1);
+  const [m] = fields;
+  assert.equal(m.function,'render');
+  assert.equal(m.conditional,true);
+  assert.deepEqual(m.trace?.map(s=>s.action),['then','decode','return','then','argument','parameter','argument','parameter','read']);
+  assert.equal(m.trace?.at(-1)?.file,'view.ts');
+  assert.doesNotMatch(JSON.stringify(m),/private/);
+});
+
+test('links an exact scalar read to a throwing helper without double counting it', () => {
+  const text = factory+`
+    function projected(units:number) {
+      if (typeof units !== 'number') throw Error();
+      return units + 3;
+    }
+    async function view() {
+      const row = (await client.rest.courses.get()).data;
+      const value = row.credits;
+      return projected(value);
+    }`;
+  const fields = scan(text).matches.filter(m=>m.property.length);
+  assert.equal(fields.length,1);
+  const [m] = fields;
+  assert.equal(m.function,'view');
+  assert.equal(m.category,'guard-conflict');
+  assert.equal(m.conflict?.at.function,'projected');
+  assert.equal(m.conflict?.arithmetic?.line,5);
+  assert.deepEqual(m.trace?.map(s=>s.action),['unwrap','alias','read','alias','argument','parameter']);
+  for (const src of [text+'projected(other);',text.replace('projected(value)','projected(Number(value))'),
+    text.replace('throw Error()','return 0'),text.replace('units:number','units:any')]) {
+    assert.ok(scan(src).matches.every(m=>!m.conflict));
+  }
+});
+
+test('rejects foreign calls, writes, defaults, spread and unrelated thenables', () => {
+  for (const code of [
+    'function f(row){return row.credits} f(reply); f(other);',
+    'function f(row){row=other; return row.credits} f(reply);',
+    'function f(row=other){return row.credits} f(reply);',
+    'function f(row){return row.credits} f(...arr);',
+    'function f(row){return row.credits} f(reply); other(f);',
+    'reply.then(row=>row.credits);',
+    'client.rest.courses.get().then(row=>row.credits);',
+    'client.rest.courses.get().then(r=>r.data,err=>other).then(row=>row.credits);',
+    'function f(row){return row.credits} f(reply); reply.credits=0;'
+  ]) assert.equal(scan(factory+'const {data:reply}=await client.rest.courses.get();'+code)
+    .matches.filter(m=>m.property.length).length,0,code);
+});
+
+test('inferred Probot events and utility projections keep SDK identity only for retained members', () => {
+  const src = `import type {Context, ApplicationFunction, ProbotOctokit} from 'probot';
+    type View = Pick<Omit<Context,'payload'> & {payload:object}, 'octokit'>;
+    function use(c:View){c.octokit.courses.get(); c.github.courses.get()}
+    function old(c:Context){c.github.courses.get()}
+    function instance(c:ProbotOctokit){c.courses.get()}
+    const app: ApplicationFunction = robot=>robot.on('event', ctx=>ctx.octokit.courses.get());
+    function other(robot){robot.on('event', ctx=>ctx.octokit.courses.get())}
+    function omitted(x:Omit<Context,'octokit'>){x.octokit.courses.get()}
+    function replaced(x:Context & {octokit:unknown}){x.octokit.courses.get()}`;
+  assert.deepEqual(scan(src).matches.map(m=>m.line),[3,4,5,6]);
+  assert.equal(scan(src+'\ntype Pick<T,K> = T;').matches.length,3);
+});
+
+test('a single dominating SDK assignment supports private calls with erased types as conditional evidence only', () => {
+  const src = factory+`function go(){
+    let inst; try { inst=client; run(inst); } catch {}
+    function run(x:any){x.rest.courses.get()}
+  }`;
+  const result = scan(src);
+  assert.equal(result.matches[0]?.conditional,true);
+  assert.ok(result.unresolved.some(g=>g.reason==='any'));
+  for (const code of ['run(inst); inst=other;', 'run(inst); run(other);', 'run(inst); inst=client;','run(other);'])
+    assert.equal(scan(src.replace('run(inst);',code)).matches.length,0);
+});
+
+test('factory envelopes require the actual JSON decoder, receiver type and returned transport', () => {
+  const src = `function make({send=globalThis.fetch,base='https://api.example'}) {
+    async function request(path:string) {
+      const res = await send(base + path);
+      const text = await res.text();
+      return {status:res.status,data:text?JSON.parse(text):null};
+    }
+    return {request};
+  }
+  type API=ReturnType<typeof make>;
+  async function view(api:Pick<API,'request'>) {
+    const {data} = await api.request('/courses/1');
+    return data.credits;
+  }`;
+  const r = check(src,[removed,change]);
+  assert.deepEqual(r.matches.map(m=>m.category),['operation-call','field-read']);
+  assert.ok(r.matches.every(m=>m.conditional));
+  assert.deepEqual(r.matches[1].trace?.map(s=>s.action),['decode','unwrap','read']);
+  for (const code of [src+'\nconst JSON=foreign;',src.replace('parse(text)','parse(other)'),
+    src.replace('globalThis.fetch','other'),src.replace('Pick','Omit'),src.replace('return {request}','return {request:foreign}'),
+    src.replace('const {data}', 'const copy=api; copy.request=other; const {data}'),
+    src.replace('text?JSON.parse(text):null','res.json()'),
+    src.replace('await res.text()', 'await other.text()')]) assert.equal(check(code).matches.length,0);
+  assert.equal(check(src.replace('text?JSON.parse(text):null','await res.json()')).matches.length,1);
+});
+
+test('a validated compound path is distinguishable from a single route parameter', () => {
+  const src = "function make({slug}){if(!/^[a-z]+\\/[a-z]+$/.test(slug)) throw Error();"+
+    "const read=(url)=>fetch(url); read(`https://api.example/courses/${slug}`);}";
+  const pair = {...binding,operation:'GET /courses/{school}/{class}'};
+  const run = (s:string)=>check(s,[{...removed,operation:pair.operation}],[binding,pair]);
+  assert.equal(run(src).matches[0]?.conditional,true);
+  assert.equal(run(src.replace('slug))','other))')).matches.length,0);
+  assert.equal(run(src.replace('throw Error()','log()')).matches.length,0);
+});
+
 function check(text: string, findings = [change], bindings = [binding]) {
   const registration = {repository:'tests/sample',files:{'app.ts':hash(text)},bindings};
   return inspect({registration,revision:'test',sources:new Map([['app.ts',text]])},findings);
@@ -250,6 +576,33 @@ test('sample traces the same binding from fetch to rejection and arithmetic with
     assert.ok(text.split(/\r?\n/)[site.line-1].slice(site.column-1).startsWith(token));
   }
   assert.deepEqual(await analyzeConsumers(registry,report.findings),result);
+});
+
+test('the two-file trace predicts the actual v1 and v2 example outcomes offline', async t => {
+  const impact = await analyzeConsumers('fixtures/impact/flow/consumers.json',report.findings);
+  assert.equal(impact.status,'analyzed');
+  const [consumer] = impact.consumers;
+  assert.equal(consumer.matches.length,1);
+  const [m] = consumer.matches;
+  assert.equal(m.source.file,'catalog.ts');
+  assert.equal(m.category,'guard-conflict');
+  assert.equal(m.conflict?.at.function,'projectedCredits');
+  assert.equal(m.function,'renderCourse');
+  const rendered = renderImpact(impact,report.findings,false);
+  assert.match(rendered,/projectedCredits\(\) rejects string values/);
+  assert.match(rendered,/Guard view\.ts:4:7/);
+  const {renderCourse} = await import('../../fixtures/impact/flow/view.ts');
+  const examples = await Promise.all(files.map(async file=>{
+    const contract = JSON.parse(await readFile(file,'utf8'));
+    return contract.paths['/courses/{courseId}'].get.responses['200'].content['application/json'].example;
+  }));
+  const transport = t.mock.method(globalThis,'fetch',async (url:unknown)=>{
+    assert.equal(url,'https://catalog.example/courses/101');
+    return Response.json(examples.shift());
+  });
+  assert.equal(await renderCourse(),6);
+  await assert.rejects(renderCourse(),/Expected numeric credits/);
+  assert.equal(transport.mock.callCount(),2);
 });
 
 test('the pinned course SDK example finds both reads through the shared wrapper', async () => {

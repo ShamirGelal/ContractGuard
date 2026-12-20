@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "consumers": [
+    {
+      "repository": "ContractGuard/course-flow",
+      "files": {
+        "catalog.ts": "43efd21cb792d21119e4ce03686aef0087313fb039f84f88bc38b8e11f4218a4",
+        "view.ts": "d4c8060a601dbe0be247d0b7260fb7892b20da6145c52c8e730a8e90bb805091"
+      },
+      "bindings": [
+        {
+          "operation": "GET /courses/{courseId}",
+          "origin": "https://catalog.example"
+        }
+      ]
+    }
+  ]
+}

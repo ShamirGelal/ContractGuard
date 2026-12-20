@@ -6,15 +6,17 @@ import pins from './snapshots.json' with {type:'json'};
 import fresh from './holdout-pins.json' with {type:'json'};
 import validation from './validation-pins.json' with {type:'json'};
 import replication from './replication-pins.json' with {type:'json'};
+import independent from './independent-pins.json' with {type:'json'};
 import support from './support.json' with {type:'json'};
 import { hash } from '../../../packages/dependency-analysis/registration.ts';
 
 export type Pin = {repository:string; revision:string; license:string; licensePath:string; files:Record<string,string>};
-function normalize(list: typeof pins | typeof fresh | typeof validation | typeof replication): Pin[] {
+function normalize(list: Array<Omit<Pin,'files'> & {files:object;dependencies?:object}>): Pin[] {
   return list.map(pin => {
     const files: Record<string,string> = {};
-    for (const [file,digest] of Object.entries(pin.files)) {
+    for (const [file,digest] of [...Object.entries(pin.files),...Object.entries(pin.dependencies ?? {})]) {
       if (typeof digest !== 'string') throw new Error('Expected a file digest');
+      if (Object.hasOwn(files,file)) throw new Error('Duplicate pinned file');
       files[file] = digest;
     }
     return {...pin,files};
@@ -23,9 +25,8 @@ function normalize(list: typeof pins | typeof fresh | typeof validation | typeof
 export const snapshots = normalize(pins);
 export const holdoutPins = normalize(fresh);
 export const validationPins = normalize(validation);
-export const replicationPins = normalize(replication).map((p,i)=>({
-  ...p,files:{...p.files,...replication[i].dependencies} as Record<string,string>
-}));
+export const replicationPins = normalize(replication);
+export const independentPins = normalize(independent);
 const extra: Record<string,Record<string,string>> = support;
 export const linkedPins = snapshots.map(p=>({...p,files:{...p.files,...extra[p.repository]}}));
 export const github = 'github/rest-api-description';

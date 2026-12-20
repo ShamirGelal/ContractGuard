@@ -1,5 +1,7 @@
 # Phase 7.3 consumer recall
 
+Use commit `da15480` to reproduce this historical report. The current benchmark checks the [Phase 7.4 results](phase-7-4-evaluation.md).
+
 **Follow-up.** A [replication on 12 more repositories](consumer-replication.md) found 39 of 75 uses with the same shared registrations as the 11-project validation. The figures below cover only the earlier 33 repositories.
 
 **December 15, 2026 · P7.3-20261215-01 · Windows · Node 24.24.0**

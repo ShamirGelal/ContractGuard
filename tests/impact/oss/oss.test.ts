@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { hash } from '../../../packages/dependency-analysis/registration.ts';
 import test from 'node:test';
 import { checkedLabels, score, summarize, meetsTarget, type Labels } from './score.ts';
-import { snapshots, sourceURL, verify, github, immich, linkedPins, holdoutPins, validationPins, replicationPins } from './snapshots.ts';
+import { snapshots, sourceURL, verify, github, immich, linkedPins, holdoutPins, validationPins, replicationPins,
+  independentPins } from './snapshots.ts';
+import independent from './independent.json' with {type:'json'};
+import independentManifest from './independent-pins.json' with {type:'json'};
 import validation from './validation.json' with {type:'json'};
 import replication from './replication.json' with {type:'json'};
 import manifest from './replication-pins.json' with {type:'json'};
@@ -19,6 +24,33 @@ test('the recall floor also requires precision, real denominators and clean cont
   for (const change of [{recall:0.8999},{precision:0.9499},{falseControls:1},{recall:null},{precision:null}]) {
     assert.ok(!meetsTarget({...edge,...change}));
   }
+});
+
+test('independent evaluation freezes the same sites and uses new owners and new source files', () => {
+  const digest = (file:string)=>hash(readFileSync(new URL(file,import.meta.url),'utf8').replaceAll('\r\n','\n'));
+  assert.equal(digest('independent.json'),'1c3c4239fcc91bf272bb528817a5040917a7f1bd045e5cb8e8af1ad06afc514a');
+  assert.equal(digest('independent-pins.json'),'1ae9ba8f8ca832b0c03baad8adc0ab3becc9c6a15101b458296a56354247169a');
+  checkedLabels(independent);
+  const prior = [...linkedPins,...holdoutPins,...validationPins,...replicationPins];
+  const owner = (name:string)=>name.split('/')[0].toLowerCase();
+  const seen = new Set(prior.map(p=>owner(p.repository)));
+  const hashes = new Set(prior.flatMap(p=>Object.values(p.files)));
+  assert.equal(independentPins.length,16);
+  assert.deepEqual(independentPins.map(p=>p.repository).sort(),Object.keys(independent).sort());
+  for (const [i,p] of independentPins.entries()) {
+    assert.ok(!seen.has(owner(p.repository)) && !adapters[p.repository]);
+    seen.add(owner(p.repository));
+    assert.deepEqual(Object.keys(independentManifest[i].files).sort(),Object.keys(independent[p.repository]).sort());
+    for (const [file,sha] of Object.entries(p.files)) {
+      assert.ok(!hashes.has(sha));
+      sourceURL(p,file);
+    }
+  }
+  const files = Object.values(independent).flatMap(repo=>Object.values(repo));
+  assert.equal(files.length,25);
+  assert.equal(independentPins.flatMap(p=>Object.keys(p.files)).length,27);
+  assert.equal(files.flat().filter(r=>r[2]==='control').length,71);
+  assert.equal(files.flat().filter(r=>r[2]!=='control').length,139);
 });
 
 test('replication adds 12 distinct clients, labeled files and separate pinned dependencies', () => {

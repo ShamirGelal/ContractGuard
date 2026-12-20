@@ -66,7 +66,7 @@ export function inspect(snapshot: Snapshot, findings: Finding[]): Consumer {
   // the original value unreliable. Invalidate the producer conservatively.
   const writes = new Set<ts.Symbol>();
   const mutations = new Set<ts.Node>();
-  const {trace,index,invalidate} = tracer(program,registration,gap,writes);
+  const {trace,index,invalidate,knowsModule} = tracer(program,registration,gap,writes);
   const names = new Set(targets.flatMap(t => t.path));
   let visits = 0;
   let work = 0;
@@ -84,16 +84,20 @@ export function inspect(snapshot: Snapshot, findings: Finding[]): Consumer {
   for (const file of program.files) collectWrites(file);
   for (const edit of edits) invalidate(edit);
   for (const edit of edits) {
-    const flow = trace(edit);
-    if (flow?.kind === 'body' || flow?.kind === 'envelope') { mutations.add(flow.source); gap('mutable',edit); }
+    for (const flow of trace(edit) ?? []) {
+      if (flow.kind === 'body' || flow.kind === 'envelope') { mutations.add(flow.source); gap('mutable',edit); }
+    }
   }
-  function record(flow: NonNullable<ReturnType<typeof trace>>, path: string[], location: ts.Node,
+  const conditional = new Map<string,Match>();
+  const reads = new Map<ts.Node,Match[]>();
+  const checked = new Set<ts.Identifier>();
+  function record(flow: NonNullable<ReturnType<typeof trace>>[number], path: string[], location: ts.Node,
                   expression: ts.Node, local?: ts.Identifier) {
     for (const {finding:f,path:expected,status} of targets) {
       if (++work > 250_000) throw new Error('Matching limit');
       if (f.operation !== flow.binding.operation || (status && status !== (flow.binding.status ?? '200')) ||
           expected.length !== path.length || !expected.every((p,i) => p === path[i])) continue;
-      const guard = local && (ts.isVariableDeclaration(local.parent) ||
+      const guard = !flow.conditional && local && (ts.isVariableDeclaration(local.parent) ||
         (ts.isBindingElement(local.parent) && ts.isVariableDeclaration(local.parent.parent.parent)))
         ? conflict(checker,f,local) : undefined;
       const match: Match = {
@@ -102,7 +106,27 @@ export function inspect(snapshot: Snapshot, findings: Finding[]): Consumer {
         category:guard ? 'guard-conflict' : path.length ? 'field-read' : 'operation-call',
         via:flow.via,source:site(flow.source),conflict:guard
       };
+      if (path.length) match.trace = [...flow.steps ?? [],{...site(location),action:'read'}];
+      if (flow.conditional) {
+        match.conditional = true;
+        const key = JSON.stringify([f.fingerprint,match.file,match.line,match.column]);
+        const earlier = conditional.get(key);
+        if (earlier) {
+          const src = match.source;
+          if (![earlier.source,...earlier.alternativeSources ?? []].some(s=>
+              s.file===src.file && s.line===src.line && s.column===src.column)) {
+            (earlier.alternativeSources ??= []).push(src);
+          }
+          continue;
+        }
+        conditional.set(key,match);
+      }
       if (result.matches.length >= 500) throw new Error('Match limit');
+      if (!guard && !flow.conditional && f.ruleId==='CG014' && path.length) {
+        const entries = reads.get(location) ?? [];
+        entries.push(match);
+        reads.set(location,entries);
+      }
       result.matches.push(match);
     }
   }
@@ -110,9 +134,9 @@ export function inspect(snapshot: Snapshot, findings: Finding[]): Consumer {
   function read(base: ts.Expression | ts.ParameterDeclaration | ts.BindingElement, key: string | undefined,
                 at: ts.Node, expr: ts.Node, local?: ts.Identifier) {
     if (key !== undefined && !names.has(key)) return;
-    const flow = trace(base);
-    if (flow === null) return;
-    if (!flow) {
+    const flows = trace(base);
+    if (flows === null) return;
+    if (!flows) {
       if (key === undefined) return;
       if (ts.isIdentifier(base)) {
         const decl = checker.getSymbolAtLocation(base)?.declarations?.[0];
@@ -124,36 +148,43 @@ export function inspect(snapshot: Snapshot, findings: Finding[]): Consumer {
       } else if (!ts.isObjectLiteralExpression(base)) gap('unsupported-flow',base);
       return;
     }
-    if (flow.kind === 'envelope' && !flow.pending) return;
-    if (flow.kind !== 'body' || flow.pending) { gap('unsupported-flow',base); return; }
-    if (key === undefined) { gap('dynamic-key',at); return; }
-    if (mutations.has(flow.source) || assigned(expr)) return;
+    if (assigned(expr)) return;
     // Keep nested calls and their potentially sensitive arguments out of snippets.
     const evidence = ts.isIdentifier(base) && !expr.getText().includes('(') ? expr : at;
-    record(flow,[...flow.path,key],at,evidence,local);
+    for (const flow of flows) {
+      if (flow.kind === 'envelope' && !flow.pending) continue;
+      if (flow.kind !== 'body' || flow.pending) { gap('unsupported-flow',base); continue; }
+      if (key === undefined) { gap('dynamic-key',at); return; }
+      if (!mutations.has(flow.source)) record(flow,[...flow.path,key],at,evidence,local);
+    }
   }
 
   function visit(n: ts.Node) {
+    if (ts.isTypeOfExpression(n) && ts.isIdentifier(n.expression)) {
+      const d = checker.getSymbolAtLocation(n.expression)?.valueDeclaration;
+      if (d && (ts.isParameter(d) || ts.isVariableDeclaration(d)) && ts.isIdentifier(d.name)) checked.add(d.name);
+    }
     if (ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) {
       const mod = staticText(n.moduleSpecifier);
       if (mod && !program.resolve(mod,n.getSourceFile().fileName) &&
           !bindings.some(b => b.client?.module === mod || b.model?.module === mod) &&
-          !Object.values(registration.sdks ?? {}).some(s=>s.sources.some(v=>!v.from && v.module === mod))) gap('missing-import',n);
+          !knowsModule(mod)) gap('missing-import',n);
     }
     if (ts.isCallExpression(n)) {
       if (n.expression.kind === ts.SyntaxKind.ImportKeyword) gap('unsupported-import',n);
-      const flow = trace(n);
-      if (flow && flow.source === n) {
+      const flows = trace(n);
+      for (const flow of flows ?? []) {
+        if (flow.source !== n) continue;
         const fn = n.expression;
         const evidence = ts.isPropertyAccessExpression(fn) && fn.getText().includes('(') ? fn.name
           : ts.isElementAccessExpression(fn) ? fn.argumentExpression : fn;
         record(flow,[],fn,evidence);
       }
       // Values passed to arbitrary transforms may escape static tracing.
-      if (!flow && !(ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'json')) {
+      if (!flows && !(ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'json')) {
         for (const arg of n.arguments) {
           const value = trace(arg);
-          if (value?.kind === 'body' && value.path.length === 0) gap('unsupported-flow',n);
+          if (value?.some(f=>f.kind === 'body' && f.path.length === 0)) gap('unsupported-flow',n);
         }
       }
     }
@@ -179,5 +210,27 @@ export function inspect(snapshot: Snapshot, findings: Finding[]): Consumer {
     ts.forEachChild(n,visit);
   }
   for (const file of program.files) visit(file);
+  // Follow the scalar into another function without counting a second
+  // field read. Both the read node and the producer must be identical.
+  for (const local of checked) {
+    if (!reads.size) break;
+    for (const flow of trace(local) ?? []) {
+      if (flow.conditional || flow.pending || !flow.lastRead || flow.kind!=='body') continue;
+      const source = site(flow.source);
+      for (const match of reads.get(flow.lastRead) ?? []) {
+        if (++work > 250_000) throw new Error('Matching limit');
+        if (match.conflict || match.source.file!==source.file || match.source.line!==source.line ||
+            match.source.column!==source.column || match.operation!==flow.binding.operation ||
+            match.property.length!==flow.path.length || match.property.some((key,i)=>key!==flow.path[i])) continue;
+        const finding = findings.find(f=>f.fingerprint===match.fingerprint);
+        const guard = finding && conflict(checker,finding,local);
+        if (guard) {
+          match.category = 'guard-conflict';
+          match.conflict = guard;
+          match.trace = flow.steps;
+        }
+      }
+    }
+  }
   return result;
 }

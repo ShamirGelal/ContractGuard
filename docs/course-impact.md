@@ -50,6 +50,13 @@ This function rejects string values before performing arithmetic. It throws an e
 
 Source `consumer.ts:2:26` (fetch)
 
+Data flow
+
+- Bind value in `projectedCredits()` at `consumer.ts:2:9`
+- Decode JSON in `projectedCredits()` at `consumer.ts:7:42`
+- Bind value in `projectedCredits()` at `consumer.ts:7:9`
+- Read field in `projectedCredits()` at `consumer.ts:11:11`
+
 Guard `consumer.ts:12:7` · `typeof credits !== 'number' || !Number.isInteger(credits)`
 
 Arithmetic `consumer.ts:15:10`

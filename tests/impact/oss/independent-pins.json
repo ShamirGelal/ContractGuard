@@ -1,0 +1,161 @@
+[
+  {
+    "repository": "mattallty/jest-github-action",
+    "revision": "12c8c9a48ae4543fdcf5faa4d126e922d69783a8",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/action.ts": "2efe15373a4089f4658ec67704874f6687abb5bb7f453935ca3188e0861071f9"
+    }
+  },
+  {
+    "repository": "8BitJonny/gh-get-current-pr",
+    "revision": "4056877062a1f3b624d5d4c2bedefa9cf51435c9",
+    "license": "GPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/adapter/get-prs-associated-with-commit.ts": "57ff3dcd96d27e742e02a16a8fefaf9be8f210ef1aa34508cbd22701b035071a"
+    }
+  },
+  {
+    "repository": "bts-io/codehawk",
+    "revision": "9f67bff5aba2dac09d4b7472802927261a475244",
+    "license": "GPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "packages/action/src/github.ts": "8748fe2aff5be4ad5089f5868ce37d3e2b27f8bc1a78e9e980049bdb5e0a9aa6",
+      "packages/action/src/settings.ts": "f404bef47bbecfcbadf467a56dd6fc9b6faa3f0c2144982f497f4d88298855c6"
+    }
+  },
+  {
+    "repository": "peaceiris/actions-label-commenter",
+    "revision": "9eaa922047ef83b6e32eb43a044d61eb01258f65",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/classes/issue.ts": "ac8ff30948c0fe3e35bc0a3991b79bf8396dd0c735bd7f7a0f25d80e7fdc9598",
+      "src/classes/config.ts": "89b8401e6f089b20b702363ddd1becc9a332855a78598c06a24d09d4b366b497"
+    }
+  },
+  {
+    "repository": "codician-team/diffinery",
+    "revision": "bbfcbd52a52ee2bee36e0afb24e2c0f9d41dc7e4",
+    "license": "Apache-2.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "apps/cli/src/commands/migrate.ts": "6c58786d34c11fb071312b10e199825949ece9bec8cc169364788dfd9c4d7810",
+      "apps/diffinery/src/web/github-stars.ts": "faad6c173bbe9e5df3a49ab5d7a66affb4d7cc5633213db733b8408bfeb24e07"
+    },
+    "dependencies": {
+      "apps/cli/src/github.ts": "3231365fb38b7ccb4aee87b50a00eb89ac9bafdf1b23b6aec666bfc4fd79739d"
+    }
+  },
+  {
+    "repository": "daun/playwright-report-summary",
+    "revision": "68d4a2acf2eeb8e9b9168a8d92ba6b5d7e83ff77",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github.ts": "70244aedd188c416dc73d6ddbccafcd9797e135b5e8b86910008db8d006d68b8"
+    }
+  },
+  {
+    "repository": "mi-kas/kover-report",
+    "revision": "64cdb5b4dd1a890ab40a889fc4d83c8cd863c75a",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/action.ts": "30b10ff666776899f16afd0bef62d90bc48f44c260b367814e0e7ca9305cd01c"
+    }
+  },
+  {
+    "repository": "antongulin/robin",
+    "revision": "7405b1eee45c3f0c94aab5c71a0c82d2405a09c3",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "80473ad824700accc763822d302b35c99339991153b0e69907d44b138827fa22",
+      "src/git-utils.ts": "a136a84c532a12f5d80a6323c5d876e85aa0fcf473e442d4e149d1b2707881a0"
+    }
+  },
+  {
+    "repository": "carloscastrojumo/github-cherry-pick-action",
+    "revision": "2485b821b940dd9446744771fa1a6da7ee1e2d08",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/github-helper.ts": "7166318b7582385ffc395d9afcd0d34ac44f1bfe3428cc75b437a2021ee63dfe"
+    }
+  },
+  {
+    "repository": "lerebear/sizeup-action",
+    "revision": "b431898203fa5533d723d8cbd879d83941910eb0",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/commenting.ts": "0804e150b8ca59d47dc251bdc1ec4b94d7eb94567cb5ada7bc8fa9de2c765404",
+      "src/main.ts": "1b6eff1f1744d2c0397014a9410f1b83b0fa552cd9ea94feda2c65b4d317e8ce"
+    }
+  },
+  {
+    "repository": "wei/pull",
+    "revision": "197574c0f0d1f547598f015952c564bd3a331816",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/processor/pull.ts": "15dcec5c90d017513df35c6cf0b9f65279eb0fa782bc13a6786b1948ee7324df",
+      "src/utils/get-pull-config.ts": "27c69d4a45f75cee1b00f5a6d9a1b12b62d7fafc45f27944b7ce48eac01aa55a"
+    }
+  },
+  {
+    "repository": "electron/trop",
+    "revision": "74e802476ff86332eaa59244bc25ed5cb0b6158f",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/index.ts": "99179fe2b3ceb49a57fc4511ea2e8604fb49cd69a9aa3756626f5abce9b7da88",
+      "src/utils.ts": "93b741f45a2ce755c74feae77d6e2522f3b95fb361c61940452c96e5d139016b"
+    },
+    "dependencies": {
+      "src/types.ts": "854c9a60fc63ba987af1f37d696be7fa54747b4032e063d122e32f3bc2642d15"
+    }
+  },
+  {
+    "repository": "ohmyzsh/ohmyzsh-bot",
+    "revision": "138d794d184c5fcd6967cb22bdf171cbc8a3a1d5",
+    "license": "ISC",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/actions/assign.ts": "c924a8468b82e79dac235aaae3d97a08da403a6361ba90cc98ff48f2f647130c",
+      "src/actions/triage.ts": "acd78314bb3f8742c93ffa81719fc816a0939354a880fa171d02597f09c4188e"
+    }
+  },
+  {
+    "repository": "offu/close-issue-app",
+    "revision": "4e44a29391ca3db893697197cc1a0977c44b070e",
+    "license": "AGPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/api.ts": "7d7ae6d64671e0ef9ec1ca2bfca826ff62077aa7b455561fd8ee1349780f7c22"
+    }
+  },
+  {
+    "repository": "dkhmelenko/autoapproval",
+    "revision": "862ae996e463bb8bcbcbf5db5a1e1fc753e36b7f",
+    "license": "ISC",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/index.ts": "9bb3233c7c8abe21ec0a97bf3846255405416e6996fca12e53c75877430e78dc"
+    }
+  },
+  {
+    "repository": "skywarth/darkest-PR",
+    "revision": "c2d6eedc35af9b2eb5c70299ecb80a812d660f74",
+    "license": "AGPL-3.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/ActionHandler/ActionHandlerStrategy.ts": "83fd2bf369a896a02867ceda945db56675ff8f774d09a91ef785d965ec7104fb",
+      "src/ActionHandler/PullRequest/PullRequestStrategy.ts": "8d5f7f1aca12a8e052f3eebeb488dd399577dfe76a79e4ecf867d952e2faa9f7"
+    }
+  }
+]

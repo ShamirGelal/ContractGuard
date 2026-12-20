@@ -88,18 +88,12 @@ Direct fetches use the HTTP method and pathname. A path placeholder matches one 
 
 ### SDK instances and pagination
 
-Place `sdks` alongside `files` and `bindings` inside a consumer. This fragment registers two ways to obtain the same GitHub client. Supply your repository name and file pins as in the [complete example](../fixtures/impact/sdk/consumers.json).
+Place `sdks` alongside `files` and `bindings` inside a consumer. Declare `protocol` as `octokit` to recognize known GitHub clients without a manual list of imports. You still select the API and its operation bindings. Supply your repository name and file pins as in the [complete example](../fixtures/impact/sdk/consumers.json).
 
 ```json
 {
   "sdks": {
-    "github": {
-      "protocol": "octokit",
-      "sources": [
-        { "module": "@actions/github", "export": "getOctokit", "kind": "factory" },
-        { "module": "@octokit/rest", "export": "Octokit", "kind": "constructor" }
-      ]
-    }
+    "github": { "protocol": "octokit" }
   },
   "bindings": [
     { "operation": "GET /repos/{owner}/{repo}", "sdk": { "name": "github", "method": "rest.repos.get" } },
@@ -118,10 +112,12 @@ const branch = response.data.default_branch;
 const pulls = await api.paginate(api.rest.pulls.list, { owner, repo });
 ```
 
+- Built-in identities include `Octokit` from `octokit`, `@octokit/core`, `@octokit/rest` and `@octokit/action`, `getOctokit` and `GitHub` from `@actions/github`, and `GitHub` from `@actions/github/lib/utils`. The imported types `probot.Context` and `actions-toolkit.Toolkit` expose `octokit` and `github` respectively. A receiver name such as `client` alone provides no evidence.
+- Explicit `sources` take priority for a given package and export. Set `"autoDetect": false` alongside a nonempty `sources` list to restrict an Octokit registration to its declared imports. Generic SDKs always require explicit sources. Competing SDK identities are ambiguous.
 - `constructor` links `new` and the corresponding instance type. `factory` links a synchronous factory. `instance` links an imported object directly. `type` registers an imported instance type for typed parameters and fields. Include the local files defining aliases, re-exports and custom factories in your pins.
 - Generic SDK methods return a promise for the body. Set `"response": "data"` to indicate a response envelope. The `octokit` protocol already unwraps one `data` property and supports `.request("GET /repos/{owner}/{repo}", ...)` with an exact registered route. An ordinary JSON field named `data` is preserved for unwrapped SDKs.
 - `paginate` and `paginate.iterator` accept a registered method reference, a literal route, or options from `.endpoint.merge(...)`. The analyzer records the pagination call once. It does not infer individual item reads from aggregated pages, callbacks or iterators.
-- With `protocol` set to `octokit`, `issues.createComment` can also match `rest.issues.createComment` on the same registered SDK. Competing bindings produce a gap. No other parts of the method name are dropped.
+- Octokit resolves `issues.createComment` and `rest.issues.createComment` on the same client. It also recognizes `repos.compareCommits` and `repos.compareCommitsWithBasehead` as aliases. For other names, add explicit paths to a binding, for example `"sdk": {"name":"billing","method":"v2.getInvoice","aliases":["legacy.readInvoice"]}`. Aliases remain scoped to that SDK. Competing bindings produce a gap.
 - The analyzer checks import identity, immutable aliases and selected class fields. Type annotations and mappings are assertions by the registration author. The analyzer cannot independently verify the runtime server, plugin behavior or injected client. An observed write to an SDK object can suppress evidence for that SDK across the snapshot.
 
 ### Local SDK adapters and client properties
@@ -142,7 +138,21 @@ If the client is a property on an imported type, use a `type` source with a sing
 
 ### Wrappers and parallel requests
 
-The analyzer follows local functions, constant arrows, and relative imports through a single returned expression, optionally preceded by constant declarations. A guard may throw or return no value, `undefined` or `null` before the final return. This traces the possible response when execution reaches that return. A fallback object, competing return value or arbitrary transform can prevent the match. The analyzer can also trace a returned argument at a specific call and infer an untyped client parameter when all visible direct calls to a private function supply the same registered SDK path.
+The tracer starts at a read of the changed field and follows the value back to a registered producer. It can cross a direct invocation of a named function or constant arrow, including an import from a pinned file. It checks up to eight argument alternatives. It stops at mixed unknown inputs, spreads, ambiguous references or a reassignment. An exported helper can also have callers outside the snapshot, so inferred parameter reads there are conditional.
+
+Inline `.then()` callbacks receive the resolved value of a traced promise. An SDK envelope still needs `.data`, and a raw response still needs decoding. A rejection handler that can replace the result blocks tracing through the returned promise. Arbitrary callback dispatch, collection processing and application state stores remain outside the supported subset.
+
+The analyzer follows local functions, constant arrows and pinned relative imports. It handles nested or renamed object parameters with inline types, simple interfaces, type aliases and `InstanceType<typeof Client>`. For an untyped private function, visible direct callers must agree on the SDK identity. Defaults, rest bindings and conflicting arguments can prevent a match.
+
+Simple conditional expressions, two return arms and an uninitialized `let` assigned once in each arm of an adjacent `if/else` can supply more than one response. Literal arguments can select one arm. Otherwise both arms must trace to known producers. A fallback object or extra assignment blocks the inference. The analyzer keeps up to eight alternatives. A guard may also throw or return no value, `undefined` or `null` before a final return.
+
+For a binding with an HTTP `origin`, ContractGuard can follow local functions and `this` methods that return a native `fetch` response or its decoded JSON. It associates the outer call with the registered origin, verb and route. Raw responses still require an awaited `.json()` before field reads. Request methods can be literal arguments or come from an options object. Arbitrary transports and spreads that could replace the method stay unresolved.
+
+Template substitutions can fill path parameters, including a pair such as `{owner}/{repo}`. A configurable base with a known default, an optional transport falling back to native fetch, and a pagination loop's initial URL provide conditional evidence. Multiple compatible routes produce an ambiguity diagnostic. Later cursor URLs are unknown.
+
+For a local client factory, a typed `ReturnType<typeof makeClient>` or a `Pick` of it can identify a helper returned by the factory. The analyzer verifies the actual transport and can follow `await response.text()` through `JSON.parse` into a `data` envelope. A leading validation check that throws on a failed anchored path pattern can establish how many segments a substitution contains. The analyzer never runs the pattern or the consumer.
+
+Octokit detection also follows selected Probot event callbacks, typed getters and retained members of `Pick`, `Omit` and simple intersections. A private SDK parameter annotated `any` still produces a gap. A conditional match requires direct callers that all supply the same registered SDK. A single assignment can establish that SDK when it precedes the use in an enclosing block.
 
 For a reviewed custom HTTP helper such as `request('/server/version')`, use `"request": {"file":"api.ts","function":"request"}` on the corresponding operation. This explicitly trusts the top-level function declaration to send the specified path and return decoded JSON. Only literal paths beginning with a single slash and statically known methods qualify. Verify the helper's behavior before registering it. Dynamic origins inside the helper may still produce diagnostics.
 
@@ -152,9 +162,13 @@ An awaited `Promise.all` with an array literal preserves each input's position, 
 
 Add `--format json` to get the optional `impact` object, version 1. Each consumer has a repository label, a content revision when verified, a file count, `matches` and `unresolved`. Match the `fingerprint` to the original finding. Each match identifies a function, symbol, code snippet, operation, property path, tracing method and source location. Positions use one-based lines and UTF-16 columns in the pinned snapshot. Bracket keys point to the opening quote.
 
+`conditional: true` marks a possible dependency on a branch or runtime configuration. These matches never become guard conflicts. When more than one source reaches the same read for the same finding, `alternativeSources` preserves the other source locations in one match.
+
+For a field match, the optional `trace` array lists steps after `source` in data-flow order. Each step contains `action`, `file`, `line`, `column` and `function`. Actions include `then`, `decode`, `return`, `alias`, `tuple`, `unwrap`, `read`, `argument` and `parameter`. The steps contain locations only, so arguments and request payloads stay out of the trace. The main match stays at the read even if a later function throws. Follow `conflict.at` to the rejecting function. See the [two-file example](../fixtures/impact/flow/view.ts).
+
 | Category | Evidence | Review action |
 | --- | --- | --- |
-| `guard-conflict` | A constant holding the changed primitive is immediately checked by a throwing `typeof` inequality. The new type triggers that branch. | Inspect `conflict.at`, `conflict.test` and the optional following arithmetic site. Confirm the failure in a consumer test. |
+| `guard-conflict` | A constant or directly traced parameter holding the changed primitive is immediately checked by a throwing `typeof` inequality. The new type triggers that branch. | Inspect `conflict.at`, `conflict.test` and the optional following arithmetic site. Confirm the failure in a consumer test. |
 | `field-read` | Code reads the exact linked response property. | Check conversions, fallback behavior and validation. Reading a field alone gives no proof of failure. |
 | `operation-call` | Code invokes a changed operation. Request changes get call-level evidence. | Check arguments and handling of statuses and formats at that site. |
 
@@ -182,4 +196,4 @@ Run `npm run test:impact` for regression tests and `npm run evaluate:impact` for
 
 The two local examples yielded 8 true positives, 0 false positives and 0 false negatives. Precision and recall were both 100% on these eight supported reads. Six same-name controls produced no matches. Seven unresolved diagnostics were reported separately, covering a missing import, a dynamic URL, a computed key, explicit `any`, an unsupported flow, mutation and an unresolved symbol.
 
-The [Phase 7.3 evaluation](phase-7-3-evaluation.md) reports results on 33 repositories and describes how to enforce recall and precision thresholds. The [Phase 7.2](phase-7-2-evaluation.md) and [Phase 7.1](open-source-evaluation.md) reports preserve earlier results.
+The [Phase 7.4 regression evaluation](phase-7-4-evaluation.md) covers 45 repositories. A [separate test on 16 unseen repositories](phase-7-4-independent.md) found 43 of 139 labeled uses, including 5 of 29 response reads. [Phase 7.5](phase-7-5-evaluation.md) used these 16 projects during development and reached 127 of 139 uses, including 24 of 29 response reads. Of the 127 matches, 34 are conditional. All 16 scans report partial coverage. See [Phase 7.3](phase-7-3-evaluation.md), [Phase 7.2](phase-7-2-evaluation.md) and [Phase 7.1](open-source-evaluation.md) for earlier results.
