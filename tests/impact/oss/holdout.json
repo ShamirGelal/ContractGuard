@@ -1,0 +1,82 @@
+{
+  "mshick/add-pr-comment": {
+    "src/comments.ts": [
+      [25,32,"pagination","issues/list-comments"],
+      [54,5,"octokit","issues/update-comment"],
+      [72,5,"octokit","issues/delete-comment"],
+      [90,5,"octokit","issues/create-comment"]
+    ]
+  },
+  "marocchino/sticky-pull-request-comment": {
+    "src/comment.ts": [
+      [132,12,"control","id"],
+      [133,29,"control","number"],
+      [194,16,"octokit","issues/create-comment"]
+    ],
+    "src/main.ts": [
+      [82,53,"control","id"],
+      [83,58,"control","id"],
+      [90,58,"wrapped","issues/create-comment","id"],
+      [91,63,"wrapped","issues/create-comment","node_id"],
+      [102,52,"control","id"],
+      [107,45,"control","id"],
+      [117,45,"control","id"],
+      [119,58,"wrapped","issues/create-comment","id"],
+      [120,63,"wrapped","issues/create-comment","node_id"],
+      [125,52,"control","id"],
+      [127,58,"wrapped","issues/create-comment","id"],
+      [128,63,"wrapped","issues/create-comment","node_id"],
+      [133,43,"control","id"]
+    ]
+  },
+  "actions-ecosystem/action-add-labels": {
+    "src/main.ts": [
+      [15,32,"control","number"],
+      [23,11,"octokit","issues/add-labels"]
+    ]
+  },
+  "actions-ecosystem/action-remove-labels": {
+    "src/main.ts": [
+      [15,32,"control","number"],
+      [27,15,"octokit","issues/remove-label"]
+    ]
+  },
+  "tj-actions/changed-files": {
+    "src/utils.ts": [
+      [894,37,"octokit","git/get-ref"],
+      [900,29,"control","sha"],
+      [908,37,"octokit","git/get-ref"],
+      [914,29,"control","sha"],
+      [921,38,"octokit","git/get-commit"],
+      [927,23,"wrapped","git/get-commit","sha"]
+    ]
+  },
+  "peter-evans/create-issue-from-file": {
+    "src/main.ts": [
+      [60,39,"octokit","issues/update"],
+      [64,27,"control","title"],
+      [73,39,"octokit","issues/create"],
+      [76,27,"control","title"],
+      [80,45,"wrapped","issues/create","number"],
+      [82,24,"wrapped","issues/create","number"],
+      [87,18,"control","labels"],
+      [88,46,"control","labels"],
+      [89,15,"octokit","issues/add-labels"],
+      [93,26,"control","labels"],
+      [99,15,"octokit","issues/add-assignees"]
+    ]
+  },
+  "github/issue-labeler": {
+    "src/main.ts": [
+      [37,23,"octokit","issues/get"],
+      [49,34,"wrapped","issues/get","title"],
+      [56,14,"wrapped","issues/get","labels"],
+      [83,50,"wrapped","issues/get","created_at"],
+      [144,17,"control","title"],
+      [164,30,"octokit","repos/get-content"],
+      [167,22,"control","sha"],
+      [236,18,"octokit","issues/add-labels"],
+      [252,20,"octokit","issues/remove-label"]
+    ]
+  }
+}

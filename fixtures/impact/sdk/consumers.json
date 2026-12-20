@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "consumers": [
+    {
+      "repository": "ContractGuard/course-sdk",
+      "files": {
+        "consumer.ts": "1ace21e9b5b33158e2d94f73e29b483e772178c297a540362aa849b0d3e353ed"
+      },
+      "sdks": {
+        "school": {
+          "sources": [
+            { "module": "@example/school", "export": "CourseClient", "kind": "constructor" }
+          ],
+          "response": "data"
+        }
+      },
+      "bindings": [
+        {
+          "operation": "GET /courses/{courseId}",
+          "sdk": { "name": "school", "method": "rest.courses.get" }
+        }
+      ]
+    }
+  ]
+}

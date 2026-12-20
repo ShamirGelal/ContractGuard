@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "consumers": [
+    {
+      "repository": "demo/invoice-portal",
+      "files": {
+        "portal/client.ts": "a7aa1d06a6a9552ac756c06a05076d744cd5769cba7871c9f40af958155494eb",
+        "portal/http.ts": "c404d9040d8abd20ab9bb47bae94555988ba5a1a8fef90d4cb2a234790041088",
+        "portal/index.ts": "9775fa86d8185f4d574f319cd2d1adf84c0d197d366cde75590e9796c4126973",
+        "portal/view.tsx": "f913459a6cc73ef21f9e34b4053a8c34c670e94a1f16fd68e53a86f71f98930f",
+        "portal/unrelated.ts": "f80bc5887d17b3f2d2a446bf8edfc49cc39dffeca79f96428e75666fb6608f2e",
+        "portal/unknown.ts": "a409dfce3075bf38f863d417bd39a9eb9c7c1469e799b5037f9006f926db376c"
+      },
+      "bindings": [
+        {
+          "operation": "GET /invoices/{id}",
+          "origin": "https://billing.example",
+          "model": { "module": "@demo/billing", "export": "Invoice" },
+          "client": { "module": "@demo/billing", "export": "billing", "method": "getInvoice" }
+        },
+        {
+          "operation": "GET /invoices/{id}",
+          "client": { "module": "@demo/billing", "export": "getInvoice" }
+        }
+      ]
+    }
+  ]
+}

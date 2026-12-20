@@ -1,0 +1,66 @@
+[
+  {
+    "repository": "mshick/add-pr-comment",
+    "revision": "ec328af66588ab8f77cdeb2c264f14aba45bbf59",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/comments.ts": "ebd87f43b2c6823bd98934cf98c3d70df10dae811f8979c57669ceb7c345fa8a"
+    }
+  },
+  {
+    "repository": "marocchino/sticky-pull-request-comment",
+    "revision": "506eb82f12431a6c5ad598c20b294836357fc385",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/comment.ts": "7edf9ee9a7e8f33c4027271d25b29d90732d4997566be42daa062f0e576dcbdc",
+      "src/main.ts": "d25c76e196e041f45b0721104b375de49c6dc808b15b71551859f45aaa234424"
+    }
+  },
+  {
+    "repository": "actions-ecosystem/action-add-labels",
+    "revision": "1a9c3715c0037e96b97bb38cb4c4b56a1f1d4871",
+    "license": "Apache-2.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "fb94f0bacebd48515b44e16278b17d46b0dffe6a4497011d1cfec4a0404c735e"
+    }
+  },
+  {
+    "repository": "actions-ecosystem/action-remove-labels",
+    "revision": "d05162525702062b6bdef750ed8594fc024b3ed7",
+    "license": "Apache-2.0",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "474141ab1864b511880fcde625335f8f6796a18ec0acd1100b3fcb354050d070"
+    }
+  },
+  {
+    "repository": "tj-actions/changed-files",
+    "revision": "1254cca6ac8b9c3047ba83a11b20c9dd8d9b0572",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/utils.ts": "05b8308f28ae346adadd5080ac1f3d58c199648d281a294068e762e537a83f4f"
+    }
+  },
+  {
+    "repository": "peter-evans/create-issue-from-file",
+    "revision": "317443de07254248210a7c9e4ecd6633ed4822fa",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "149aa717605b0bea56103554b2b3b3a37b4858a78ca71cbd083f0841d9ea8279"
+    }
+  },
+  {
+    "repository": "github/issue-labeler",
+    "revision": "b878e24e95b2ae2b96b385777946d64c60573588",
+    "license": "MIT",
+    "licensePath": "LICENSE",
+    "files": {
+      "src/main.ts": "22b5469df94c622a0cb7a67267fd7b052a6ba503f36a29434a82a4b6c7d30c1a"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "varun-raj/immich-power-tools": {
+    "src/pages/api/albums/merge.ts": [
+      [82,41,"dynamic","addAssetsToAlbum"],
+      [103,12,"dynamic","deleteAlbum"]
+    ]
+  },
+  "alangrainger/immich-public-proxy": {
+    "shared/src/immich/client.ts": [
+      [96,21,"helper","getServerVersion"],
+      [97,25,"wrapped","getServerVersion","major"],
+      [97,58,"wrapped","getServerVersion","minor"],
+      [97,91,"wrapped","getServerVersion","patch"],
+      [98,25,"wrapped","getServerVersion","major"],
+      [98,43,"wrapped","getServerVersion","minor"],
+      [98,61,"wrapped","getServerVersion","patch"],
+      [108,44,"control","major"],
+      [108,93,"control","major"],
+      [109,44,"control","minor"],
+      [109,93,"control","minor"],
+      [110,46,"control","patch"]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "consumers": [
+    {
+      "repository": "ContractGuard/sample-api",
+      "files": {
+        "consumer.ts": "016c7da483de3f0a3a6f2250a78ecb852c79d1259ed953f29d71743908e9a119"
+      },
+      "bindings": [
+        {
+          "operation": "GET /courses/{courseId}",
+          "baseParameter": { "file": "consumer.ts", "function": "projectedCredits", "parameter": "baseUrl" }
+        }
+      ]
+    }
+  ]
+}

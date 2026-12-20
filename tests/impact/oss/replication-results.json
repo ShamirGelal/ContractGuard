@@ -1,0 +1,184 @@
+{
+  "replication": {
+    "edition": "replication",
+    "consumers": 12,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 39,
+    "fp": 0,
+    "fn": 36,
+    "precision": 1,
+    "recall": 0.52,
+    "controls": 54,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 0,
+        "total": 3
+      },
+      "octokit": {
+        "found": 37,
+        "total": 52
+      },
+      "pagination": {
+        "found": 1,
+        "total": 4
+      },
+      "wrapped": {
+        "found": 1,
+        "total": 16
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 4,
+        "total": 12
+      },
+      "CG002": {
+        "found": 5,
+        "total": 7
+      },
+      "CG003": {
+        "found": 29,
+        "total": 40
+      },
+      "CG012": {
+        "found": 1,
+        "total": 4
+      },
+      "CG013": {
+        "found": 0,
+        "total": 6
+      },
+      "CG014": {
+        "found": 0,
+        "total": 1
+      },
+      "CG016": {
+        "found": 0,
+        "total": 5
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 39,
+        "total": 75
+      }
+    },
+    "gaps": {
+      "missing-import": 88,
+      "unsupported-flow": 59,
+      "mutable": 17,
+      "any": 3,
+      "unresolved-symbol": 15,
+      "dynamic-key": 3
+    },
+    "meetsTarget": false,
+    "perProject": {
+      "calibreapp/image-actions": [0,12,0,4,22],
+      "villesau/ai-codereviewer": [3,1,0,1,6],
+      "hmarr/auto-approve-action": [2,0,0,2,4],
+      "kentaro-m/auto-assign-action": [3,0,0,3,9],
+      "MishaKav/pytest-coverage-comment": [7,1,0,8,19],
+      "kentaro-m/auto-assign": [0,2,0,2,4],
+      "chinthakagodawita/autoupdate": [2,0,0,8,7],
+      "Madrapps/jacoco-report": [6,1,0,9,25],
+      "winnin/farol": [0,3,0,0,1],
+      "AlexSim93/pull-request-analytics-action": [11,10,0,2,46],
+      "afc163/surge-preview": [5,0,0,7,26],
+      "borchero/terraform-plan-comment": [0,6,0,8,16]
+    }
+  },
+  "replication-sdk": {
+    "edition": "replication-sdk",
+    "consumers": 12,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 52,
+    "fp": 0,
+    "fn": 23,
+    "precision": 1,
+    "recall": 0.6933333333333334,
+    "controls": 54,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 0,
+        "total": 3
+      },
+      "octokit": {
+        "found": 45,
+        "total": 52
+      },
+      "pagination": {
+        "found": 2,
+        "total": 4
+      },
+      "wrapped": {
+        "found": 5,
+        "total": 16
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 9,
+        "total": 12
+      },
+      "CG002": {
+        "found": 7,
+        "total": 7
+      },
+      "CG003": {
+        "found": 31,
+        "total": 40
+      },
+      "CG012": {
+        "found": 3,
+        "total": 4
+      },
+      "CG013": {
+        "found": 2,
+        "total": 6
+      },
+      "CG014": {
+        "found": 0,
+        "total": 1
+      },
+      "CG016": {
+        "found": 0,
+        "total": 5
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 52,
+        "total": 75
+      }
+    },
+    "gaps": {
+      "missing-import": 84,
+      "unsupported-flow": 54,
+      "mutable": 17,
+      "any": 3,
+      "unresolved-symbol": 15,
+      "dynamic-key": 3
+    },
+    "meetsTarget": false,
+    "perProject": {
+      "calibreapp/image-actions": [11,1,0,4,14],
+      "villesau/ai-codereviewer": [3,1,0,1,6],
+      "hmarr/auto-approve-action": [2,0,0,2,4],
+      "kentaro-m/auto-assign-action": [3,0,0,3,9],
+      "MishaKav/pytest-coverage-comment": [7,1,0,8,19],
+      "kentaro-m/auto-assign": [2,0,0,2,3],
+      "chinthakagodawita/autoupdate": [2,0,0,8,7],
+      "Madrapps/jacoco-report": [6,1,0,9,25],
+      "winnin/farol": [0,3,0,0,1],
+      "AlexSim93/pull-request-analytics-action": [11,10,0,2,46],
+      "afc163/surge-preview": [5,0,0,7,26],
+      "borchero/terraform-plan-comment": [0,6,0,8,16]
+    }
+  }
+}

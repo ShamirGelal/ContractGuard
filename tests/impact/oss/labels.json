@@ -1,0 +1,377 @@
+{
+  "immich-app/immich": {
+    "packages/cli/src/commands/asset.ts": [
+      [88,11,"direct","getSupportedMediaTypes","image"],
+      [88,18,"direct","getSupportedMediaTypes","video"],
+      [88,34,"sdk","getSupportedMediaTypes"],
+      [164,11,"direct","getSupportedMediaTypes","image"],
+      [164,18,"direct","getSupportedMediaTypes","video"],
+      [164,34,"sdk","getSupportedMediaTypes"],
+      [231,30,"sdk","checkBulkUpload"],
+      [233,32,"direct","checkBulkUpload","results"],
+      [253,42,"control","id"],
+      [521,24,"sdk","getAllAlbums"],
+      [547,47,"sdk","createAlbum"],
+      [576,44,"control","id"],
+      [588,15,"sdk","addAssetsToAlbum"]
+    ],
+    "packages/cli/src/commands/auth.ts": [
+      [22,41,"sdk","getMyUser"],
+      [28,36,"wrapped","getMyUser","email"]
+    ],
+    "packages/cli/src/commands/server-info.ts": [
+      [9,5,"sdk","getServerVersion"],
+      [10,5,"sdk","getSupportedMediaTypes"],
+      [11,5,"sdk","getAssetStatistics"],
+      [12,5,"sdk","getMyUser"],
+      [15,44,"wrapped","getMyUser","email"],
+      [17,41,"wrapped","getServerVersion","major"],
+      [17,62,"wrapped","getServerVersion","minor"],
+      [17,83,"wrapped","getServerVersion","patch"],
+      [19,41,"wrapped","getSupportedMediaTypes","image"],
+      [20,41,"wrapped","getSupportedMediaTypes","video"],
+      [22,36,"wrapped","getAssetStatistics","images"],
+      [23,36,"wrapped","getAssetStatistics","videos"],
+      [24,35,"wrapped","getAssetStatistics","total"]
+    ],
+    "web/src/lib/queries/activity.query.ts": [
+      [32,30,"sdk","getActivities"],
+      [44,30,"sdk","getActivityStatistics"]
+    ],
+    "web/src/lib/queries/album.query.ts": [
+      [46,30,"sdk","getAllAlbums"],
+      [66,30,"sdk","getAllAlbums"],
+      [72,30,"sdk","getAlbumStatistics"],
+      [78,30,"sdk","getAlbumInfo"],
+      [84,30,"sdk","getAlbumMapMarkers"],
+      [184,11,"sdk","addAssetsToAlbum"],
+      [185,11,"sdk","addAssetsToAlbums"]
+    ],
+    "web/src/lib/queries/asset.query.ts": [
+      [24,30,"sdk","getAssetStatistics"],
+      [33,30,"sdk","getAssetInfo"],
+      [40,30,"sdk","getAssetOcr"],
+      [47,30,"sdk","getAssetEdits"]
+    ],
+    "web/src/lib/queries/config-admin.query.ts": [
+      [19,30,"sdk","getAdminConfig"],
+      [26,30,"sdk","getAdminConfigDefaults"],
+      [40,30,"sdk","getAdminConfigFields"],
+      [66,30,"sdk","getAdminStorageTemplateOptions"],
+      [72,30,"sdk","previewStorageTemplate"],
+      [78,28,"sdk","getAdminConfig"],
+      [85,14,"sdk","updateAdminConfig"]
+    ],
+    "web/src/lib/queries/person.query.ts": [
+      [29,30,"sdk","getAllPeople"],
+      [35,41,"sdk","getAllPeople"],
+      [52,30,"sdk","getPerson"],
+      [58,30,"sdk","getPersonStatistics"],
+      [64,30,"sdk","getUsersForPeople"]
+    ],
+    "web/src/lib/queries/search.query.ts": [
+      [26,30,"sdk","getSearchSuggestions"],
+      [32,25,"control","searchPerson"],
+      [33,30,"sdk","searchPerson"],
+      [39,25,"control","searchPlaces"],
+      [40,30,"sdk","searchPlaces"],
+      [47,30,"sdk","getExploreData"],
+      [53,30,"sdk","getAssetsByCity"],
+      [70,41,"sdk","searchAssets"],
+      [76,25,"control","searchSmart"],
+      [77,41,"sdk","searchSmart"],
+      [92,25,"control","searchLargeAssets"],
+      [93,30,"sdk","searchLargeAssets"]
+    ],
+    "web/src/lib/queries/server-info.query.ts": [
+      [17,30,"sdk","getAboutInfo"],
+      [24,30,"sdk","getVersionHistory"],
+      [30,30,"sdk","getStorage"],
+      [36,30,"sdk","getServerConfig"],
+      [43,30,"sdk","getServerStatistics"],
+      [49,30,"sdk","getServerVersion"],
+      [57,30,"sdk","getServerFeatures"],
+      [64,30,"sdk","getSupportedMediaTypes"]
+    ],
+    "web/src/lib/queries/user.query.ts": [
+      [25,30,"sdk","getMyUser"],
+      [32,30,"sdk","getMyPreferences"],
+      [39,30,"sdk","getMyCalendarHeatmap"],
+      [46,30,"sdk","searchUsers"],
+      [53,30,"sdk","getUser"]
+    ],
+    "web/src/lib/services/album.service.ts": [
+      [42,83,"control","id"],
+      [42,107,"control","id"],
+      [45,71,"control","id"],
+      [77,79,"model","getAlbumInfo","id"],
+      [136,56,"control","id"],
+      [149,69,"model","getAlbumInfo","id"],
+      [156,64,"model","getAlbumInfo","id"],
+      [163,37,"model","getAlbumInfo","id"],
+      [181,18,"model","getAlbumInfo","id"],
+      [188,67,"model","getAlbumInfo","id"],
+      [188,89,"control","id"],
+      [200,67,"model","getAlbumInfo","id"],
+      [200,96,"control","id"],
+      [213,18,"model","getAlbumInfo","id"],
+      [217,65,"model","getAlbumInfo","id"],
+      [224,11,"model","getAlbumInfo","albumName"],
+      [225,66,"model","getAlbumInfo","albumName"],
+      [234,18,"model","getAlbumInfo","id"],
+      [243,31,"model","getAlbumInfo","albumName"],
+      [243,59,"model","getAlbumInfo","id"]
+    ],
+    "web/src/lib/services/api-key.service.ts": [
+      [47,61,"control","id"],
+      [56,61,"control","id"]
+    ],
+    "web/src/lib/services/library.service.ts": [
+      [72,73,"control","id"],
+      [126,63,"control","id"],
+      [138,63,"control","id"],
+      [147,63,"control","id"]
+    ],
+    "web/src/lib/services/passkey.service.ts": [
+      [44,63,"control","id"]
+    ],
+    "web/src/lib/services/person.service.ts": [
+      [33,24,"model","getPerson","isFavorite"],
+      [41,23,"model","getPerson","id"],
+      [49,25,"model","getPerson","isFavorite"],
+      [57,23,"model","getPerson","id"],
+      [73,23,"model","getPerson","id"],
+      [86,23,"model","getPerson","id"],
+      [111,23,"model","getPerson","id"],
+      [111,72,"control","id"]
+    ],
+    "web/src/lib/services/shared-link.service.ts": [
+      [64,69,"control","id"]
+    ],
+    "web/src/lib/services/stack.service.ts": [
+      [35,90,"control","id"],
+      [50,48,"control","id"],
+      [70,62,"control","id"],
+      [77,62,"control","id"],
+      [95,57,"control","id"],
+      [119,71,"control","id"],
+      [123,91,"control","id"],
+      [127,56,"control","id"],
+      [135,62,"control","id"],
+      [135,81,"control","id"],
+      [137,102,"control","id"],
+      [143,53,"control","id"],
+      [143,97,"control","id"],
+      [165,76,"control","id"]
+    ],
+    "web/src/lib/services/user-admin.service.ts": [
+      [54,33,"control","id"],
+      [54,45,"control","id"],
+      [79,33,"control","id"],
+      [79,45,"control","id"],
+      [117,17,"control","id"],
+      [127,62,"control","id"]
+    ],
+    "web/src/lib/services/workflow.service.ts": [
+      [54,63,"control","id"],
+      [133,65,"control","id"],
+      [136,47,"control","id"]
+    ]
+  },
+  "actions/checkout": {
+    "src/github-api-helper.ts": [
+      [101,30,"octokit","repos/get"],
+      [102,30,"wrapped","repos/get","default_branch"],
+      [146,28,"request","repos/get-hash-algorithm"],
+      [150,41,"wrapped","repos/get-hash-algorithm","hash_algorithm"]
+    ],
+    "src/ref-helper.ts": [
+      [283,13,"octokit","repos/get"]
+    ]
+  },
+  "actions/labeler": {
+    "src/api/add-labels.ts": [
+      [24,11,"octokit","issues/add-labels"],
+      [38,37,"octokit","issues/list-labels-on-issue"]
+    ],
+    "src/api/get-changed-files.ts": [
+      [15,35,"pagination","pulls/list-files"]
+    ],
+    "src/api/get-changed-pull-requests.ts": [
+      [14,28,"octokit","pulls/get"]
+    ],
+    "src/api/get-content.ts": [
+      [8,31,"octokit","repos/get-content"]
+    ]
+  },
+  "actions/stale": {
+    "src/classes/issues-processor.ts": [
+      [158,51,"control","number"],
+      [586,30,"octokit","issues/list-comments"],
+      [589,29,"control","number"],
+      [603,33,"octokit","issues/list-for-repo"],
+      [641,27,"control","number"],
+      [644,41,"pagination","issues/list-events"],
+      [710,33,"octokit","pulls/get"],
+      [713,28,"control","number"],
+      [726,37,"octokit","rate-limit/get"],
+      [965,17,"octokit","issues/create-comment"],
+      [968,33,"control","number"],
+      [983,15,"octokit","issues/add-labels"],
+      [986,31,"control","number"],
+      [1013,17,"octokit","issues/create-comment"],
+      [1016,33,"control","number"],
+      [1031,17,"octokit","issues/add-labels"],
+      [1034,33,"control","number"],
+      [1048,15,"octokit","issues/update"],
+      [1051,31,"control","number"],
+      [1070,13,"control","title"],
+      [1098,17,"octokit","git/delete-ref"],
+      [1142,15,"octokit","issues/remove-label"],
+      [1145,31,"control","number"],
+      [1280,15,"octokit","issues/add-labels"],
+      [1283,31,"control","number"]
+    ]
+  },
+  "actions/first-interaction": {
+    "src/main.ts": [
+      [46,9,"octokit","issues/create-comment"],
+      [62,26,"pagination","issues/list-for-repo"],
+      [91,25,"pagination","pulls/list"]
+    ]
+  },
+  "peter-evans/create-pull-request": {
+    "src/github-helper.ts": [
+      [78,33,"octokit","pulls/list"],
+      [90,36,"pagination","pulls/list"],
+      [128,34,"octokit","pulls/create"],
+      [130,23,"control","title"],
+      [135,23,"control","draft"],
+      [139,39,"wrapped","pulls/create","number"],
+      [142,22,"wrapped","pulls/create","number"],
+      [143,24,"wrapped","pulls/create","html_url"],
+      [144,23,"wrapped","pulls/create","node_id"],
+      [145,21,"wrapped","pulls/create","draft"],
+      [173,32,"octokit","pulls/update"],
+      [176,21,"control","title"],
+      [180,37,"wrapped","pulls/update","number"],
+      [183,20,"wrapped","pulls/update","number"],
+      [184,22,"wrapped","pulls/update","html_url"],
+      [185,21,"wrapped","pulls/update","node_id"],
+      [186,19,"wrapped","pulls/update","draft"],
+      [192,36,"octokit","repos/get"],
+      [230,9,"octokit","issues/update"],
+      [241,9,"octokit","issues/add-labels"],
+      [252,9,"octokit","issues/add-assignees"],
+      [274,11,"octokit","pulls/request-reviewers"],
+      [305,74,"control","sha"],
+      [338,66,"control","sha"],
+      [358,19,"octokit","git/create-blob"],
+      [360,67,"control","sha"],
+      [364,28,"wrapped","git/create-blob","sha"],
+      [391,58,"control","sha"],
+      [393,36,"octokit","git/create-tree"],
+      [398,24,"wrapped","git/create-tree","sha"],
+      [405,68,"control","sha"],
+      [408,40,"octokit","git/create-commit"],
+      [415,38,"wrapped","git/create-commit","sha"],
+      [415,69,"control","sha"],
+      [421,25,"wrapped","git/create-commit","sha"],
+      [432,40,"octokit","git/get-commit"],
+      [437,25,"wrapped","git/get-commit","sha"],
+      [451,32,"octokit","git/get-ref"],
+      [463,13,"octokit","git/update-ref"],
+      [471,13,"octokit","git/create-ref"]
+    ]
+  },
+  "peter-evans/create-or-update-comment": {
+    "src/create-or-update-comment.ts": [
+      [57,13,"octokit","reactions/create-for-issue-comment"],
+      [88,13,"octokit","reactions/delete-for-issue-comment"],
+      [92,31,"control","id"],
+      [140,33,"octokit","issues/create-comment"],
+      [146,44,"wrapped","issues/create-comment","id"],
+      [147,18,"wrapped","issues/create-comment","id"],
+      [163,37,"octokit","issues/get-comment"],
+      [169,17,"wrapped","issues/get-comment","body"],
+      [169,32,"wrapped","issues/get-comment","body"],
+      [175,11,"octokit","issues/update-comment"],
+      [188,32,"octokit","users/get-authenticated"],
+      [218,41,"pagination","reactions/list-for-issue-comment"],
+      [230,30,"control","id"]
+    ]
+  },
+  "peter-evans/find-comment": {
+    "src/find.ts": [
+      [33,16,"pagination","issues/list-comments"]
+    ]
+  },
+  "softprops/action-gh-release": {
+    "src/github.ts": [
+      [236,34,"octokit","repos/get-release"],
+      [244,34,"octokit","repos/get-release-by-tag"],
+      [254,20,"octokit","repos/generate-release-notes"],
+      [301,12,"octokit","repos/create-release"],
+      [312,12,"octokit","repos/update-release"],
+      [322,18,"octokit","repos/update-release"],
+      [355,16,"pagination","repos/list-releases"],
+      [395,14,"pagination","repos/list-release-assets"],
+      [397,12,"pagination","repos/list-release-assets"],
+      [423,13,"octokit","repos/delete-release-asset"],
+      [450,11,"octokit","repos/delete-release"],
+      [460,18,"octokit","repos/update-release-asset"]
+    ]
+  },
+  "dorny/paths-filter": {
+    "src/main.ts": [
+      [120,64,"control","default_branch"],
+      [142,60,"control","default_branch"],
+      [205,72,"control","number"],
+      [211,62,"control","number"],
+      [212,34,"pagination","pulls/list-files"],
+      [216,34,"control","number"]
+    ]
+  },
+  "changesets/action": {
+    "src/github.ts": [
+      [218,15,"octokit","git/create-ref"],
+      [221,24,"control","sha"],
+      [241,25,"control","sha"],
+      [252,27,"control","sha"]
+    ],
+    "src/pr-comment/index.ts": [
+      [36,27,"control","number"],
+      [45,31,"octokit","issues/list-comments"],
+      [49,31,"control","number"],
+      [59,11,"octokit","issues/update-comment"],
+      [66,26,"octokit","issues/create-comment"],
+      [67,46,"wrapped","issues/create-comment","id"]
+    ]
+  },
+  "actions/dependency-review-action": {
+    "src/comment-pr.ts": [
+      [49,13,"octokit","issues/update-comment"],
+      [56,13,"octokit","issues/create-comment"],
+      [59,59,"control","number"],
+      [94,28,"pagination","issues/list-comments"],
+      [101,58,"control","number"]
+    ],
+    "src/config.ts": [
+      [206,26,"octokit","repos/get-content"]
+    ]
+  },
+  "release-drafter/release-drafter": {
+    "packages/github-adapter/src/index.ts": [
+      [153,28,"pagination","repos/list-releases"],
+      [168,28,"octokit","repos/get"],
+      [172,34,"wrapped","repos/get","default_branch"],
+      [183,34,"pagination","repos/compare-commits"],
+      [790,28,"octokit","pulls/get"],
+      [795,33,"wrapped","pulls/get","title"],
+      [906,34,"octokit","repos/list-commits"],
+      [1022,28,"octokit","repos/create-release"],
+      [1031,28,"octokit","repos/update-release"],
+      [1072,24,"octokit","repos/get-content"]
+    ]
+  }
+}

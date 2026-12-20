@@ -1,0 +1,936 @@
+{
+  "initial": {
+    "edition": "initial",
+    "consumers": 13,
+    "files": 38,
+    "operations": 90,
+    "mutations": 121,
+    "tp": 192,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.9896907216494846,
+    "recall": 0.9896907216494846,
+    "controls": 79,
+    "falseControls": 0,
+    "byKind": {
+      "direct": {
+        "found": 5,
+        "total": 5
+      },
+      "model": {
+        "found": 21,
+        "total": 21
+      },
+      "octokit": {
+        "found": 62,
+        "total": 62
+      },
+      "pagination": {
+        "found": 14,
+        "total": 14
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "sdk": {
+        "found": 57,
+        "total": 57
+      },
+      "wrapped": {
+        "found": 32,
+        "total": 34
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 54,
+        "total": 54
+      },
+      "CG002": {
+        "found": 42,
+        "total": 42
+      },
+      "CG003": {
+        "found": 38,
+        "total": 38
+      },
+      "CG012": {
+        "found": 11,
+        "total": 11
+      },
+      "CG013": {
+        "found": 15,
+        "total": 15
+      },
+      "CG014": {
+        "found": 22,
+        "total": 23
+      },
+      "CG016": {
+        "found": 10,
+        "total": 11
+      }
+    },
+    "byScope": {
+      "originalPatterns": {
+        "found": 83,
+        "total": 83
+      },
+      "otherPatterns": {
+        "found": 109,
+        "total": 111
+      }
+    },
+    "gaps": {
+      "missing-import": 263,
+      "unsupported-flow": 85,
+      "dynamic-url": 1,
+      "unresolved-symbol": 42,
+      "dynamic-key": 4,
+      "mutable": 12,
+      "any": 12,
+      "dynamic-method": 1,
+      "trace-limit": 1
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "immich-app/immich": [92,1,2,44,209],
+      "actions/checkout": [5,0,0,0,24],
+      "actions/labeler": [5,0,0,0,8],
+      "actions/stale": [13,0,0,12,38],
+      "actions/first-interaction": [3,0,0,0,9],
+      "peter-evans/create-pull-request": [30,1,0,9,15],
+      "peter-evans/create-or-update-comment": [11,0,0,2,7],
+      "peter-evans/find-comment": [1,0,0,0,0],
+      "softprops/action-gh-release": [12,0,0,0,31],
+      "dorny/paths-filter": [1,0,0,5,21],
+      "changesets/action": [5,0,0,5,11],
+      "actions/dependency-review-action": [4,0,0,2,18],
+      "release-drafter/release-drafter": [10,0,0,0,30]
+    },
+    "sites": "664dae832a055653cafcefe1b58a5ceeb07666d3e6f3a9087dd0e3cdade11ec5"
+  },
+  "reviewed": {
+    "edition": "reviewed",
+    "consumers": 15,
+    "files": 40,
+    "operations": 91,
+    "mutations": 122,
+    "tp": 201,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1,
+    "recall": 0.9804878048780488,
+    "controls": 84,
+    "falseControls": 0,
+    "byKind": {
+      "direct": {
+        "found": 5,
+        "total": 5
+      },
+      "dynamic": {
+        "found": 0,
+        "total": 2
+      },
+      "helper": {
+        "found": 1,
+        "total": 1
+      },
+      "model": {
+        "found": 23,
+        "total": 23
+      },
+      "octokit": {
+        "found": 62,
+        "total": 62
+      },
+      "pagination": {
+        "found": 14,
+        "total": 14
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "sdk": {
+        "found": 57,
+        "total": 57
+      },
+      "wrapped": {
+        "found": 38,
+        "total": 40
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 55,
+        "total": 55
+      },
+      "CG002": {
+        "found": 42,
+        "total": 44
+      },
+      "CG003": {
+        "found": 38,
+        "total": 38
+      },
+      "CG012": {
+        "found": 13,
+        "total": 13
+      },
+      "CG013": {
+        "found": 17,
+        "total": 17
+      },
+      "CG014": {
+        "found": 26,
+        "total": 27
+      },
+      "CG016": {
+        "found": 10,
+        "total": 11
+      }
+    },
+    "byScope": {
+      "originalPatterns": {
+        "found": 85,
+        "total": 85
+      },
+      "otherPatterns": {
+        "found": 116,
+        "total": 120
+      }
+    },
+    "gaps": {
+      "missing-import": 277,
+      "unsupported-flow": 86,
+      "dynamic-url": 3,
+      "unresolved-symbol": 44,
+      "dynamic-key": 4,
+      "mutable": 14,
+      "any": 12,
+      "dynamic-method": 2,
+      "trace-limit": 1
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "immich-app/immich": [94,1,0,44,209],
+      "actions/checkout": [5,0,0,0,24],
+      "actions/labeler": [5,0,0,0,8],
+      "actions/stale": [13,0,0,12,38],
+      "actions/first-interaction": [3,0,0,0,9],
+      "peter-evans/create-pull-request": [30,1,0,9,15],
+      "peter-evans/create-or-update-comment": [11,0,0,2,7],
+      "peter-evans/find-comment": [1,0,0,0,0],
+      "softprops/action-gh-release": [12,0,0,0,31],
+      "dorny/paths-filter": [1,0,0,5,21],
+      "changesets/action": [5,0,0,5,11],
+      "actions/dependency-review-action": [4,0,0,2,18],
+      "release-drafter/release-drafter": [10,0,0,0,30],
+      "varun-raj/immich-power-tools": [0,2,0,0,15],
+      "alangrainger/immich-public-proxy": [7,0,0,5,7]
+    },
+    "sites": "01e8c36a16cb3687db1c38f4c53e657ed1734c8239e9604568fcffb62752a14c"
+  },
+  "linked": {
+    "edition": "linked",
+    "consumers": 15,
+    "files": 45,
+    "operations": 91,
+    "mutations": 122,
+    "tp": 201,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1,
+    "recall": 0.9804878048780488,
+    "controls": 84,
+    "falseControls": 0,
+    "byKind": {
+      "direct": {
+        "found": 5,
+        "total": 5
+      },
+      "dynamic": {
+        "found": 0,
+        "total": 2
+      },
+      "helper": {
+        "found": 1,
+        "total": 1
+      },
+      "model": {
+        "found": 23,
+        "total": 23
+      },
+      "octokit": {
+        "found": 62,
+        "total": 62
+      },
+      "pagination": {
+        "found": 14,
+        "total": 14
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "sdk": {
+        "found": 57,
+        "total": 57
+      },
+      "wrapped": {
+        "found": 38,
+        "total": 40
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 55,
+        "total": 55
+      },
+      "CG002": {
+        "found": 42,
+        "total": 44
+      },
+      "CG003": {
+        "found": 38,
+        "total": 38
+      },
+      "CG012": {
+        "found": 13,
+        "total": 13
+      },
+      "CG013": {
+        "found": 17,
+        "total": 17
+      },
+      "CG014": {
+        "found": 26,
+        "total": 27
+      },
+      "CG016": {
+        "found": 10,
+        "total": 11
+      }
+    },
+    "byScope": {
+      "originalPatterns": {
+        "found": 85,
+        "total": 85
+      },
+      "otherPatterns": {
+        "found": 116,
+        "total": 120
+      }
+    },
+    "gaps": {
+      "missing-import": 284,
+      "unsupported-flow": 86,
+      "dynamic-url": 3,
+      "unresolved-symbol": 44,
+      "dynamic-key": 4,
+      "mutable": 14,
+      "any": 12,
+      "dynamic-method": 2,
+      "trace-limit": 1
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "immich-app/immich": [94,1,0,44,209],
+      "actions/checkout": [5,0,0,0,24],
+      "actions/labeler": [5,0,0,0,4],
+      "actions/stale": [13,0,0,12,38],
+      "actions/first-interaction": [3,0,0,0,9],
+      "peter-evans/create-pull-request": [30,1,0,9,22],
+      "peter-evans/create-or-update-comment": [11,0,0,2,7],
+      "peter-evans/find-comment": [1,0,0,0,0],
+      "softprops/action-gh-release": [12,0,0,0,31],
+      "dorny/paths-filter": [1,0,0,5,21],
+      "changesets/action": [5,0,0,5,12],
+      "actions/dependency-review-action": [4,0,0,2,19],
+      "release-drafter/release-drafter": [10,0,0,0,32],
+      "varun-raj/immich-power-tools": [0,2,0,0,15],
+      "alangrainger/immich-public-proxy": [7,0,0,5,7]
+    },
+    "sites": "01e8c36a16cb3687db1c38f4c53e657ed1734c8239e9604568fcffb62752a14c"
+  },
+  "sparse": {
+    "edition": "sparse",
+    "consumers": 15,
+    "files": 40,
+    "operations": 91,
+    "mutations": 122,
+    "tp": 147,
+    "fp": 0,
+    "fn": 58,
+    "precision": 1,
+    "recall": 0.7170731707317073,
+    "controls": 84,
+    "falseControls": 0,
+    "byKind": {
+      "direct": {
+        "found": 5,
+        "total": 5
+      },
+      "dynamic": {
+        "found": 0,
+        "total": 2
+      },
+      "helper": {
+        "found": 0,
+        "total": 1
+      },
+      "model": {
+        "found": 23,
+        "total": 23
+      },
+      "octokit": {
+        "found": 35,
+        "total": 62
+      },
+      "pagination": {
+        "found": 10,
+        "total": 14
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "sdk": {
+        "found": 57,
+        "total": 57
+      },
+      "wrapped": {
+        "found": 16,
+        "total": 40
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 44,
+        "total": 55
+      },
+      "CG002": {
+        "found": 31,
+        "total": 44
+      },
+      "CG003": {
+        "found": 28,
+        "total": 38
+      },
+      "CG012": {
+        "found": 8,
+        "total": 13
+      },
+      "CG013": {
+        "found": 11,
+        "total": 17
+      },
+      "CG014": {
+        "found": 19,
+        "total": 27
+      },
+      "CG016": {
+        "found": 6,
+        "total": 11
+      }
+    },
+    "byScope": {
+      "originalPatterns": {
+        "found": 85,
+        "total": 85
+      },
+      "otherPatterns": {
+        "found": 62,
+        "total": 120
+      }
+    },
+    "gaps": {
+      "missing-import": 277,
+      "unsupported-flow": 93,
+      "dynamic-url": 3,
+      "unresolved-symbol": 44,
+      "dynamic-key": 2,
+      "mutable": 14,
+      "any": 12,
+      "dynamic-method": 2,
+      "trace-limit": 1
+    },
+    "meetsTarget": false,
+    "perProject": {
+      "immich-app/immich": [94,1,0,44,209],
+      "actions/checkout": [5,0,0,0,24],
+      "actions/labeler": [0,5,0,0,8],
+      "actions/stale": [13,0,0,12,38],
+      "actions/first-interaction": [3,0,0,0,9],
+      "peter-evans/create-pull-request": [0,31,0,9,15],
+      "peter-evans/create-or-update-comment": [11,0,0,2,7],
+      "peter-evans/find-comment": [1,0,0,0,0],
+      "softprops/action-gh-release": [12,0,0,0,31],
+      "dorny/paths-filter": [1,0,0,5,21],
+      "changesets/action": [4,1,0,5,11],
+      "actions/dependency-review-action": [3,1,0,2,17],
+      "release-drafter/release-drafter": [0,10,0,0,30],
+      "varun-raj/immich-power-tools": [0,2,0,0,15],
+      "alangrainger/immich-public-proxy": [0,7,0,5,13]
+    },
+    "sites": "09c55552bb4290821abe12858b68c719ff38acd15cd0556b66ef6b53fe2b31e3"
+  },
+  "holdout": {
+    "edition": "holdout",
+    "consumers": 7,
+    "files": 8,
+    "operations": 48,
+    "mutations": 70,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "controls": 20,
+    "falseControls": 0,
+    "byKind": {
+      "octokit": {
+        "found": 17,
+        "total": 17
+      },
+      "pagination": {
+        "found": 1,
+        "total": 1
+      },
+      "wrapped": {
+        "found": 12,
+        "total": 12
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 5,
+        "total": 5
+      },
+      "CG002": {
+        "found": 5,
+        "total": 5
+      },
+      "CG003": {
+        "found": 8,
+        "total": 8
+      },
+      "CG012": {
+        "found": 4,
+        "total": 4
+      },
+      "CG013": {
+        "found": 1,
+        "total": 1
+      },
+      "CG014": {
+        "found": 4,
+        "total": 4
+      },
+      "CG016": {
+        "found": 3,
+        "total": 3
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 30,
+        "total": 30
+      }
+    },
+    "gaps": {
+      "missing-import": 29,
+      "unsupported-flow": 19,
+      "mutable": 44,
+      "any": 4
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "mshick/add-pr-comment": [4,0,0,0,3],
+      "marocchino/sticky-pull-request-comment": [7,0,0,9,16],
+      "actions-ecosystem/action-add-labels": [1,0,0,1,2],
+      "actions-ecosystem/action-remove-labels": [1,0,0,1,2],
+      "tj-actions/changed-files": [4,0,0,2,57],
+      "peter-evans/create-issue-from-file": [6,0,0,5,7],
+      "github/issue-labeler": [7,0,0,2,9]
+    },
+    "sites": "ea18f4bec14bf65e72c3f54fbc05c62c93979d2489e45c4832ab74996773361f"
+  },
+  "validation": {
+    "edition": "validation",
+    "consumers": 11,
+    "files": 12,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 47,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "controls": 34,
+    "falseControls": 0,
+    "byKind": {
+      "octokit": {
+        "found": 23,
+        "total": 23
+      },
+      "pagination": {
+        "found": 5,
+        "total": 5
+      },
+      "wrapped": {
+        "found": 19,
+        "total": 19
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 6,
+        "total": 6
+      },
+      "CG002": {
+        "found": 6,
+        "total": 6
+      },
+      "CG003": {
+        "found": 16,
+        "total": 16
+      },
+      "CG012": {
+        "found": 5,
+        "total": 5
+      },
+      "CG013": {
+        "found": 1,
+        "total": 1
+      },
+      "CG014": {
+        "found": 8,
+        "total": 8
+      },
+      "CG016": {
+        "found": 5,
+        "total": 5
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 47,
+        "total": 47
+      }
+    },
+    "gaps": {
+      "missing-import": 24,
+      "unsupported-flow": 53,
+      "unresolved-symbol": 8,
+      "trace-limit": 3,
+      "mutable": 1,
+      "any": 4
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "peter-evans/create-or-update-project-card": [7,0,0,8,23],
+      "actions-ecosystem/action-create-comment": [1,0,0,1,2],
+      "actions-ecosystem/action-get-merged-pull-request": [1,0,0,3,6],
+      "actions-ecosystem/action-add-assignees": [1,0,0,1,2],
+      "jwalton/gh-find-current-pr": [1,0,0,3,10],
+      "thollander/actions-comment-pull-request": [15,0,0,9,12],
+      "xt0rted/pull-request-comment-branch": [1,0,0,2,2],
+      "peter-evans/repository-dispatch": [1,0,0,0,2],
+      "peter-evans/commit-comment": [11,0,0,2,7],
+      "trilom/file-changes-action": [2,0,0,0,3],
+      "JasonEtco/create-an-issue": [6,0,0,5,24]
+    },
+    "sites": "6a37d53c36e6e098d0532e92b6931d325dfc0111e0c6f4f5a83663c5a2262e85"
+  },
+  "replication": {
+    "edition": "replication",
+    "consumers": 12,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 72,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1,
+    "recall": 0.96,
+    "controls": 54,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 2,
+        "total": 3
+      },
+      "octokit": {
+        "found": 52,
+        "total": 52
+      },
+      "pagination": {
+        "found": 4,
+        "total": 4
+      },
+      "wrapped": {
+        "found": 14,
+        "total": 16
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 12,
+        "total": 12
+      },
+      "CG002": {
+        "found": 7,
+        "total": 7
+      },
+      "CG003": {
+        "found": 39,
+        "total": 40
+      },
+      "CG012": {
+        "found": 3,
+        "total": 4
+      },
+      "CG013": {
+        "found": 6,
+        "total": 6
+      },
+      "CG014": {
+        "found": 0,
+        "total": 1
+      },
+      "CG016": {
+        "found": 5,
+        "total": 5
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 72,
+        "total": 75
+      }
+    },
+    "gaps": {
+      "missing-import": 84,
+      "unsupported-flow": 46,
+      "mutable": 17,
+      "any": 3,
+      "unresolved-symbol": 15,
+      "dynamic-key": 3,
+      "ambiguous-binding": 1
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "calibreapp/image-actions": [11,1,0,4,14],
+      "villesau/ai-codereviewer": [4,0,0,1,7],
+      "hmarr/auto-approve-action": [2,0,0,2,4],
+      "kentaro-m/auto-assign-action": [3,0,0,3,9],
+      "MishaKav/pytest-coverage-comment": [8,0,0,8,19],
+      "kentaro-m/auto-assign": [2,0,0,2,3],
+      "chinthakagodawita/autoupdate": [2,0,0,8,7],
+      "Madrapps/jacoco-report": [7,0,0,9,25],
+      "winnin/farol": [2,1,0,0,2],
+      "AlexSim93/pull-request-analytics-action": [20,1,0,2,37],
+      "afc163/surge-preview": [5,0,0,7,26],
+      "borchero/terraform-plan-comment": [6,0,0,8,16]
+    },
+    "sites": "8730d16a12c06c5c1f14ee5631b7a54ad4dd6f018c2092d7b57e9620322916fe"
+  },
+  "replication-sdk": {
+    "edition": "replication-sdk",
+    "consumers": 12,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 72,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1,
+    "recall": 0.96,
+    "controls": 54,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 2,
+        "total": 3
+      },
+      "octokit": {
+        "found": 52,
+        "total": 52
+      },
+      "pagination": {
+        "found": 4,
+        "total": 4
+      },
+      "wrapped": {
+        "found": 14,
+        "total": 16
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 12,
+        "total": 12
+      },
+      "CG002": {
+        "found": 7,
+        "total": 7
+      },
+      "CG003": {
+        "found": 39,
+        "total": 40
+      },
+      "CG012": {
+        "found": 3,
+        "total": 4
+      },
+      "CG013": {
+        "found": 6,
+        "total": 6
+      },
+      "CG014": {
+        "found": 0,
+        "total": 1
+      },
+      "CG016": {
+        "found": 5,
+        "total": 5
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 72,
+        "total": 75
+      }
+    },
+    "gaps": {
+      "missing-import": 84,
+      "unsupported-flow": 46,
+      "mutable": 17,
+      "any": 3,
+      "unresolved-symbol": 15,
+      "dynamic-key": 3,
+      "ambiguous-binding": 1
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "calibreapp/image-actions": [11,1,0,4,14],
+      "villesau/ai-codereviewer": [4,0,0,1,7],
+      "hmarr/auto-approve-action": [2,0,0,2,4],
+      "kentaro-m/auto-assign-action": [3,0,0,3,9],
+      "MishaKav/pytest-coverage-comment": [8,0,0,8,19],
+      "kentaro-m/auto-assign": [2,0,0,2,3],
+      "chinthakagodawita/autoupdate": [2,0,0,8,7],
+      "Madrapps/jacoco-report": [7,0,0,9,25],
+      "winnin/farol": [2,1,0,0,2],
+      "AlexSim93/pull-request-analytics-action": [20,1,0,2,37],
+      "afc163/surge-preview": [5,0,0,7,26],
+      "borchero/terraform-plan-comment": [6,0,0,8,16]
+    },
+    "sites": "8730d16a12c06c5c1f14ee5631b7a54ad4dd6f018c2092d7b57e9620322916fe"
+  },
+  "independent": {
+    "edition": "independent",
+    "consumers": 16,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 127,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1,
+    "recall": 0.9136690647482014,
+    "controls": 71,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 16,
+        "total": 21
+      },
+      "octokit": {
+        "found": 84,
+        "total": 86
+      },
+      "pagination": {
+        "found": 2,
+        "total": 2
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "wrapped": {
+        "found": 24,
+        "total": 29
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 8,
+        "total": 8
+      },
+      "CG002": {
+        "found": 22,
+        "total": 23
+      },
+      "CG003": {
+        "found": 73,
+        "total": 79
+      },
+      "CG012": {
+        "found": 4,
+        "total": 5
+      },
+      "CG013": {
+        "found": 2,
+        "total": 2
+      },
+      "CG014": {
+        "found": 17,
+        "total": 21
+      },
+      "CG016": {
+        "found": 1,
+        "total": 1
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 127,
+        "total": 139
+      }
+    },
+    "gaps": {
+      "missing-import": 155,
+      "unresolved-symbol": 28,
+      "mutable": 45,
+      "unsupported-flow": 141,
+      "dynamic-method": 2,
+      "dynamic-url": 4,
+      "ambiguous-binding": 1,
+      "any": 32
+    },
+    "meetsTarget": true,
+    "perProject": {
+      "mattallty/jest-github-action": [3,0,0,5,20],
+      "8BitJonny/gh-get-current-pr": [1,0,0,1,2],
+      "bts-io/codehawk": [26,3,0,7,31],
+      "peaceiris/actions-label-commenter": [4,0,0,8,51],
+      "codician-team/diffinery": [1,7,0,6,45],
+      "daun/playwright-report-summary": [4,0,0,1,1],
+      "mi-kas/kover-report": [4,0,0,4,14],
+      "antongulin/robin": [11,1,0,6,64],
+      "carloscastrojumo/github-cherry-pick-action": [9,0,0,4,9],
+      "lerebear/sizeup-action": [6,0,0,7,16],
+      "wei/pull": [12,0,0,5,12],
+      "electron/trop": [33,1,0,9,93],
+      "ohmyzsh/ohmyzsh-bot": [6,0,0,3,16],
+      "offu/close-issue-app": [4,0,0,2,4],
+      "dkhmelenko/autoapproval": [1,0,0,2,16],
+      "skywarth/darkest-PR": [2,0,0,1,14]
+    },
+    "sites": "fc3485b4f90bb8cf61144e741825d7ff415ef9a9eddc9e648258c79212d46912"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "independent-73": {
+    "edition": "independent-73",
+    "consumers": 16,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 34,
+    "fp": 0,
+    "fn": 105,
+    "precision": 1,
+    "recall": 0.2446043165467626,
+    "controls": 71,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 0,
+        "total": 21
+      },
+      "octokit": {
+        "found": 26,
+        "total": 86
+      },
+      "pagination": {
+        "found": 2,
+        "total": 2
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "wrapped": {
+        "found": 5,
+        "total": 29
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 2,
+        "total": 8
+      },
+      "CG002": {
+        "found": 8,
+        "total": 23
+      },
+      "CG003": {
+        "found": 19,
+        "total": 79
+      },
+      "CG012": {
+        "found": 1,
+        "total": 5
+      },
+      "CG013": {
+        "found": 0,
+        "total": 2
+      },
+      "CG014": {
+        "found": 4,
+        "total": 21
+      },
+      "CG016": {
+        "found": 0,
+        "total": 1
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 34,
+        "total": 139
+      }
+    },
+    "gaps": {
+      "missing-import": 166,
+      "unresolved-symbol": 28,
+      "mutable": 44,
+      "unsupported-flow": 137,
+      "any": 32,
+      "dynamic-url": 2
+    },
+    "meetsTarget": false,
+    "perProject": {
+      "mattallty/jest-github-action": [3,0,0,5,20],
+      "8BitJonny/gh-get-current-pr": [1,0,0,1,2],
+      "bts-io/codehawk": [0,29,0,7,26],
+      "peaceiris/actions-label-commenter": [4,0,0,8,51],
+      "codician-team/diffinery": [0,8,0,6,44],
+      "daun/playwright-report-summary": [4,0,0,1,1],
+      "mi-kas/kover-report": [3,1,0,4,14],
+      "antongulin/robin": [4,8,0,6,67],
+      "carloscastrojumo/github-cherry-pick-action": [9,0,0,4,9],
+      "lerebear/sizeup-action": [6,0,0,7,16],
+      "wei/pull": [0,12,0,5,16],
+      "electron/trop": [0,34,0,9,89],
+      "ohmyzsh/ohmyzsh-bot": [0,6,0,3,16],
+      "offu/close-issue-app": [0,4,0,2,5],
+      "dkhmelenko/autoapproval": [0,1,0,2,17],
+      "skywarth/darkest-PR": [0,2,0,1,16]
+    },
+    "sites": "058086604dda080075b017b3e79d95719b3ec702ac45f42db3e8af32012d968c"
+  },
+  "independent": {
+    "edition": "independent",
+    "consumers": 16,
+    "files": 27,
+    "operations": 58,
+    "mutations": 92,
+    "tp": 43,
+    "fp": 0,
+    "fn": 96,
+    "precision": 1,
+    "recall": 0.30935251798561153,
+    "controls": 71,
+    "falseControls": 0,
+    "byKind": {
+      "http-wrapper": {
+        "found": 0,
+        "total": 21
+      },
+      "octokit": {
+        "found": 35,
+        "total": 86
+      },
+      "pagination": {
+        "found": 2,
+        "total": 2
+      },
+      "request": {
+        "found": 1,
+        "total": 1
+      },
+      "wrapped": {
+        "found": 5,
+        "total": 29
+      }
+    },
+    "byRule": {
+      "CG001": {
+        "found": 5,
+        "total": 8
+      },
+      "CG002": {
+        "found": 12,
+        "total": 23
+      },
+      "CG003": {
+        "found": 21,
+        "total": 79
+      },
+      "CG012": {
+        "found": 1,
+        "total": 5
+      },
+      "CG013": {
+        "found": 0,
+        "total": 2
+      },
+      "CG014": {
+        "found": 4,
+        "total": 21
+      },
+      "CG016": {
+        "found": 0,
+        "total": 1
+      }
+    },
+    "byScope": {
+      "otherPatterns": {
+        "found": 43,
+        "total": 139
+      }
+    },
+    "gaps": {
+      "missing-import": 155,
+      "unresolved-symbol": 28,
+      "mutable": 44,
+      "unsupported-flow": 138,
+      "any": 32,
+      "dynamic-url": 2
+    },
+    "meetsTarget": false,
+    "perProject": {
+      "mattallty/jest-github-action": [3,0,0,5,20],
+      "8BitJonny/gh-get-current-pr": [1,0,0,1,2],
+      "bts-io/codehawk": [0,29,0,7,26],
+      "peaceiris/actions-label-commenter": [4,0,0,8,51],
+      "codician-team/diffinery": [0,8,0,6,44],
+      "daun/playwright-report-summary": [4,0,0,1,1],
+      "mi-kas/kover-report": [4,0,0,4,14],
+      "antongulin/robin": [4,8,0,6,67],
+      "carloscastrojumo/github-cherry-pick-action": [9,0,0,4,9],
+      "lerebear/sizeup-action": [6,0,0,7,16],
+      "wei/pull": [0,12,0,5,14],
+      "electron/trop": [1,33,0,9,86],
+      "ohmyzsh/ohmyzsh-bot": [6,0,0,3,15],
+      "offu/close-issue-app": [0,4,0,2,4],
+      "dkhmelenko/autoapproval": [1,0,0,2,16],
+      "skywarth/darkest-PR": [0,2,0,1,14]
+    },
+    "sites": "e65f57ecbd1752fe03c49ace30fc5201439693c9f30ee03b62a01f522839fc3b"
+  }
+}

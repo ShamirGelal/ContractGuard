@@ -44,13 +44,33 @@ JSON reports include analysis state, policy decision, coverage, diagnostics, rul
 
 ## Explain findings and suggest fixes
 
-Add `--explain` for remediation advice. The CLI looks for `GEMINI_API_KEY` in the shell environment first, then in the Git-ignored `.env` beside ContractGuard's `package.json`. With a key, the flag authorizes up to four requests to Google Gemini per comparison using [anonymized evidence](docs/explanations.md). With no key, the CLI suggests fixes offline. Without the flag, the CLI skips the file and makes no model requests.
+Add `--explain` to see why a change matters and how to fix it. Without an API key, ContractGuard provides offline advice. Gemini can add an assessment of consumer impact and a suggested migration step. The compatibility verdict stays the same either way.
 
-```sh
-npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --explain
-```
+### Optional Gemini AI setup
 
-For the course example, a caller expecting an integer can reject the new string value. In JavaScript, adding 3 to `"3"` produces `"33"`. The report puts the provider fix first, then separates the versioning alternative from changes an individual caller could make. The result still exits with code 1.
+With a key, `--explain` allows up to four requests to Gemini per comparison using [anonymized evidence](docs/explanations.md#what-leaves-the-machine). Requests may incur charges. Without `--explain`, the CLI skips `.env` and makes no model requests.
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Create a file named `.env` in the ContractGuard project root, beside `package.json`. If the file already exists, open it.
+3. Add this line, replacing `your_api_key_here` with your key, then save the file.
+
+   ```dotenv
+   GEMINI_API_KEY=your_api_key_here
+   ```
+
+   **Never commit your API key.** Git ignores the project's `.env` file. If your shell already defines `GEMINI_API_KEY`, that value takes precedence.
+
+4. Run the sample comparison from the project root. In Windows PowerShell, use `npm.cmd` in place of `npm`.
+
+   ```sh
+   npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --explain
+   ```
+
+Look for **Why it matters (AI suggestion, unverified)** to confirm Gemini supplied advice. Exit code `1` is expected because the sample contains a breaking change.
+
+### Read and export the report
+
+For the course example, a caller expecting an integer can reject the new string value. In JavaScript, adding 3 to `"3"` produces `"33"`. The report puts the provider fix first, then separates the versioning alternative from changes an individual caller could make.
 
 Preview the [Markdown report](docs/course-change.md) locally without a model request. Add `--explain` to include Gemini's assessment of consumer impact and migration advice.
 
@@ -59,6 +79,50 @@ npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/samp
 ```
 
 Use `--format json --explain` for `explanations.records` linked to findings by fingerprint. [Setup, output fields and privacy](docs/explanations.md)
+
+## Trace a breaking change to TypeScript code
+
+Use `--consumers` with a [consumer registration](apps/sample-api/consumers.json) to trace findings to specific functions in a local TypeScript or TSX snapshot. This step runs offline and needs no Gemini key.
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --consumers apps/sample-api/consumers.json
+```
+
+In the [sample client](apps/sample-api/consumer.ts), `projectedCredits()` reads `credits` on line 11. Its check on line 12 rejects a string before the addition on line 15. Both API versions return valid JSON. The type check explains why the client fails with v2. The comparison still exits with code 1.
+
+To follow the same change across files, run the [two-file example](fixtures/impact/flow/consumers.json).
+
+```sh
+npm run --silent compare -- fixtures/sample/course-v1.openapi.json fixtures/sample/course-v2.openapi.json --consumers fixtures/impact/flow/consumers.json
+```
+
+[catalog.ts](fixtures/impact/flow/catalog.ts) decodes the response. In [view.ts](fixtures/impact/flow/view.ts), `renderCourse()` passes `course.credits` to `projectedCredits()`. The report links the read on line 10 to the throwing check on line 4. The offline test uses both contracts' JSON examples. The old value `3` produces `6` and the new value `"3"` throws.
+
+The [sample report](docs/course-impact.md) distinguishes a conflicting check from a field read or call site that needs review. Add `--format json` for the versioned `impact` object or `--format markdown --output review.md` to save a report. Add `--explain` separately for optional Gemini advice. Consumer source stays local.
+
+See [registering a consumer](docs/consumer-impact.md) for file hashes, generated clients, supported patterns and unresolved coverage. A scan with no matches cannot establish that a change is safe for every caller.
+
+### Test against open-source clients
+
+[Phase 7.5](docs/phase-7-5-evaluation.md) found **127 of 139 labeled uses (91.4% recall)** on the 16 repositories where [Phase 7.4 found 43](docs/phase-7-4-independent.md). This includes 24 of 29 response-field reads. Of the 127 matches, 34 are conditional. All 16 scans reported partial coverage. These projects informed the changes, so the score now measures regression performance. A fresh sample is needed to measure generalization.
+
+The [Phase 7.4 evaluation](docs/phase-7-4-evaluation.md) found **72 of 75 uses (96% recall)** on the same 12 repositories that [previously scored 52%](docs/consumer-replication.md). Indirect response-field reads improved from 1/16 to 14/16. No prediction hit the 54 negative controls. These repositories informed the implementation, so this measures regression performance.
+
+When a registration declares the Octokit protocol, ContractGuard recognizes common GitHub SDK imports automatically. It can also follow destructured parameters, SDK aliases, conditional returns and selected HTTP helpers. Use [`--include-imports`](docs/consumer-impact.md#register-a-consumer) to pin local adapters. Omitting those files and their mappings still lowers recall to 147/205 on the original sample.
+
+```sh
+node tests/impact/oss/run.ts --fetch --check --target
+node tests/impact/oss/run.ts --linked --fetch --check --target
+node tests/impact/oss/run.ts --holdout --fetch --check --target
+node tests/impact/oss/run.ts --validation --fetch --check --target
+node tests/impact/oss/run.ts --replication --fetch --check --target
+node tests/impact/oss/run.ts --replication-sdk --fetch --check --target
+node tests/impact/oss/run.ts --independent --fetch --check --target
+```
+
+The first run fetches pinned public files from GitHub and verifies their hashes. Later runs can omit `--fetch` for offline use. Add `--json` for individual matches and misses. `--check` verifies the published counts. `--target` requires at least 90% recall, at least 95% precision and zero flagged controls. The evaluation never executes downloaded code or contacts Gemini.
+
+The `--independent` flag retains the original cohort name. To compare it with Phase 7.3 using the same cached files, run `node tests/impact/oss/run.ts --independent-73 --check` with Git and commit `da15480` available locally.
 
 ## Check pull requests on GitHub
 

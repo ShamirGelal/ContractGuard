@@ -24,7 +24,7 @@ This file consolidates the available conversation and supplies explicitly labele
 
 **Verified achievements at preparation:** This specification was assembled. All ten implementation phases were unverified when the guide was first prepared.
 
-**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Phases 6 and 6.1 have live Gemini CLI results for the course example. Prompt 2 removed internal labels from the prose. Live fork and branch-rule checks, GitHub guidance delivery and explanation quality across other rules remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md) · [Explanations](docs/explanations.md)
+**Current status.** Phases 1 through 3 met their exit criteria. Phase 4 established the evaluation baseline, including one missed breaking finding and 27 incomplete public documents. Phase 5 has a locally tested GitHub Actions integration. Phases 6 and 6.1 have live Gemini CLI results for the course example. Phase 7 traces registered TypeScript consumers locally. [Phase 7.5](docs/phase-7-5-evaluation.md) retained 350 of 357 labeled uses across the first 45 projects. On the next 16 projects, recall improved from [43/139](docs/phase-7-4-independent.md) to 127/139 after development on that set. Live fork and branch-rule checks, GitHub guidance delivery, broader explanation review and evaluation on unseen consumers remain open. Section 18 records the evidence. [Evaluation](docs/evaluation.md) · [GitHub workflow](docs/github.md) · [Explanations](docs/explanations.md) · [Consumer analysis](docs/consumer-impact.md)
 
 The retrieved source contained five recent turns and reported no older page. It covered API foundations, generalizability, drift, the final roadmap, and the request for this file. The earlier OpenSesame posting and its exact contents were unavailable. The user confirmed the internship-posting origin directly in this chat. Do not fabricate earlier dialogue, dates, employer requirements, architecture, incidents, or completed work.
 
@@ -414,7 +414,7 @@ Use least-privilege credentials, read-only repository contents where sufficient,
 
 ## 8. AI explanation and remediation
 
-ContractGuard explains the change and suggests provider fixes locally. When explicitly enabled, Google Gemini can supply a possible consumer impact and a client action. Section 18 records simulated tests and two user-reported live CLI runs on the same example. Cost, latency and explanation quality across other rules remain unmeasured.
+ContractGuard explains the change and suggests provider fixes locally. When explicitly enabled, Google Gemini can supply a possible consumer impact and a client action. Section 18 records simulated tests and three user-reported live CLI runs on the course example, including one with consumer analysis enabled. Cost, latency and explanation quality across other rules remain unmeasured.
 
 The optional provider adapter accepts a minimal, structured finding bundle and returns validated explanatory fields.
 
@@ -448,14 +448,14 @@ An AI-disabled scan and an AI-enabled scan of the same inputs must produce ident
 
 **Confirmed scope:** Static analysis of a limited set of TypeScript usage patterns to identify potentially affected consumers. This is an extension after the MVP, not a precondition for detecting an incompatible contract.
 
-**Proposed approach:** Parse TypeScript/TSX into an AST and use symbol/type information through the TypeScript compiler APIs where feasible. Parsing text is permitted; executing consumer source or its installation scripts is not.
+**Implemented subset.** The CLI accepts `--consumers` with a trusted version 1 registration. A separate worker uses the TypeScript 5.9.3 compiler API to follow declarations and inspect syntax in a hash-verified, in-memory snapshot. [Usage, evidence categories and limits](docs/consumer-impact.md)
 
 ### 9.1 Registration and linking
 
 Require explicit consumer registration:
 
 - Repository and authorized immutable revision.
-- Allowed source roots and relevant TypeScript configuration parsed as data.
+- An exact allowlist of pinned source files under the registration directory. The local implementation uses fixed compiler options and does not load consumer configuration.
 - API identity/base URL mapping or known generated-client package.
 - Operation-to-client symbol mappings where inference is insufficient.
 - Generated model/type provenance linking schema properties to consumer symbols.
@@ -663,7 +663,7 @@ Candidate fixture sources discussed were GitHub, Stripe, Petstore, and DigitalOc
 | Resource safety | Explicit size/depth/time limits; oversized or pathological input returns an incomplete/error result | Proposed release gate |
 | GitHub completion | p95 within 60 seconds for reference inputs, excluding optional AI; report retrieval/publish delays separately | Proposed integration target |
 | AI isolation | No change to deterministic verdicts across enabled/disabled/failing-provider cases | Verified locally with simulated Gemini success, failure and forged output. See `P6-20261212-02`. |
-| Dependency evidence | At least 95% precision and 90% recall on labeled supported patterns; unresolved coverage reported | Proposed phase 7 target |
+| Dependency evidence | At least 95% precision and 90% recall on labeled supported patterns, with unresolved coverage reported | [Phase 7.5](docs/phase-7-5-evaluation.md) matched 350/357 uses on the first 45 projects and 127/139 on the next 16, including 34 conditional matches on those 16. The latter set now measures regression. An unseen evaluation remains open. |
 | Tenant isolation | All defined unauthorized-access integration cases rejected | Proposed hosted release gate |
 | Runtime drift | All deliberate drift fixtures detected for exercised supported probes; unexercised operations shown | Proposed phase 10 gate |
 
@@ -744,7 +744,7 @@ Always state the contract version and probe coverage. Runtime conformance and ba
 | Parser/resolver libraries | Phase 2 pins `yaml@2.9.1` (ISC) and implements root-confined local references and normalization in TypeScript. The README records the supported subset. |
 | LLM provider/model | Optional Google Gemini `gemini-3.5-flash-lite`. Four attempts per scan including retries. Account, region, retention and aggregate spend controls belong to the operator. |
 | GitHub integration | The Phase 5 workflow runs from the trusted main branch and separates a read-only scan from check publication. A hosted App is proposed for phase 9. |
-| Consumer analysis | Only authorized registered snapshots and supported TypeScript patterns; mappings are required where inference is insufficient. |
+| Consumer analysis | The CLI inspects explicitly registered local TypeScript and TSX snapshots. Bindings identify operations and model provenance. No automatic discovery or remote checkout. |
 | AWS region and accounts | Unselected. Choose with budget, data handling, and operational needs; do not invent deployed resources. |
 | Dashboard identity | Managed OIDC/Cognito proposed; repository authorization must be designed and tested separately. |
 | Hosting size | Lambda-first proposed for bounded inputs; measure before choosing a container worker. |
@@ -865,6 +865,74 @@ In addition to the MVP: measured TypeScript evidence analysis, a faithful authen
 - This test used simulated Gemini responses and GitHub publication.
 
 **Live prompt 2 review, December 13, 2026. Test report `P6.1-20261213-02`.** The user reported one accepted `gemini-3.5-flash-lite` request for the course comparison. The report kept the internal ID and `typeChange` out of the prose and separated provider fixes from client migration. An offline comparison on Node 24.24.0 reproduced `CG014`, `breaking (complete, fail)` and exit 1. Both sample servers returned valid JSON over HTTP 200. The original client computed 6 with v1 and rejected the string with v2 before addition. The [review](docs/explanations.md#prompt-2-review) explains the distinction between JSON parsing and type validation. Live GitHub delivery and evaluation across other rules remain open.
+
+### Phase 7 consumer impact record
+
+**Locally verified December 13, 2026. Test report `P7-20261213-01`.** Windows, Node 24.24.0, working tree based on `629a153`.
+
+- The optional version 1 `impact` section links each match to the original finding fingerprint, registered repository and content revision. The CLI renders text, JSON and Markdown. Consumer evidence is separate from Gemini inputs and the compatibility gate.
+- The [course example](docs/course-impact.md) traces a fetch at `consumer.ts:2:26` to the field at `11:11` in `projectedCredits()`. The check at `12:7` rejects strings before the arithmetic at `15:10`. Separate HTTP tests confirm the sample's v1 result and v2 exception.
+- All 14 [impact tests](packages/dependency-analysis/impact.test.ts) passed. The full suite passed 88 tests with one Windows directory-link permission skip. The 211 comparison cases matched their earlier baseline, including the known holdout miss and public-document gaps.
+- The [evaluation](tests/impact/evaluate.ts) measured eight true positives, zero false positives and zero false negatives on the course and invoice fixtures. No match appeared on six unrelated same-name sites. Seven unresolved diagnostics were kept separate from the scores. These development examples cover one field-change rule. They do not measure production accuracy.
+- This release uses reviewed local snapshots and explicit API bindings. Remote repository discovery, downstream GitHub publication, arbitrary data flow and full TypeScript project resolution are outside this subset. Phase 8 is the dashboard. Runtime drift remains phase 10.
+
+**Combined CLI verification, December 14, 2026. Test report `P7-20261214-01`.** The user ran the course comparison with `--consumers apps/sample-api/consumers.json --explain`. Gemini returned advice in one request with prompt 2. An independent offline run reproduced the same `CG014` verdict, consumer revision prefix `sha256:b384f9e6287e` and all four source positions, with exit 1. All 11 sample tests passed. Gemini described a possible decoder failure. In this client, JSON parsing succeeds and the explicit type check rejects the string. The sample tests confirm the exception before addition. The result covers this registered example only.
+
+### Phase 7.1 open-source evaluation
+
+**December 14, 2026. Test report `P7.1-20261214-01`.** Windows, Node 24.24.0. The unchanged Phase 7 analyzer in the working tree based on `629a153` ran against commit-pinned TypeScript sources. [Results, original labels and reproduction](docs/open-source-evaluation.md)
+
+- The first 13 repositories yielded 83 matches on 194 labeled sites with two extra predictions. Both extras were valid references to a registered model. The audit recorded these separately and preserved the initial run under `--initial`.
+- The reviewed set covers 15 repositories, 40 source files, 91 operations and 122 hypothetical mutations across seven rules. All 85 matches came from one project. There were 120 misses and zero hits on 84 negative controls. All scans reported partial coverage.
+- The inputs used projections of two API descriptions. Actual upstream source stayed unchanged. No runtime incidents or organizational coverage were assessed. Both baselines reproduced with `--check`. The full suite passed 92 tests with one Windows directory-link permission skip.
+- The largest gap is Octokit invocation and response tracing. Reserve new projects for a fresh evaluation after improving the analyzer. The dashboard remains Phase 8.
+
+### Phase 7.2 SDK instances, wrappers and response tracing
+
+**December 15, 2026. Test report `P7.2-20261215-01`.** Windows, Node 24.24.0, working tree based on `629a153`. [Registration examples](docs/consumer-impact.md) and [evaluation](docs/phase-7-2-evaluation.md).
+
+- Named SDK sources map to instance methods, optional data envelopes, Octokit requests and pagination. Bounded tracing follows immutable wrappers and positional destructuring of awaited `Promise.all` calls. The CLI course SDK example identifies a guard and a second field read.
+- On the original 40 files, recall increased from 41.5% to 71.7%. Adding five helper files and one trusted request binding increased recall to 98.0%. The seven new GitHub clients yielded 23 matches out of 30 uses (76.7%). None of the 20 new controls or 84 reviewed controls matched.
+- All four benchmark editions reproduced with `--check`. Strict type checking of the analyzer and evaluation passed. The full suite passed 103 tests, with one Windows directory-link permission skip.
+- The fresh evaluation missed six reads behind an early return and one alternate SDK method path. Avoid inferring safety from an empty result. Include new API families in future evaluation. Phase 8 remains the dashboard.
+
+### Phase 7.3 consumer recall
+
+**December 15, 2026. Test report `P7.3-20261215-01`.** Windows, Node 24.24.0. [Measurements, pins and reproduction](docs/phase-7-3-evaluation.md).
+
+- Added early-exit wrapper handling, legacy Octokit resource paths, SDK members on typed objects and file-scoped import bindings. The optional `--include-imports` command prepares a reviewable list of pins. Comparison remains limited to registered files.
+- Reviewed registrations yielded 201/205, the previous seven repositories yielded 30/30 and eleven additional projects yielded 46/47. The sparse input still found 147/205 without the extra context. All six benchmark editions reproduced. The `--target` check correctly failed the sparse run and passed the others.
+- The full suite passed 111 tests with one Windows directory-link permission skip. Strict type checking of the analyzer and consumer benchmark passed. Runtime behavior and generalization to other API families remain unverified.
+
+### Phase 7.3 replication on 12 additional repositories
+
+**December 15, 2026. Test report `P7.3-20261215-02`.** Windows, Node 24.24.0. [Measurements, pins and reproduction](docs/consumer-replication.md).
+
+- The unchanged analyzer found 39/75 uses with the previous validation settings. Four of twelve projects reached 90% recall. Two extra SDK registrations raised the follow-up score to 52/75. Neither run flagged any of the 54 controls.
+- Both scores reproduced offline. The previous 11-project validation still passed at 46/47. Strict type checking of the benchmark passed. The full suite passed 112 tests with one Windows directory-link permission skip.
+
+### Phase 7.4 consumer tracing
+
+**December 18, 2026. Test report `P7.4-20261218-01`.** Windows, Node 24.24.0. [Measurements, limits and reproduction](docs/phase-7-4-evaluation.md).
+
+- Added automatic recognition of known Octokit package exports, branch-aware response tracing, destructured parameter analysis, native fetch wrapper resolution and method aliases. Conditional matches retain evidence of possible origins and cannot establish a guard conflict.
+- Preserved the Phase 7.3 labels and scores. The 12-project sample reached 96% recall including 11 conditional matches. Two callback or collection reads and one ambiguous HTTP route remain unresolved. The earlier 11-project validation reached 47/47.
+- Strict type checking passed. The suite passed 122 tests with one Windows directory-link permission skip. A fresh evaluation on previously unseen projects remains open.
+
+### Phase 7.4 independent evaluation
+
+**December 18, 2026. Test report `P7.4-20261218-02`.** Windows, Node 24.24.0. [Results, source pins and reproduction](docs/phase-7-4-independent.md).
+
+- Tested 16 additional projects from previously unrepresented owners. The same 139 uses, 71 controls and 92 simulated changes yielded 34 hits for Phase 7.3 and 43 for Phase 7.4. Both missed the recall target. All 16 scans had partial coverage.
+- Both outputs reproduced offline. The earlier replication still matched 72/75. Strict type checking and 123 tests passed, with one Windows directory-link permission skip. The analyzer stayed unchanged during this evaluation.
+
+### Phase 7.5 application data flow
+
+**December 20, 2026. Test report `P7.5-20261220-01`.** Windows, Node 24.24.0. [Results and reproduction](docs/phase-7-5-evaluation.md).
+
+- Added source locations for promise callbacks, decoding, aliases, return values, arguments, parameters and reads. A scalar read can now point to a rejecting guard in a separate helper. The offline two-file test reproduces both example outcomes.
+- Improved SDK identity and HTTP transport resolution. Kept the OpenAPI compatibility decision separate from optional analysis of pinned callers.
+- Reused the 16-project sample as a regression set. The analyzer retained all 43 earlier hits and recovered 84 more without extra predictions. Of 29 response reads, five remain unresolved. Repeat on unseen applications before claiming generalization.
 
 ### Completion record template
 

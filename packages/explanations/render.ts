@@ -14,7 +14,7 @@ function prose(text: string) {
 }
 
 // Shared layout for the terminal, a local Markdown preview and the Actions summary.
-export function renderFinding(f: Finding, record: Explanation | undefined, format: 'text' | 'markdown') {
+export function renderFinding(f: Finding, record: Explanation | undefined, format: 'text' | 'markdown', limitations?: string) {
   const detail = record ?? localGuidance(f);
   const md = format === 'markdown';
   const value = md ? literal : (s: string) => s;
@@ -47,7 +47,7 @@ export function renderFinding(f: Finding, record: Explanation | undefined, forma
     section((breaking ? 'Consumer migration' : 'Client check') + ai, detail.consumerAction +
       (breaking ? ' This only helps updated clients.' : ''));
   }
-  section('Limitations', detail.limitations);
+  section('Limitations', limitations ?? detail.limitations);
   if (record?.status === 'unavailable') {
     lines.push('', 'AI explanation unavailable (' + record.reason + '). Showing offline advice.');
   }

@@ -1,0 +1,17 @@
+{
+  "peter-evans/create-pull-request": {
+    "src/octokit-client.ts": "a4326148307241ab19a9f81c2798a1f5f975aa596ba21e31ef84399677e2cd27"
+  },
+  "actions/labeler": {
+    "src/api/types.ts": "0e7637f547ecad53039af934166d56ac1d65e9f457093fec05628db640bc499b"
+  },
+  "release-drafter/release-drafter": {
+    "packages/github-adapter/src/utils/octokit.ts": "0b1e9db004aaef962cd71d39ee52c7f67f3bf9008b450506f0e77bc9002e6e9f"
+  },
+  "changesets/action": {
+    "src/octokit.ts": "e87f4fe7578067876bedd8d58d07e5735123727d346a2518f0a9ccd5bd8279a3"
+  },
+  "actions/dependency-review-action": {
+    "src/utils.ts": "9185e345a77f864366a63c36b94130d349b0757488422eec5795159527ed0686"
+  }
+}

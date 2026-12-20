@@ -1,0 +1,129 @@
+{
+  "peter-evans/create-or-update-project-card": {
+    "src/main.ts": [
+      [38,11,"octokit","orgs/get"],
+      [72,44,"control","id"],
+      [82,45,"control","number"],
+      [96,31,"octokit","issues/get"],
+      [106,32,"octokit","pulls/get"],
+      [111,33,"wrapped","pulls/get","id"],
+      [111,46,"wrapped","issues/get","url"],
+      [113,34,"wrapped","issues/get","id"],
+      [113,47,"wrapped","issues/get","url"],
+      [134,26,"control","id"],
+      [189,27,"control","id"],
+      [205,76,"control","url"],
+      [216,33,"control","id"],
+      [218,29,"control","id"],
+      [227,29,"control","id"]
+    ]
+  },
+  "actions-ecosystem/action-create-comment": {
+    "src/main.ts": [
+      [18,32,"control","number"],
+      [21,11,"octokit","issues/create-comment"]
+    ]
+  },
+  "actions-ecosystem/action-get-merged-pull-request": {
+    "src/main.ts": [
+      [18,22,"control","sha"],
+      [25,34,"control","title"],
+      [27,35,"control","number"],
+      [44,22,"octokit","pulls/list"]
+    ]
+  },
+  "actions-ecosystem/action-add-assignees": {
+    "src/main.ts": [
+      [15,32,"control","number"],
+      [19,11,"octokit","issues/add-assignees"]
+    ]
+  },
+  "jwalton/gh-find-current-pr": {
+    "src/main.ts": [
+      [15,26,"octokit","repos/list-pull-requests-associated-with-commit"],
+      [29,48,"control","number"],
+      [34,39,"control","title"],
+      [35,38,"control","body"]
+    ]
+  },
+  "thollander/actions-comment-pull-request": {
+    "src/main.ts": [
+      [32,110,"control","number"],
+      [49,17,"octokit","reactions/create-for-issue-comment"],
+      [69,39,"octokit","issues/create-comment"],
+      [76,36,"wrapped","issues/create-comment","id"],
+      [77,38,"wrapped","issues/create-comment","body"],
+      [78,42,"wrapped","issues/create-comment","html_url"],
+      [80,34,"wrapped","issues/create-comment","id"],
+      [96,39,"octokit","issues/update-comment"],
+      [103,36,"wrapped","issues/update-comment","id"],
+      [104,38,"wrapped","issues/update-comment","body"],
+      [105,42,"wrapped","issues/update-comment","html_url"],
+      [107,34,"wrapped","issues/update-comment","id"],
+      [113,39,"octokit","issues/delete-comment"],
+      [130,46,"pagination","issues/list-comments"],
+      [134,55,"control","body"],
+      [142,32,"control","id"],
+      [149,32,"control","id"],
+      [161,32,"control","id"]
+    ],
+    "src/cleanup.ts": [
+      [22,110,"control","number"],
+      [34,46,"pagination","issues/list-comments"],
+      [38,72,"control","body"],
+      [40,57,"control","id"],
+      [41,17,"octokit","issues/delete-comment"],
+      [43,41,"control","id"]
+    ]
+  },
+  "xt0rted/pull-request-comment-branch": {
+    "src/PullRequests.ts": [
+      [25,44,"octokit","issues/get"],
+      [27,33,"control","number"],
+      [66,29,"control","number"]
+    ]
+  },
+  "peter-evans/repository-dispatch": {
+    "src/main.ts": [
+      [29,11,"octokit","repos/create-dispatch-event"]
+    ]
+  },
+  "peter-evans/commit-comment": {
+    "src/commit-comment.ts": [
+      [59,13,"octokit","reactions/create-for-commit-comment"],
+      [90,13,"octokit","reactions/delete-for-commit-comment"],
+      [94,31,"control","id"],
+      [143,33,"octokit","repos/create-commit-comment"],
+      [151,44,"wrapped","repos/create-commit-comment","id"],
+      [152,18,"wrapped","repos/create-commit-comment","id"],
+      [168,37,"octokit","repos/get-commit-comment"],
+      [174,17,"wrapped","repos/get-commit-comment","body"],
+      [174,32,"wrapped","repos/get-commit-comment","body"],
+      [180,11,"octokit","repos/update-commit-comment"],
+      [193,32,"octokit","users/get-authenticated"],
+      [223,41,"pagination","reactions/list-for-commit-comment"],
+      [235,30,"control","id"]
+    ]
+  },
+  "trilom/file-changes-action": {
+    "src/GithubHelper.ts": [
+      [42,39,"pagination","pulls/list-files"],
+      [93,39,"pagination","repos/compare-commits"]
+    ]
+  },
+  "JasonEtco/create-an-issue": {
+    "src/action.ts": [
+      [83,40,"control","title"],
+      [88,61,"control","title"],
+      [100,34,"octokit","search/issues-and-pull-requests"],
+      [109,66,"control","number"],
+      [114,102,"control","html_url"],
+      [116,31,"octokit","issues/update"],
+      [119,29,"control","body"],
+      [137,25,"octokit","issues/create"],
+      [150,35,"wrapped","issues/create","title"],
+      [150,55,"wrapped","issues/create","number"],
+      [150,77,"wrapped","issues/create","html_url"]
+    ]
+  }
+}
