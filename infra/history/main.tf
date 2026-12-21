@@ -126,8 +126,8 @@ resource "aws_s3_bucket_policy" "reports" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect = "Deny", Principal = "*", Action = "s3:*"
-      Resource = [aws_s3_bucket.reports.arn, "${aws_s3_bucket.reports.arn}/*"]
+      Effect    = "Deny", Principal = "*", Action = "s3:*"
+      Resource  = [aws_s3_bucket.reports.arn, "${aws_s3_bucket.reports.arn}/*"]
       Condition = { Bool = { "aws:SecureTransport" = "false" } }
     }]
   })
@@ -174,7 +174,7 @@ resource "aws_sqs_queue_policy" "s3" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect = "Allow", Principal = { Service = "s3.amazonaws.com" }
+      Effect   = "Allow", Principal = { Service = "s3.amazonaws.com" }
       Resource = aws_sqs_queue.index.arn, Action = "sqs:SendMessage"
       Condition = {
         ArnEquals    = { "aws:SourceArn" = aws_s3_bucket.reports.arn }

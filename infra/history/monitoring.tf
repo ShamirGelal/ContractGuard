@@ -9,23 +9,23 @@ resource "aws_sns_topic_subscription" "email" {
 locals {
   alerts = {
     queue_age = {
-      namespace = "AWS/SQS", metric = "ApproximateAgeOfOldestMessage", statistic = "Maximum", threshold = 600
+      namespace  = "AWS/SQS", metric = "ApproximateAgeOfOldestMessage", statistic = "Maximum", threshold = 600
       dimensions = { QueueName = aws_sqs_queue.index.name }
     }
     backlog = {
-      namespace = "AWS/SQS", metric = "ApproximateNumberOfMessagesVisible", statistic = "Maximum", threshold = 50
+      namespace  = "AWS/SQS", metric = "ApproximateNumberOfMessagesVisible", statistic = "Maximum", threshold = 50
       dimensions = { QueueName = aws_sqs_queue.index.name }
     }
     dead_letters = {
-      namespace = "AWS/SQS", metric = "ApproximateNumberOfMessagesVisible", statistic = "Maximum", threshold = 0
+      namespace  = "AWS/SQS", metric = "ApproximateNumberOfMessagesVisible", statistic = "Maximum", threshold = 0
       dimensions = { QueueName = aws_sqs_queue.failed.name }
     }
     index_errors = {
-      namespace = "AWS/Lambda", metric = "Errors", statistic = "Sum", threshold = 0
+      namespace  = "AWS/Lambda", metric = "Errors", statistic = "Sum", threshold = 0
       dimensions = { FunctionName = aws_lambda_function.app["index"].function_name }
     }
     api_errors = {
-      namespace = "AWS/ApiGateway", metric = "5xx", statistic = "Sum", threshold = 0
+      namespace  = "AWS/ApiGateway", metric = "5xx", statistic = "Sum", threshold = 0
       dimensions = { ApiId = aws_apigatewayv2_api.dashboard.id }
     }
   }

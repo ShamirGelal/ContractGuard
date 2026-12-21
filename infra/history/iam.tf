@@ -40,7 +40,7 @@ resource "aws_iam_role_policy" "writer" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect = "Allow", Action = "s3:PutObject"
+      Effect    = "Allow", Action = "s3:PutObject"
       Resource  = "${aws_s3_bucket.reports.arn}/${local.folder}*.json"
       Condition = { StringEquals = { "s3:if-none-match" = "*" } }
     }]
@@ -70,19 +70,19 @@ resource "aws_iam_role_policy" "app" {
         Resource = "${aws_cloudwatch_log_group.app[each.key].arn}:*"
       },
       {
-        Effect = "Allow", Action = "s3:GetObject"
+        Effect   = "Allow", Action = "s3:GetObject"
         Resource = "${aws_s3_bucket.reports.arn}/${local.folder}*.json"
       },
       {
-        Effect   = "Allow"
-        Action   = each.key == "index" ? ["dynamodb:PutItem"] : ["dynamodb:Query", "dynamodb:GetItem"]
-        Resource = aws_dynamodb_table.history.arn
+        Effect    = "Allow"
+        Action    = each.key == "index" ? ["dynamodb:PutItem"] : ["dynamodb:Query", "dynamodb:GetItem"]
+        Resource  = aws_dynamodb_table.history.arn
         Condition = { "ForAllValues:StringEquals" = { "dynamodb:LeadingKeys" = [var.repository_id] } }
       }
-    ], each.key == "index" ? [{
-      Effect   = "Allow"
-      Action   = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"]
-      Resource = aws_sqs_queue.index.arn
+      ], each.key == "index" ? [{
+        Effect   = "Allow"
+        Action   = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"]
+        Resource = aws_sqs_queue.index.arn
     }] : [])
   })
 }

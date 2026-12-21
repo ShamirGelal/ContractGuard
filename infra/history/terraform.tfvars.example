@@ -1,5 +1,5 @@
 name          = "contractguard-dev"
-region        = "us-east-1"
+region        = "us-east-2"
 repository    = "ShamirGelal/ContractGuard"
 repository_id = "REPLACE-WITH-REPOSITORY-ID"
 owner_id      = "REPLACE-WITH-OWNER-ID"
