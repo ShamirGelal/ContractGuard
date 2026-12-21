@@ -934,6 +934,24 @@ In addition to the MVP: measured TypeScript evidence analysis, a faithful authen
 - Improved SDK identity and HTTP transport resolution. Kept the OpenAPI compatibility decision separate from optional analysis of pinned callers.
 - Reused the 16-project sample as a regression set. The analyzer retained all 43 earlier hits and recovered 84 more without extra predictions. Of 29 response reads, five remain unresolved. Repeat on unseen applications before claiming generalization.
 
+### Phase 8 local React dashboard
+
+**December 20, 2026. Test report `P8-20261220-01`.** Windows, Node 24.24.0, working tree based on `3e9f03f`. [Walkthrough and API](docs/dashboard.md).
+
+- Added local scan history, charts, filters, finding evidence, guidance provenance, consumer traces and coverage limits. The server scopes a private link to one read-only snapshot. Separate GitHub guidance must match the target, run, contract and fingerprint.
+- Six dashboard tests passed. The full suite passed 137 tests with one Windows directory-link permission skip. Strict type checking passed for the server, importer and adapter tests. A CLI report with a consumer trace reached the running directory API. Chrome checks passed at desktop and mobile viewport widths.
+- npm registry access was unavailable. The lockfile passed an offline dry run. The browser test used a temporary Vite alias to locally available React and React DOM 19.2.7. A fresh npm install and standard build still need verification.
+- The demo uses simulated history. Real file dates are modification times. Hosted user authentication and repository authorization remain Phase 9 work. No deployment was attempted.
+
+### Phase 9 automatic PR history
+
+**December 21, 2026. Test report `P9-20261221-01`.** Working tree based on `3e9f03f`. [Activation, access and operations](docs/history.md). Local verification passed. Live deployment acceptance remains open.
+
+- The separate history job validates the prepared scan and uploads each contract to private S3. SQS delivers object notifications to a Lambda that conditionally indexes the result in DynamoDB. The React UI reads the hosted API through an invite-only Cognito pool per repository.
+- The existing GitHub check remains independent. Scans targeting main carry a timestamp, PR, revision and run attempt. Delivery requires configuring the repository variables and trusted environment. The local demo remains available.
+- The standard Vite build succeeded with installed dependencies. Strict TypeScript checks passed on the dashboard and history implementation. The full test suite passed 143 tests with one Windows directory-link permission skip. Local and hosted-mode Chrome tests passed with simulated cloud identity and storage.
+- No AWS identity, Terraform CLI or live GitHub connection was available for provisioning or validation. Provider lock generation, Terraform validation, deployment, a real PR, authorization checks and rollback in AWS remain unverified. No cloud costs or service guarantees were measured. Runtime drift remains Phase 10.
+
 ### Completion record template
 
 Use one entry per phase or release; do not prefill successful outcomes.

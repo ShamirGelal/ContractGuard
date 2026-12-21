@@ -39,6 +39,8 @@ jobs:
         number: ${{ fromJSON(needs.discover.outputs.pulls) }}
     uses: ./.github/workflows/contractguard-pr.yml
     permissions:
+      id-token: write
+      actions: read
       contents: read
       pull-requests: read
       checks: write

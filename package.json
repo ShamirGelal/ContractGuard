@@ -11,7 +11,7 @@
     "consumer:hash": "node packages/dependency-analysis/hash.ts",
     "inspect": "node packages/contracts/inspect.ts",
     "compare": "node apps/cli/contractguard.ts",
-    "test": "node --test apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts packages/github/github.test.ts packages/explanations/explanations.test.ts packages/dependency-analysis/impact.test.ts tests/impact/oss/oss.test.ts && npm run test:evaluation",
+    "test": "node --test apps/history/history.test.ts apps/web/dashboard.test.ts apps/sample-api/sample-api.test.ts packages/contracts/parser.test.ts packages/engine/compare.test.ts packages/github/github.test.ts packages/explanations/explanations.test.ts packages/dependency-analysis/impact.test.ts tests/impact/oss/oss.test.ts && npm run test:evaluation",
     "test:impact": "node --test packages/dependency-analysis/impact.test.ts",
     "evaluate:impact": "node tests/impact/evaluate.ts",
     "evaluate:oss": "node tests/impact/oss/run.ts",
@@ -19,7 +19,13 @@
     "test:github": "node --test packages/github/github.test.ts",
     "test:evaluation": "vitest run tests/evaluation/evaluation.test.ts",
     "evaluate": "node tests/evaluation/run.ts",
-    "test:corpus": "node tests/evaluation/run.ts --check"
+    "test:corpus": "node tests/evaluation/run.ts --check",
+    "dashboard": "npm run build:dashboard && node apps/web/server.ts",
+    "build:dashboard": "vite build apps/web/client",
+    "test:dashboard": "node --test apps/web/dashboard.test.ts",
+    "build:history": "npm run build:dashboard && node apps/history/build.ts",
+    "activate:history": "node apps/history/activate.ts",
+    "test:history": "node --test apps/history/history.test.ts"
   },
   "dependencies": {
     "typescript": "5.9.3",
@@ -27,6 +33,11 @@
   },
   "devDependencies": {
     "@readme/oas-examples": "6.0.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "vite": "8.4.1",
     "vitest": "4.1.9"
   }
 }

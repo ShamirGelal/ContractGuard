@@ -1,0 +1,9 @@
+name          = "contractguard-dev"
+region        = "us-east-1"
+repository    = "ShamirGelal/ContractGuard"
+repository_id = "REPLACE-WITH-REPOSITORY-ID"
+owner_id      = "REPLACE-WITH-OWNER-ID"
+alarm_email   = "replace@example.org"
+
+# Set this if the AWS account already trusts GitHub Actions.
+# existing_github_provider_arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
