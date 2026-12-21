@@ -272,6 +272,12 @@ test('Actions stage outputs connect discovery, preparation, archived evidence an
   const artifact = JSON.parse(await readFile(join(temp,'contractguard-report.json'),'utf8'));
   assert.equal(artifact.target.head,head);
   assert.equal(artifact.entries[0].report.findings[0].ruleId,'CG014');
+    const {records} = await import('../../apps/history/upload.ts');
+    const preparedTarget = JSON.parse(Buffer.from(prepared.target,'base64url').toString());
+    const [stored] = await records({target:preparedTarget,run:artifact.run,status:'success'},JSON.stringify(artifact));
+    assert.equal(stored.time,artifact.recordedAt);
+    assert.equal(stored.revision.head,head);
+    assert.equal(stored.report.decision,'fail');
   await assert.rejects(explainScan(), /Untrusted explanation target/);
   process.env.SCAN_PACKET = (await outputs()).packet;
   process.env.SCAN_STATUS = 'success';

@@ -1,5 +1,19 @@
 # ContractGuard
 
+## Automatic pull request history
+
+The [Phase 9 setup guide](docs/history.md) connects GitHub Actions to a private AWS history store and an authenticated React dashboard. Once enabled, scans for PRs targeting `main` appear automatically with their scan time, revision, Actions attempt and findings. A history upload failure leaves the compatibility decision intact.
+
+Run `npm run test:history` and `npm run build:history` locally. Deploy the Terraform stack, invite a viewer and verify it with `npm run activate:history` before enabling delivery. The hosted dashboard starts empty and never seeds demo history.
+
+## Explore findings and scan history
+
+Use Node.js 24.12 or newer in the 24.x series. From the project root, run `npm ci` and then `npm run dashboard`. In PowerShell, use `npm.cmd`. Open the private loopback link printed by the server.
+
+The dashboard starts with labeled demo history. Open the newest course scan to follow the changed response type into a TypeScript guard. **Open reports** replaces the demo with your selected CLI JSON reports or extracted GitHub Actions artifacts. For a local history folder, start with `npm run dashboard -- --reports .contractguard/scans` after saving reports there.
+
+[Dashboard walkthrough, API and limitations](docs/dashboard.md)
+
 ## Compare two API contracts
 
 ContractGuard checks whether clients written for the old contract can still call the new API and consume its responses. It compares two local OpenAPI 3.0.x files offline by default. From the project root, install dependencies with `npm ci` using Node.js 24.12+ in the 24.x series. On Windows PowerShell you can use `npm.cmd`.

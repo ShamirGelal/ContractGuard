@@ -73,7 +73,8 @@ export async function runStage(mode: string) {
   if (mode === 'scan') {
     const {scan} = await import('./scan.ts');
     const report = await scan(api, target);
-    await writeFile(join(env('RUNNER_TEMP'), 'contractguard-report.json'), JSON.stringify({...report,run}) + '\n', {flag:'wx'});
+    await writeFile(join(env('RUNNER_TEMP'), 'contractguard-report.json'),
+      JSON.stringify({...report,run,recordedAt:Date.now()}) + '\n', {flag:'wx'});
     const packet = preview(report, run);
     for (const row of packet.rows) {
       if (row.decision === 'pass' && !row.warnings) continue;

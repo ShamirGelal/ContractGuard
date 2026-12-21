@@ -50,6 +50,9 @@ jobs:
       contents: read
     outputs:
       packet: ${{ steps.compare.outputs.packet }}
+      evidence: ${{ steps.evidence.outputs.artifact-id }}
+      advice: ${{ steps.advice.outputs.artifact-id }}
+      attempt: ${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -65,7 +68,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_TARGET: ${{ needs.prepare.outputs.target }}
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      - id: evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: contractguard-pr-${{ inputs.pull }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/contractguard-report.json
@@ -80,7 +84,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.gemini_key }}
           EXPECTED_TARGET: ${{ needs.prepare.outputs.target }}
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      - id: advice
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: steps.guidance.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 1
@@ -89,6 +94,52 @@ jobs:
           path: ${{ runner.temp }}/contractguard-explanations.json
           if-no-files-found: error
           retention-days: 14
+  # This job never checks out PR code. Its role can only create history objects.
+  history:
+    needs: [prepare, scan]
+    if: always() && !cancelled() && needs.prepare.outputs.active == 'true' && vars.CONTRACTGUARD_HISTORY_ROLE != ''
+    environment: contractguard-history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        if: needs.scan.outputs.evidence != ''
+        with:
+          artifact-ids: ${{ needs.scan.outputs.evidence }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/evidence
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: needs.scan.outputs.advice != ''
+        continue-on-error: true
+        with:
+          artifact-ids: ${{ needs.scan.outputs.advice }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/advice
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        with:
+          role-to-assume: ${{ vars.CONTRACTGUARD_HISTORY_ROLE }}
+          aws-region: ${{ vars.CONTRACTGUARD_REGION }}
+          role-session-name: history-${{ github.run_id }}-${{ inputs.pull }}
+      - run: node apps/history/upload.ts
+        env:
+          EXPECTED_TARGET: ${{ needs.prepare.outputs.target }}
+          HISTORY_BUCKET: ${{ vars.CONTRACTGUARD_BUCKET }}
+          SCAN_ATTEMPT: ${{ needs.scan.outputs.attempt }}
+          SCAN_STATUS: ${{ needs.scan.result }}
+          HAS_REPORT: ${{ needs.scan.outputs.evidence != '' }}
+          HAS_ADVICE: ${{ needs.scan.outputs.advice != '' }}
   publish:
     needs: [prepare, scan]
     if: always() && !cancelled() && needs.prepare.outputs.active == 'true'
