@@ -25,14 +25,21 @@ npm.cmd test
 npm.cmd run build:history
 ```
 
-Use one stack and one state key per environment and repository. An existing private, encrypted, versioned state bucket in the deployment region is suitable. For a new state bucket in the example region, choose a globally unique name and run the following once. Use a separate bucket for state so report expiry never affects Terraform.
+Use one stack and one state key per environment and repository. Check the project region with `aws configure get region` and confirm it in AWS Settings. For accounts restricted to one region, select that region for both the Terraform backend and application. This example uses Ohio (`us-east-2`). An existing private, encrypted, versioned state bucket in the deployment region is suitable. For a new state bucket, choose a globally unique name and run the following once. Use a separate bucket for state so report expiry never affects Terraform.
 
 ```powershell
-$region = 'us-east-1'
+$region = 'us-east-2'
 $state = 'replace-with-your-unique-state-bucket'
-aws s3api create-bucket --bucket $state --region $region
+$location = @()
+if ($region -ne 'us-east-1') {
+    $location = @('--create-bucket-configuration', "LocationConstraint=$region")
+}
+aws s3api create-bucket --bucket $state --region $region @location
+if ($LASTEXITCODE -ne 0) { throw 'State bucket creation failed.' }
 aws s3api put-public-access-block --bucket $state --public-access-block-configuration 'BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true'
+if ($LASTEXITCODE -ne 0) { throw 'Check public access protection before continuing.' }
 aws s3api put-bucket-versioning --bucket $state --versioning-configuration Status=Enabled
+if ($LASTEXITCODE -ne 0) { throw 'Check state bucket versioning before continuing.' }
 ```
 
 Restrict state and lock access to the operators and deployment role. For other regions use the corresponding S3 location constraint. In `infra/history`, copy `backend.tfbackend.example` to `backend.tfbackend` and `terraform.tfvars.example` to `terraform.tfvars`. Fill in the bucket, state key, region, repository, IDs and alarm email. If the account already has the GitHub OIDC provider, set `existing_github_provider_arn` to its ARN. Keep the same setting on subsequent deployments. The default retention is 30 days.
